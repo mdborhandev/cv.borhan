@@ -8,6 +8,7 @@
   --guide-fast: 180ms;
   --guide-base: 300ms;
   --guide-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --guide-shadow: var(--ink-shadow);
 }
 
 .portfolio-guide {
@@ -63,7 +64,7 @@
   width: 78px;
   height: 12px;
   border-radius: 50%;
-  background: rgba(27, 26, 23, 0.14);
+  background: var(--guide-shadow);
   filter: blur(5px);
 }
 .guide-art {
@@ -367,10 +368,11 @@
 @keyframes guideSpeechIn { from { opacity: 0.25; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
 @media (max-width: 960px) {
-  .portfolio-guide { top: calc(var(--masthead-h) + 56px); right: 0.65rem; bottom: auto; width: min(340px, calc(100% - 1.3rem)); }
+  .portfolio-guide { right: 0.65rem; bottom: 5.6rem; width: min(340px, calc(100% - 1.3rem)); }
   .guide-character { width: 106px; height: 143px; }
+  .portfolio-guide[data-minimized="true"] .guide-character { width: 56px; height: 56px; }
   .portfolio-guide[data-open="true"] .guide-character { display: none; }
-  .guide-popover { position: fixed; top: calc(var(--masthead-h) + 56px); right: 0.65rem; bottom: auto; width: min(340px, calc(100% - 1.3rem)); }
+  .guide-popover { right: 0; bottom: 12px; width: 100%; }
 }
 @media (max-width: 380px) {
   .portfolio-guide { right: 0.45rem; width: calc(100% - 0.9rem); }

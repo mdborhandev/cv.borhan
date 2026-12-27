@@ -166,7 +166,8 @@
     }
     document.querySelectorAll('.tab-content[data-tab-name]').forEach(function (section) {
       var active = section.getAttribute('data-tab-name') === tabName;
-      section.toggleAttribute('data-tab-active', active);
+      if (active) section.setAttribute('data-tab-active', 'true');
+      else section.removeAttribute('data-tab-active');
       section.classList.toggle('is-current', active);
       section.setAttribute('aria-hidden', 'false');
       section.removeAttribute('data-tab-hidden');
@@ -713,6 +714,12 @@
   var modalTrigger = null;
   var modalCloseTimer = null;
 
+  if (modal) {
+    modal.addEventListener('click', function (event) {
+      window.closeModal(event);
+    });
+  }
+
   document.querySelectorAll('.project-card[role="button"]').forEach(function (card) {
     card.addEventListener('keydown', function (event) {
       if (event.key !== 'Enter' && event.key !== ' ') return;
@@ -822,6 +829,12 @@
   var cvTrigger = null;
   var cvCloseTimer = null;
   var CV_FILE = 'assets/Mohammed_Borhan_Uddin_Fahim_CV_2026.pdf';
+
+  if (cvModal) {
+    cvModal.addEventListener('click', function (event) {
+      window.closeCVPreview(event);
+    });
+  }
 
   window.openCVPreview = function (trigger) {
     if (!cvModal) return;

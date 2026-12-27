@@ -470,6 +470,12 @@
     window.clearTimeout(answerTimer);
     isPopoverOpen = false;
     setPopoverOpen(false);
+    if (window.matchMedia('(max-width: 960px)').matches && guide.getAttribute('data-minimized') === 'false') {
+      isMinimized = true;
+      guide.setAttribute('data-minimized', 'true');
+      character.setAttribute('aria-label', 'Restore Borhan’s asking guide');
+      try { sessionStorage.setItem('portfolioGuideMinimized', 'true'); } catch (e) {}
+    }
     resetGaze();
     character.focus();
   }

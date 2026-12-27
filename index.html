@@ -133,7 +133,7 @@
     <div class="chapter-marker"><span>00</span><span>Introduction</span></div>
 <div class="hero-spread">
      <div class="hero-copy">
-      <p class="availability-line"><span class="availability-dot" aria-hidden="true"></span> Available for new projects <span  aria-hidden="true">·</span> <span>Replies within 24h · <span id="local-time">UTC+6</span></span></p>
+      <p class="availability-line"><span class="availability-dot" aria-hidden="true"></span><span>Available for new projects</span><span>Replies within 24h</span><span>Local time <span id="local-time">UTC+6</span></span></p>
       <h1 class="hero-title">Software that holds up in production.</h1>
       <p class="hero-deck">ASP.NET Core &amp; C# development for SaaS, APIs and enterprise platforms</p>
       <p class="hero-body">I build secure .NET software — SaaS, REST APIs, and reliable backends — from first commit to production handover.</p>
@@ -282,7 +282,6 @@
     </div>
 <aside class="work-custom-note">
      <div class="custom-note-lead">
-      <span class="note-eyebrow">Have a Custom Idea?</span>
       <h3>Need a Tailored System for Your Business?</h3>
       <p>From architecture design to end-to-end full-stack development, I turn complex specifications into rock-solid software.</p>
      </div>
@@ -300,7 +299,7 @@
     <div class="chapter-marker"><span>02</span><span>Capabilities</span></div>
     <div class="chapter-intro">
      <h2>ASP.NET Core &amp; Backend Development Services</h2>
-     <p>Choose a default service package or request a custom build. Click &ldquo;Inquire Now&rdquo; to start.</p>
+     <p>Choose a default service package or request a custom build. Use the inquiry button on any service to start.</p>
     </div>
 <div class="services-layout">
      <div class="services-aside">
@@ -840,8 +839,7 @@
 <div class="brief-sheet">
       <h2>Send Project Requirement</h2>
       <p class="brief-intro">Tell me about your project, timeline, and target budget to receive a detailed breakdown.</p>
-<form id="contact-form">
-         <div >
+<form id="contact-form" novalidate>
           <div class="grid">
          <div>
            <label for="name" >Your Name *</label>
@@ -929,7 +927,7 @@
  </footer>
 
  <!-- Project Modal -->
- <div id="project-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc" aria-hidden="true" onclick="closeModal(event)">
+ <div id="project-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc" aria-hidden="true" data-close-modal="project">
   <div class="modal-content" onclick="event.stopPropagation()">
    <div class="modal-head">
     <div>
@@ -953,7 +951,7 @@
  </div>
 
  <!-- CV Preview Modal -->
- <div id="cv-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title" aria-hidden="true" onclick="closeCVPreview(event)">
+ <div id="cv-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title" aria-hidden="true" data-close-modal="cv">
   <div class="modal-content cv-panel" onclick="event.stopPropagation()">
    <div class="cv-panel-head">
     <h2 id="cv-modal-title">Borhan Uddin Fahim &mdash; CV Preview</h2>
@@ -1002,8 +1000,8 @@
    </div>
    <p class="guide-speech" id="guide-speech">Hi! Ask me anything about Borhan — his skills, projects, experience, services, or how to get in touch.</p>
    <div class="guide-actions guide-qa-actions" id="guide-qa-actions">
-    <input id="guide-input" aria-label="Ask a question about Borhan" class="guide-input" type="text" placeholder="e.g. What are your skills? What projects have you built?" autocomplete="off" spellcheck="false" />
-    <button type="button" class="guide-primary" id="guide-ask">Ask <span aria-hidden="true">→</span></button>
+    <input id="guide-input" aria-label="Ask a question about Borhan" class="guide-input" type="text" placeholder="Ask about skills, work or pricing" autocomplete="off" spellcheck="false" />
+    <button type="button" class="guide-primary" id="guide-ask">Ask</button>
    </div>
    <div class="guide-suggestions" id="guide-suggestions" role="group" aria-label="Suggested questions"></div>
    <div class="guide-answer" id="guide-answer" hidden></div>
