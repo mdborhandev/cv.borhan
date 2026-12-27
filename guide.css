@@ -367,9 +367,10 @@
 @keyframes guideSpeechIn { from { opacity: 0.25; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
 @media (max-width: 960px) {
-  .portfolio-guide { right: 0.65rem; bottom: 5.6rem; width: min(340px, calc(100% - 1.3rem)); }
+  .portfolio-guide { top: calc(var(--masthead-h) + 56px); right: 0.65rem; bottom: auto; width: min(340px, calc(100% - 1.3rem)); }
   .guide-character { width: 106px; height: 143px; }
-  .guide-popover { right: 58px; bottom: 99px; width: min(300px, calc(100% - 4rem)); }
+  .portfolio-guide[data-open="true"] .guide-character { display: none; }
+  .guide-popover { position: fixed; top: calc(var(--masthead-h) + 56px); right: 0.65rem; bottom: auto; width: min(340px, calc(100% - 1.3rem)); }
 }
 @media (max-width: 380px) {
   .portfolio-guide { right: 0.45rem; width: calc(100% - 0.9rem); }
