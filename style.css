@@ -51,6 +51,13 @@ img, svg { max-width: 100%; }
 button, input, select, textarea { font: inherit; }
 button { border-radius: 0; }
 a { color: inherit; }
+.site-footer a:visited, .portrait-socials a:visited, .channel-row:visited .channel-value,
+.service-wa:visited, .masthead-cv:visited { color: var(--accent-deep); }
+button:active:not(:disabled) { filter: brightness(0.92); }
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.68;
+}
 [hidden], .hidden { display: none !important; }
 
 h1, h2, h3, h4 { margin: 0; font-weight: 400; text-wrap: balance; }
