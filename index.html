@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
  <meta charset="UTF-8">
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,7 +18,7 @@
  <meta property="og:title" content="Hire Borhan Uddin Fahim | .NET Software Engineer">
  <meta property="og:description" content=".NET Software Engineer for hire. 3+ years building secure, scalable SaaS and enterprise apps. Remote, worldwide.">
  <meta name="twitter:card" content="summary_large_image">
- <meta name="theme-color" content="#101311">
+ <meta name="theme-color" content="#f4f1e8">
  <link rel="icon" href="favicon.ico" sizes="any">
  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
@@ -26,15 +26,14 @@
  <link rel="canonical" href="https://borhanuddinfahim.vercel.app/">
  <link rel="preconnect" href="https://fonts.googleapis.com">
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
- <link rel="preload" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&family=Inter:wght@300..700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
- <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500..700&family=Inter:wght@300..700&display=swap"></noscript>
+ <link rel="preload" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+ <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap"></noscript>
  <link rel="preload" href="https://use.hugeicons.com/font/icons.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
  <noscript><link rel="stylesheet" href="https://use.hugeicons.com/font/icons.css"></noscript>
- <link rel="stylesheet" href="utilities.css?v=1">
- <link rel="stylesheet" href="style.css?v=88">
+ <link rel="stylesheet" href="style.css?v=100">
+ <link rel="stylesheet" href="guide.css?v=100">
  <title>Hire Borhan Uddin Fahim | .NET Software Engineer</title>
-
- <!-- Schema.org Structured Data -->
+<!-- Schema.org Structured Data -->
  <script type="application/ld+json">
  {
    "@context": "https://schema.org",
@@ -87,159 +86,441 @@
    }
  }
  </script>
+  <script>document.documentElement.classList.add('js');</script>
 </head>
-<body class="bg-body text-primary">
-
- <main class="flex h-screen w-full overflow-hidden max-lg:flex-col max-lg:h-auto max-lg:min-h-screen max-lg:overflow-y-auto max-lg:pb-24">
-  <!-- Scroll Progress -->
-  <div class="fixed top-0 left-0 right-0 z-[120] h-1 bg-transparent pointer-events-none">
-   <div id="scroll-progress" class="scroll-progress-fill h-full w-0 bg-[var(--accent)] shadow-[0_0_12px_var(--accent)]"></div>
+<body>
+ <a class="skip-link" href="#main-content">Skip to content</a>
+<!-- Reading progress -->
+ <div class="progress-track" aria-hidden="true"><div id="scroll-progress" class="scroll-progress-fill"></div></div>
+<!-- Editorial masthead -->
+ <header class="masthead">
+  <div class="masthead-inner">
+   <a class="wordmark" href="#tab-about" data-chapter-link="about">
+    <span class="wordmark-name">Borhan Uddin Fahim</span>
+    <span class="wordmark-role">.NET software engineer</span>
+   </a>
+   <nav class="chapter-nav" aria-label="Portfolio chapters" role="tablist">
+       <button type="button" id="tab-trigger-about" class="tab-btn tab-active" data-tab-target="about" data-chapter-num="00" aria-controls="tab-about" aria-current="location" tabindex="0"><span class="nav-num" aria-hidden="true">00</span><span>About</span></button>
+       <button type="button" id="tab-trigger-projects" class="tab-btn" data-tab-target="projects" data-chapter-num="01" aria-controls="tab-projects" aria-current="false" tabindex="-1"><span class="nav-num" aria-hidden="true">01</span><span>Work</span></button>
+       <button type="button" id="tab-trigger-services" class="tab-btn" data-tab-target="services" data-chapter-num="02" aria-controls="tab-services" aria-current="false" tabindex="-1"><span class="nav-num" aria-hidden="true">02</span><span>Services</span></button>
+       <button type="button" id="tab-trigger-experience" class="tab-btn" data-tab-target="experience" data-chapter-num="03" aria-controls="tab-experience" aria-current="false" tabindex="-1"><span class="nav-num" aria-hidden="true">03</span><span>Experience</span></button>
+       <button type="button" id="tab-trigger-contact" class="tab-btn" data-tab-target="contact" data-chapter-num="04" aria-controls="tab-contact" aria-current="false" tabindex="-1"><span class="nav-num" aria-hidden="true">04</span><span>Contact</span></button>
+   </nav>
+   <div class="masthead-actions">
+    <a href="assets/Mohammed_Borhan_Uddin_Fahim_CV_2026.pdf" download class="masthead-cv" title="Download CV">CV <i class="hgi-stroke hgi-download-01" aria-hidden="true"></i></a>
+    <button type="button" onclick="openTabByIndex(4)" class="masthead-contact">Contact</button>
+   </div>
   </div>
-
-  <!-- ===== SIDEBAR ===== -->
-  <aside class="sidebar-panel glass-sheen flex h-full w-[400px] flex-col items-center justify-center gap-5 p-6 max-lg:w-full max-lg:h-auto max-lg:min-h-0 max-lg:py-10 max-md:py-8 max-md:gap-4 overflow-y-auto">
-   <!-- Profile Image -->
-   <div class="relative mb-2">
-    <div class="w-48 h-56 rounded-2xl overflow-hidden glass max-md:w-36 max-md:h-44">
-     <img src="assets/profile.webp" alt="Borhan Uddin Fahim — .NET Software Engineer for hire" width="352" height="469" fetchpriority="high" decoding="async" class="w-full h-full object-cover">
-    </div>
-    <div class="open-to-work-chip">
-     <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)]"></span>
-     <span class="text-10 text-[var(--accent)] tracking-wider uppercase">Open to work</span>
-    </div>
-   </div>
-
-   <p class="profile-name text-xl font-semibold text-primary text-center leading-tight whitespace-nowrap max-md:text-lg">Borhan Uddin Fahim</p>
-
-   <p class="text-[var(--accent)] text-sm font-medium text-center max-md:text-xs">&gt; .NET Software Engineer</p>
-
-   <div class="sidebar-response-time">
-    <i class="hgi-stroke hgi-clock-01" aria-hidden="true"></i>
-    <span>Replies within 24h · <span id="local-time">UTC+6</span></span>
-   </div>
-
-   <div class="flex items-center gap-1.5 text-xs text-muted max-md:text-11">
-    <i class="hgi-stroke hgi-location-01 text-[var(--accent)]/50 text-10"></i>
-    <span>Chattogram, Bangladesh</span>
-   </div>
-
-   <div class="sidebar-stats" aria-label="Quick stats">
-    <div class="sidebar-stat"><strong>3+</strong><span>Years</span></div>
-    <div class="sidebar-stat"><strong>20+</strong><span>Projects</span></div>
-    <div class="sidebar-stat"><strong>15+</strong><span>Clients</span></div>
-   </div>
-
-   <!-- Contact Me + CV actions -->
-   <div class="contact-cv-actions">
-    <button type="button" onclick="openTabByIndex(4)" class="btn-outline">
-     <i class="hgi-stroke hgi-mail-01" aria-hidden="true"></i><span>Contact Me</span>
-    </button>
-
-    <!-- CV: download + preview in one split button -->
-    <div class="btn-outline cv-actions" role="group" aria-label="CV actions">
-     <span class="cv-label">CV</span>
-     <a href="assets/Mohammed_Borhan_Uddin_Fahim_CV_2026.pdf" download title="Download CV" aria-label="Download CV">
-      <i class="hgi-stroke hgi-download-01" aria-hidden="true"></i>
-     </a>
-     <button type="button" onclick="openCVPreview(this)" title="Preview CV" aria-label="Preview CV">
-      <i class="hgi-stroke hgi-eye" aria-hidden="true"></i>
-     </button>
-    </div>
-   </div>
-
-   <!-- Social Icons -->
-   <div class="flex items-center gap-3 mt-3">
-    <a href="https://github.com/mdborhandev" target="_blank" rel="noopener noreferrer" class="link" aria-label="GitHub">
-     <i class="hgi-stroke hgi-github"></i>
-    </a>
-    <a href="https://linkedin.com/in/borhan-uddin-fahim" target="_blank" rel="noopener noreferrer" class="link" aria-label="LinkedIn">
-     <i class="hgi-stroke hgi-linkedin-01"></i>
-    </a>
-    <a href="https://wa.me/8801906750597?text=Hi%20Borhan%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer" class="link" aria-label="WhatsApp">
-     <i class="hgi-stroke hgi-whatsapp"></i>
-    </a>
-    <a href="tel:+8801906750597" class="link" aria-label="Phone">
-     <i class="hgi-stroke hgi-phone-check"></i>
-    </a>
-    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=mdborhan.dev@gmail.com&su=Hello%20Borhan&body=Hi%20Borhan%2C%0A%0AI%20found%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer" class="link" aria-label="Email">
-     <i class="hgi-stroke hgi-mail-01"></i>
-    </a>
-   </div>
+  <nav class="chapter-nav-mobile" aria-label="Portfolio chapters (mobile)" role="tablist">
+       <button type="button" data-mobile-id="tab-trigger-about-mobile" class="tab-btn" data-tab-target="about" data-chapter-num="00" aria-controls="tab-about" aria-current="false" tabindex="0"><span class="nav-num" aria-hidden="true">00</span><span>About</span></button>
+       <button type="button" data-mobile-id="tab-trigger-projects-mobile" class="tab-btn" data-tab-target="projects" data-chapter-num="01" aria-controls="tab-projects" aria-current="false" tabindex="-1"><span class="nav-num" aria-hidden="true">01</span><span>Work</span></button>
+       <button type="button" data-mobile-id="tab-trigger-services-mobile" class="tab-btn" data-tab-target="services" data-chapter-num="02" aria-controls="tab-services" aria-current="false" tabindex="-1"><span class="nav-num" aria-hidden="true">02</span><span>Services</span></button>
+       <button type="button" data-mobile-id="tab-trigger-experience-mobile" class="tab-btn" data-tab-target="experience" data-chapter-num="03" aria-controls="tab-experience" aria-current="false" tabindex="-1"><span class="nav-num" aria-hidden="true">03</span><span>Experience</span></button>
+       <button type="button" data-mobile-id="tab-trigger-contact-mobile" class="tab-btn" data-tab-target="contact" data-chapter-num="04" aria-controls="tab-contact" aria-current="false" tabindex="-1"><span class="nav-num" aria-hidden="true">04</span><span>Contact</span></button>
+  </nav>
+ </header>
+<div class="page-frame">
+  <aside class="chapter-rail" aria-hidden="true">
+      <span class="rail-stop is-current" data-rail="about" aria-hidden="true"><span class="rail-num">00</span><span class="rail-line"></span></span>
+      <span class="rail-stop" data-rail="projects" aria-hidden="true"><span class="rail-num">01</span><span class="rail-line"></span></span>
+      <span class="rail-stop" data-rail="services" aria-hidden="true"><span class="rail-num">02</span><span class="rail-line"></span></span>
+      <span class="rail-stop" data-rail="experience" aria-hidden="true"><span class="rail-num">03</span><span class="rail-line"></span></span>
+      <span class="rail-stop" data-rail="contact" aria-hidden="true"><span class="rail-num">04</span><span class="rail-line"></span></span>
   </aside>
-
-   <!-- ===== RIGHT PANEL ===== -->
-   <div class="h-full w-full flex flex-col min-w-0 max-lg:h-auto max-lg:min-h-0 max-lg:flex-1 overflow-hidden">
-    <!-- Header with Tabs -->
-    <header class="glass-header relative flex w-full shrink-0 p-2 lg:h-[72px] max-lg:h-16 max-lg:items-center max-lg:justify-center sticky top-0 z-50">
-     <!-- Tabs -->
-      <nav class="glass glass-sheen nav-justified flex gap-1.5 overflow-x-auto rounded-xl border p-1 px-2 max-w-full scrollbar-hide mx-auto" role="tablist" aria-label="Portfolio sections">
-       <a id="tab-trigger-about" class="tab-btn tab-active" data-tab-target="about" role="tab" aria-controls="tab-about" aria-selected="true" tabindex="0">About</a>
-       <a id="tab-trigger-services" class="tab-btn tab-btn-highlight" data-tab-target="services" role="tab" aria-controls="tab-services" aria-selected="false" tabindex="-1"><span class="tab-text-highlight">Services</span></a>
-       <a id="tab-trigger-projects" class="tab-btn" data-tab-target="projects" role="tab" aria-controls="tab-projects" aria-selected="false" tabindex="-1">Projects</a>
-       <a id="tab-trigger-experience" class="tab-btn" data-tab-target="experience" role="tab" aria-controls="tab-experience" aria-selected="false" tabindex="-1">Experience</a>
-       <a id="tab-trigger-contact" class="tab-btn" data-tab-target="contact" role="tab" aria-controls="tab-contact" aria-selected="false" tabindex="-1">Contact</a>
-      </nav>
-    </header>
-
-    <!-- Tab Contents Container (Scrollable) -->
-    <div class="flex-1 overflow-y-auto overflow-x-hidden">
-
-     <!-- About Tab -->
-     <section class="tab-content flex min-h-full w-full flex-col" id="tab-about" role="tabpanel" aria-labelledby="tab-trigger-about" aria-hidden="false" data-tab-name="about">
-     <div class="tab-panel-inner flex min-h-full w-full flex-col gap-7 px-[5%] py-[4%] max-lg:gap-6 max-lg:p-6 max-md:p-4">
-      <div class="hero-grid w-full">
-       <!-- Left: positioning + CTAs -->
-       <div class="col-span-5 col-5 flex flex-col justify-center">
-        <div class="available-badge text-10 uppercase tracking-[0.25em] text-[var(--accent)]/70 mb-3 flex items-center gap-2">
-         <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Available for new projects
+<main id="main-content" class="editorial-main">
+<!-- ============ 00 / About ============ -->
+   <section class="tab-content chapter chapter-about is-current" id="tab-about" role="region" aria-labelledby="tab-trigger-about" data-tab-active="true" data-tab-name="about">
+    <div class="chapter-marker"><span>00</span><span>Introduction</span></div>
+<div class="hero-spread">
+     <div class="hero-copy">
+      <p class="availability-line"><span class="availability-dot" aria-hidden="true"></span> Available for new projects <span  aria-hidden="true">·</span> <span>Replies within 24h · <span id="local-time">UTC+6</span></span></p>
+      <h1 class="hero-title">Software that holds up in production.</h1>
+      <p class="hero-deck">ASP.NET Core &amp; C# development for SaaS, APIs and enterprise platforms</p>
+      <p class="hero-body">I build secure .NET software — SaaS, REST APIs, and reliable backends — from first commit to production handover.</p>
+      <div class="hero-ctas">
+       <button type="button" onclick="requestCustomService('New Project Consultation')" class="btn-primary btn-lg">Start a Project</button>
+       <button type="button" onclick="openTabByIndex(1)" >View Case Studies <i class="hgi-stroke hgi-arrow-down-01" aria-hidden="true"></i></button>
+      </div>
+      <ul class="trust-strip">
+       <li><i class="hgi-stroke hgi-shield-check" aria-hidden="true"></i> NDA-ready &amp; full IP ownership</li>
+       <li><i class="hgi-stroke hgi-clock-01" aria-hidden="true"></i> Replies within 24 hours</li>
+       <li><i class="hgi-stroke hgi-maps-pin-01" aria-hidden="true"></i> Remote, worldwide</li>
+      </ul>
+     </div>
+<figure class="hero-portrait">
+      <div class="portrait-frame">
+       <img src="assets/profile.webp" alt="Borhan Uddin Fahim — .NET Software Engineer for hire" width="352" height="469" fetchpriority="high" decoding="async">
+       <span class="portrait-stamp"><span class="availability-dot" aria-hidden="true"></span> Open to work</span>
+      </div>
+      <figcaption>
+       <span class="portrait-name">Borhan Uddin Fahim</span>
+       <span class="portrait-role">&gt; .NET Software Engineer</span>
+       <span class="portrait-location"><i class="hgi-stroke hgi-location-01" aria-hidden="true"></i> Chattogram, Bangladesh</span>
+       <div class="portrait-actions">
+        <div class="cv-actions" role="group" aria-label="CV actions">
+         <span class="cv-label">CV</span>
+         <a href="assets/Mohammed_Borhan_Uddin_Fahim_CV_2026.pdf" download title="Download CV" aria-label="Download CV"><i class="hgi-stroke hgi-download-01" aria-hidden="true"></i></a>
+         <button type="button" onclick="openCVPreview(this)" title="Preview CV" aria-label="Preview CV"><i class="hgi-stroke hgi-eye" aria-hidden="true"></i></button>
         </div>
-                  <h1 class="heading-xl heading-xl-glow">
-           I build the software<br>your business runs on.
-          </h1>
-                  <h4 class="mt-2 max-w-[540px] text-justify max-lg:max-w-full text-sm text-[var(--accent)]/90 leading-relaxed max-md:text-xs font-medium">
-           ASP.NET Core &amp; C# development for SaaS, APIs and enterprise platforms
-          </h4>
-                  <p class="mt-4 max-w-[540px] text-justify max-lg:max-w-full text-sm text-muted leading-relaxed max-md:text-xs">
-           I build secure .NET software — SaaS, REST APIs, and reliable backends — from first commit to production handover.
-          </p>
-
-        <div class="hero-ctas mt-6 flex flex-wrap gap-3">
-         <button onclick="requestCustomService('New Project Consultation')" class="btn-primary btn-lg transition-transform duration-300 hover:scale-[1.02] flex items-center gap-2">
-          <span>Start a Project</span>
-         </button>
-         <button type="button" onclick="openTabByIndex(2)" class="btn-outline transition-transform duration-300 hover:scale-[1.02]">
-          <span>View Case Studies</span>
-         </button>
-        </div>
-
-        <div class="mt-5 text-11 text-dim tracking-wide max-md:text-10 flex flex-wrap items-center gap-x-4 gap-y-1.5">
-         <span class="flex items-center gap-1.5"><i class="hgi-stroke hgi-shield-check text-emerald-400 text-xs"></i> NDA-ready &amp; full IP ownership</span>
-         <span class="flex items-center gap-1.5"><i class="hgi-stroke hgi-clock-01 text-xs"></i> Replies within 24 hours</span>
-         <span class="flex items-center gap-1.5"><i class="hgi-stroke hgi-maps-pin-01 text-xs"></i> Remote, worldwide</span>
-        </div>
+        <button type="button" onclick="openTabByIndex(4)" class="portrait-contact-btn">Contact Me</button>
        </div>
-
-       <!-- Right: the standout — what makes me different -->
-       <div class="col-span-7 col-7 flex flex-col justify-center">
-        <div class="glass glass-sheen rounded-xl p-6 max-md:p-5">
-         <div class="flex items-start justify-between gap-3 mb-1">
-          <div>
-           <div class="text-10 uppercase tracking-[0.25em] text-[var(--accent)]/70 mb-1.5">Why clients choose me</div>
-            <h2 class="text-base font-semibold text-primary">Proven results, not promises</h2>
-          </div>
-          <div class="cow-nav">
-           <button type="button" class="cow-nav-btn" data-cow-prev aria-label="Previous card">
-            <i class="hgi-stroke hgi-arrow-up-01"></i>
-           </button>
-           <button type="button" class="cow-nav-btn" data-cow-next aria-label="Next card">
-            <i class="hgi-stroke hgi-arrow-down-01"></i>
-           </button>
+       <div class="portrait-socials">
+        <a href="https://github.com/mdborhandev" target="_blank" rel="noopener noreferrer" class="link" aria-label="GitHub"><i class="hgi-stroke hgi-github" aria-hidden="true"></i></a>
+        <a href="https://linkedin.com/in/borhan-uddin-fahim" target="_blank" rel="noopener noreferrer" class="link" aria-label="LinkedIn"><i class="hgi-stroke hgi-linkedin-01" aria-hidden="true"></i></a>
+        <a href="https://wa.me/8801906750597?text=Hi%20Borhan%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer" class="link" aria-label="WhatsApp"><i class="hgi-stroke hgi-whatsapp" aria-hidden="true"></i></a>
+        <a href="tel:+8801906750597" class="link" aria-label="Phone"><i class="hgi-stroke hgi-phone-check" aria-hidden="true"></i></a>
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=mdborhan.dev@gmail.com&su=Hello%20Borhan&body=Hi%20Borhan%2C%0A%0AI%20found%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer" class="link" aria-label="Email"><i class="hgi-stroke hgi-mail-01" aria-hidden="true"></i></a>
+       </div>
+      </figcaption>
+     </figure>
+    </div>
+<div class="facts-band" role="group" aria-label="Quick stats">
+     <div class="fact"><strong data-target="3" data-suffix="+">3+</strong><span>Years</span></div>
+     <div class="fact"><strong data-target="20" data-suffix="+">20+</strong><span>Projects</span></div>
+     <div class="fact"><strong data-target="15" data-suffix="+">15+</strong><span>Clients</span></div>
+    </div>
+   </section>
+<!-- ============ 01 / Selected work ============ -->
+   <section class="tab-content chapter chapter-work" id="tab-projects" role="region" aria-labelledby="tab-trigger-projects" data-tab-name="projects">
+    <div class="chapter-marker"><span>01</span><span>Selected work</span></div>
+    <div class="chapter-intro">
+     <h2>Production systems, from ledger to launch.</h2>
+     <p>Production-grade systems built for stability, multi-tenant scalability, and real business performance.</p>
+    </div>
+<div class="work-layout">
+     <div class="work-list">
+       <article class="project-card work-row" role="button" tabindex="0" data-preview="halda"
+        aria-label="Open Halda case study" aria-haspopup="dialog" aria-controls="project-modal"
+        onclick="openModal('halda', this)">
+        <div class="work-row-index" aria-hidden="true">01</div>
+        <img class="work-row-thumb" src="assets/project-halda.svg" alt="" width="600" height="400" loading="lazy" decoding="async">
+        <div class="work-row-body">
+         <div class="work-row-eyebrow"><span class="work-badge">Enterprise SaaS</span><span class="work-status">Production</span></div>
+         <h3>Halda - Multi-Tenant SaaS HRM</h3>
+         <p class="work-desc">Engineered complex multi-tenant architecture with tenant isolation, automated payroll calculation, granular RBAC, and attendance management.</p>
+         <p class="work-result"><span>Key result</span> Automated payroll for 1,000+ employees with zero calculation lag.</p>
+         <div class="work-row-foot"><div class="work-tags"><span class="work-tag">ASP.NET Core</span><span class="work-tag">PostgreSQL</span></div><span class="work-details">Details <i class="hgi-stroke hgi-arrow-up-right-01" aria-hidden="true"></i></span></div>
+        </div>
+       </article>
+       <article class="project-card work-row" role="button" tabindex="0" data-preview="erp"
+        aria-label="Open Erp case study" aria-haspopup="dialog" aria-controls="project-modal"
+        onclick="openModal('erp', this)">
+        <div class="work-row-index" aria-hidden="true">02</div>
+        <img class="work-row-thumb" src="assets/project-erp.svg" alt="" width="600" height="400" loading="lazy" decoding="async">
+        <div class="work-row-body">
+         <div class="work-row-eyebrow"><span class="work-badge">ERP Platform</span><span class="work-status">High Load</span></div>
+         <h3>Enterprise Supply &amp; Finance ERP</h3>
+         <p class="work-desc">Integrated inventory tracking, purchase workflows, vendor lifecycle, and automated approval engines using Clean Architecture.</p>
+         <p class="work-result"><span>Key result</span> Reduced multi-department approval delays by 40% with workflow automation.</p>
+         <div class="work-row-foot"><div class="work-tags"><span class="work-tag">Clean Architecture</span><span class="work-tag">EF Core</span></div><span class="work-details">Details <i class="hgi-stroke hgi-arrow-up-right-01" aria-hidden="true"></i></span></div>
+        </div>
+       </article>
+       <article class="project-card work-row" role="button" tabindex="0" data-preview="atrai"
+        aria-label="Open Atrai case study" aria-haspopup="dialog" aria-controls="project-modal"
+        onclick="openModal('atrai', this)">
+        <div class="work-row-index" aria-hidden="true">03</div>
+        <img class="work-row-thumb" src="assets/project-atrai.svg" alt="" width="600" height="400" loading="lazy" decoding="async">
+        <div class="work-row-body">
+         <div class="work-row-eyebrow"><span class="work-badge">FinTech &amp; Ledger</span><span class="work-status">Secure</span></div>
+         <h3>Atrai - Accounting &amp; Invoicing</h3>
+         <p class="work-desc">Double-entry bookkeeping engine, automated reconciliation, multi-currency invoicing, tax calculations, and real-time financial reporting.</p>
+         <p class="work-result"><span>Key result</span> Instant P&amp;L and Balance Sheet reports with 100% audit accuracy.</p>
+         <div class="work-row-foot"><div class="work-tags"><span class="work-tag">ASP.NET Core</span><span class="work-tag">PostgreSQL</span></div><span class="work-details">Details <i class="hgi-stroke hgi-arrow-up-right-01" aria-hidden="true"></i></span></div>
+        </div>
+       </article>
+       <article class="project-card work-row" role="button" tabindex="0" data-preview="smartslead"
+        aria-label="Open SmartSLead case study" aria-haspopup="dialog" aria-controls="project-modal"
+        onclick="openModal('smartslead', this)">
+        <div class="work-row-index" aria-hidden="true">04</div>
+        <img class="work-row-thumb" src="assets/project-smartslead.svg" alt="" width="600" height="400" loading="lazy" decoding="async">
+        <div class="work-row-body">
+         <div class="work-row-eyebrow"><span class="work-badge">CRM &amp; Sales</span><span class="work-status">Analytics</span></div>
+         <h3>SmartSLead - Sales &amp; Lead CRM</h3>
+         <p class="work-desc">Lead pipeline visualization, deal staging, conversion funnels, follow-up notifications, and client engagement analytics.</p>
+         <p class="work-result"><span>Key result</span> Accelerated sales closing cycles by providing real-time pipeline visibility.</p>
+         <div class="work-row-foot"><div class="work-tags"><span class="work-tag">ASP.NET Core</span><span class="work-tag">RESTful API</span></div><span class="work-details">Details <i class="hgi-stroke hgi-arrow-up-right-01" aria-hidden="true"></i></span></div>
+        </div>
+       </article>
+       <article class="project-card work-row" role="button" tabindex="0" data-preview="okr"
+        aria-label="Open Okr case study" aria-haspopup="dialog" aria-controls="project-modal"
+        onclick="openModal('okr', this)">
+        <div class="work-row-index" aria-hidden="true">05</div>
+        <img class="work-row-thumb" src="assets/project-okr.svg" alt="" width="600" height="400" loading="lazy" decoding="async">
+        <div class="work-row-body">
+         <div class="work-row-eyebrow"><span class="work-badge">Productivity</span><span class="work-status">KPI Engine</span></div>
+         <h3>OKR &amp; Goal Tracking System</h3>
+         <p class="work-desc">Company-wide objective alignment, cascading department goals, milestone tracking, and automated performance reporting.</p>
+         <p class="work-result"><span>Key result</span> Clear accountability matrix connecting company OKRs to daily developer tasks.</p>
+         <div class="work-row-foot"><div class="work-tags"><span class="work-tag">ASP.NET Core</span><span class="work-tag">PostgreSQL</span></div><span class="work-details">Details <i class="hgi-stroke hgi-arrow-up-right-01" aria-hidden="true"></i></span></div>
+        </div>
+       </article>
+     </div>
+     <div class="work-preview" aria-hidden="true">
+      <div class="work-preview-sticky">
+        <figure class="work-frame is-active" data-preview-frame="halda">
+         <img src="assets/project-halda.svg" alt="" width="600" height="400" loading="lazy" decoding="async">
+         <figcaption><span class="frame-num">01 / 05</span><span>Halda - Multi-Tenant SaaS HRM</span></figcaption>
+        </figure>
+        <figure class="work-frame" data-preview-frame="erp" hidden>
+         <img src="assets/project-erp.svg" alt="" width="600" height="400" loading="lazy" decoding="async">
+         <figcaption><span class="frame-num">02 / 05</span><span>Enterprise Supply &amp; Finance ERP</span></figcaption>
+        </figure>
+        <figure class="work-frame" data-preview-frame="atrai" hidden>
+         <img src="assets/project-atrai.svg" alt="" width="600" height="400" loading="lazy" decoding="async">
+         <figcaption><span class="frame-num">03 / 05</span><span>Atrai - Accounting &amp; Invoicing</span></figcaption>
+        </figure>
+        <figure class="work-frame" data-preview-frame="smartslead" hidden>
+         <img src="assets/project-smartslead.svg" alt="" width="600" height="400" loading="lazy" decoding="async">
+         <figcaption><span class="frame-num">04 / 05</span><span>SmartSLead - Sales &amp; Lead CRM</span></figcaption>
+        </figure>
+        <figure class="work-frame" data-preview-frame="okr" hidden>
+         <img src="assets/project-okr.svg" alt="" width="600" height="400" loading="lazy" decoding="async">
+         <figcaption><span class="frame-num">05 / 05</span><span>OKR &amp; Goal Tracking System</span></figcaption>
+        </figure>
+      </div>
+     </div>
+    </div>
+<aside class="work-custom-note">
+     <div class="custom-note-lead">
+      <span class="note-eyebrow">Have a Custom Idea?</span>
+      <h3>Need a Tailored System for Your Business?</h3>
+      <p>From architecture design to end-to-end full-stack development, I turn complex specifications into rock-solid software.</p>
+     </div>
+     <div class="custom-note-side">
+      <ul>
+       <li><i class="hgi-stroke hgi-tick-02" aria-hidden="true"></i> Fixed-price or dedicated hourly contract</li>
+       <li><i class="hgi-stroke hgi-tick-02" aria-hidden="true"></i> Direct daily communication &amp; fast delivery</li>
+      </ul>
+      <button type="button" onclick="requestCustomService('Custom Enterprise Solution')" class="btn-primary">Start Your Project <i class="hgi-stroke hgi-arrow-right-01" aria-hidden="true"></i></button>
+     </div>
+    </aside>
+   </section>
+<!-- ============ 02 / Services ============ -->
+   <section class="tab-content chapter chapter-services" id="tab-services" role="region" aria-labelledby="tab-trigger-services" data-tab-name="services">
+    <div class="chapter-marker"><span>02</span><span>Capabilities</span></div>
+    <div class="chapter-intro">
+     <h2>ASP.NET Core &amp; Backend Development Services</h2>
+     <p>Choose a default service package or request a custom build. Click &ldquo;Inquire Now&rdquo; to start.</p>
+    </div>
+<div class="services-layout">
+     <div class="services-aside">
+      <p class="aside-caption">Browse by discipline</p>
+      <div class="service-filter-list" role="tablist" aria-label="Service categories">
+        <button type="button" class="service-filter-tab btn-primary" role="tab" aria-selected="true" data-filter="all"><span class="filter-num" aria-hidden="true">00</span>All services</button>
+        <button type="button" class="service-filter-tab btn-outline" role="tab" aria-selected="false" data-filter="product" aria-controls="services-product"><span class="filter-num" aria-hidden="true">01</span>Product development</button>
+        <button type="button" class="service-filter-tab btn-outline" role="tab" aria-selected="false" data-filter="platform" aria-controls="services-platform"><span class="filter-num" aria-hidden="true">02</span>Platform engineering</button>
+        <button type="button" class="service-filter-tab btn-outline" role="tab" aria-selected="false" data-filter="integration" aria-controls="services-integration"><span class="filter-num" aria-hidden="true">03</span>Integration &amp; recovery</button>
+        <button type="button" class="service-filter-tab btn-outline" role="tab" aria-selected="false" data-filter="engagement" aria-controls="services-engagement"><span class="filter-num" aria-hidden="true">04</span>Engagement model</button>
+      </div>
+     </div>
+     <div class="services-main">
+      <div id="services-grid">
+         <div id="services-product" data-category="product" role="tabpanel" aria-label="Product development">
+          <div class="service-ledger">
+          <article class="service-row">
+           <div class="service-row-num" aria-hidden="true">01</div>
+           <div class="service-row-main">
+            <div class="service-row-head"><i class="hgi-stroke hgi-cloud service-icon" aria-hidden="true"></i><h3>SaaS Platform Development</h3></div>
+            <p class="service-desc">Turn your product idea into a secure, multi-tenant SaaS application ready for paying customers.</p>
+            <ul class="service-bullets"><li><i class="hgi-stroke hgi-checkmark-circle-01" aria-hidden="true"></i>Multi-tenant data architecture</li><li><i class="hgi-stroke hgi-checkmark-circle-01" aria-hidden="true"></i>Granular RBAC &amp; JWT Authentication</li><li><i class="hgi-stroke hgi-checkmark-circle-01" aria-hidden="true"></i>Subscription &amp; billing integration</li><li><i class="hgi-stroke hgi-checkmark-circle-01" aria-hidden="true"></i>Admin control &amp; analytics dashboards</li></ul>
+            <div class="service-actions">
+             <button type="button" class="btn-primary service-inquire" onclick="requestCustomService('SaaS Platform Development')"><span>Inquire for SaaS</span><i class="hgi-stroke hgi-arrow-right-01" aria-hidden="true"></i></button>
+             <a href="https://wa.me/8801906750597?text=Hi%20Borhan%2C%20I%20want%20to%20discuss%20a%20SaaS%20Platform%20Development%20project." target="_blank" rel="noopener noreferrer" class="service-wa" title="Chat on WhatsApp" aria-label="Chat on WhatsApp about SaaS Platform Development"><i class="hgi-stroke hgi-whatsapp" aria-hidden="true"></i></a>
+            </div>
+           </div>
+          </article>
+          <article class="service-row">
+           <div class="service-row-num" aria-hidden="true">02</div>
+           <div class="service-row-main">
+            <div class="service-row-head"><i class="hgi-stroke hgi-api service-icon" aria-hidden="true"></i><h3>REST API &amp; Backend Development</h3></div>
+            <p class="service-desc">High-throughput, secure backend APIs for mobile apps, web clients, and third-party integrations.</p>
+            <ul class="service-bullets"><li><i class="hgi-stroke hgi-checkmark-circle-01" aria-hidden="true"></i>ASP.NET Core Web API (.NET 8 / .NET 9)</li><li><i class="hgi-stroke hgi-checkmark-circle-01" aria-hidden="true"></i>Rate limiting, caching, JWT auth &amp; RBAC</li><li><i class="hgi-stroke hgi-checkmark-circle-01" aria-hidden="true"></i>Swagger/OpenAPI &amp; Postman documentation</li><li><i class="hgi-stroke hgi-checkmark-circle-01" aria-hidden="true"></i>Stripe, bKash, 3rd-party webhook hooks</li></ul>
+            <div class="service-actions">
+             <button type="button" class="btn-primary service-inquire" onclick="requestCustomService('REST API &amp; Backend Development')"><span>Inquire for APIs</span><i class="hgi-stroke hgi-arrow-right-01" aria-hidden="true"></i></button>
+             <a href="https://wa.me/8801906750597?text=Hi%20Borhan%2C%20I%20need%20REST%20API%20and%20backend%20development%20work." target="_blank" rel="noopener noreferrer" class="service-wa" title="Chat on WhatsApp" aria-label="Chat on WhatsApp about REST API &amp; Backend Development"><i class="hgi-stroke hgi-whatsapp" aria-hidden="true"></i></a>
+            </div>
+           </div>
+          </article>
+          <article class="service-row">
+           <div class="service-row-num" aria-hidden="true">03</div>
+           <div class="service-row-main">
+            <div class="service-row-head"><i class="hgi-stroke hgi-globe service-icon" aria-hidden="true"></i><h3>Full-Stack Web Development</h3></div>
+            <p class="service-desc">End-to-end web apps with robust ASP.NET Core backend, clean APIs, and modern responsive UI.</p>
+            <ul class="service-bullets"><li><i class="hgi-stroke hgi-checkmark-circle-01" aria-hidden="true"></i>ASP.NET Core MVC / Razor Pages / Web API</li><li><i class="hgi-stroke hgi-checkmark-circle-01" aria-hidden="true"></i>Responsive Tailwind CSS / Bootstrap UI</li><li><i class="hgi-stroke hgi-checkmark-circle-01" aria-hidden="true"></i>Server-side rendering for SEO &amp; speed</li><li><i class="hgi-stroke hgi-checkmark-circle-01" aria-hidden="true"></i>CI/CD, Docker, Azure/AWS/Vercel deploy</li></ul>
+            <div class="service-actions">
+             <button type="button" class="btn-primary service-inquire" onclick="requestCustomService('Full-Stack Web Development')"><span>Build Full-Stack</span><i class="hgi-stroke hgi-arrow-right-01" aria-hidden="true"></i></button>
+             <a href="https://wa.me/8801906750597?text=Hi%20Borhan%2C%20I%20want%20to%20build%20a%20Full-Stack%20Web%20Application." target="_blank" rel="noopener noreferrer" class="service-wa" title="Chat on WhatsApp" aria-label="Chat on WhatsApp about Full-Stack Web Development"><i class="hgi-stroke hgi-whatsapp" aria-hidden="true"></i></a>
+            </div>
+           </div>
+          </article>
+          <article class="service-row">
+           <div class="service-row-num" aria-hidden="true">04</div>
+           <div class="service-row-main">
+            <div class="service-row-head"><i class="hgi-stroke hgi-flask service-icon" aria-hidden="true"></i><h3>Software R&amp;D / Prototyping</h3></div>
+            <p class="service-desc">Explore new tech, validate ideas, or build proof-of-concepts before committing to full development.</p>
+            <ul class="service-bullets"><li><i class="hgi-stroke hgi-checkmark-circle-01" aria-hidden="true"></i>Technical feasibility studies &amp; spikes</li><li><i class="hgi-stroke hgi-checkmark-circle-01" aria-hidden="true"></i>Rapid prototypes &amp; MVPs in weeks</li><li><i class="hgi-stroke hgi-checkmark-circle-01" aria-hidden="true"></i>Architecture decision records (ADRs)</li><li><i class="hgi-stroke hgi-checkmark-circle-01" aria-hidden="true"></i>New stack evaluation (e.g., .NET Aspire, Dapr)</li></ul>
+            <div class="service-actions">
+             <button type="button" class="btn-primary service-inquire" onclick="requestCustomService('Software R&amp;D / Prototyping')"><span>Start R&amp;D</span><i class="hgi-stroke hgi-arrow-right-01" aria-hidden="true"></i></button>
+             <a href="https://wa.me/8801906750597?text=Hi%20Borhan%2C%20I%20want%20to%20do%20software%20R%26D%20or%20build%20a%20prototype." target="_blank" rel="noopener noreferrer" class="service-wa" title="Chat on WhatsApp" aria-label="Chat on WhatsApp about Software R&amp;D / Prototyping"><i class="hgi-stroke hgi-whatsapp" aria-hidden="true"></i></a>
+            </div>
+           </div>
+          </article>
           </div>
          </div>
-         <p class="text-11 text-dim mb-4 max-md:text-10">Five reasons teams ship with me — backed by production systems.</p>
-
-         <div class="cow-viewport" data-cow-slider role="group" aria-label="What makes me different, rotating cards" tabindex="0">
-          <article class="cow-card is-active" data-cow-card aria-hidden="false">
+         <div id="services-platform" data-category="platform" role="tabpanel" aria-label="Platform engineering">
+          <div class="service-ledger">
+          <article class="service-row">
+           <div class="service-row-num" aria-hidden="true">05</div>
+           <div class="service-row-main">
+            <div class="service-row-head"><i class="hgi-stroke hgi-database service-icon" aria-hidden="true"></i><h3>Database Design &amp; Optimization</h3></div>
+            <p class="service-desc">Fix slow queries, restructure schemas, and eliminate bottlenecks in PostgreSQL &amp; SQL Server.</p>
+            <ul class="service-bullets"><li><i class="hgi-stroke hgi-checkmark-circle-01" aria-hidden="true"></i>Query optimization &amp; index profiling</li><li><i class="hgi-stroke hgi-checkmark-circle-01" aria-hidden="true"></i>EF Core LINQ performance tuning</li><li><i class="hgi-stroke hgi-checkmark-circle-01" aria-hidden="true"></i>Complex schema modeling &amp; migration</li><li><i class="hgi-stroke hgi-checkmark-circle-01" aria-hidden="true"></i>Automated backup &amp; data integrity audits</li></ul>
+            <div class="service-actions">
+             <button type="button" class="btn-primary service-inquire" onclick="requestCustomService('Database Design &amp; Optimization')"><span>Fix My Database</span><i class="hgi-stroke hgi-arrow-right-01" aria-hidden="true"></i></button>
+             <a href="https://wa.me/8801906750597?text=Hi%20Borhan%2C%20I%20have%20a%20database%20optimization%20requirement." target="_blank" rel="noopener noreferrer" class="service-wa" title="Chat on WhatsApp" aria-label="Chat on WhatsApp about Database Design &amp; Optimization"><i class="hgi-stroke hgi-whatsapp" aria-hidden="true"></i></a>
+            </div>
+           </div>
+          </article>
+          <article class="service-row">
+           <div class="service-row-num" aria-hidden="true">06</div>
+           <div class="service-row-main">
+            <div class="service-row-head"><i class="hgi-stroke hgi-rocket service-icon" aria-hidden="true"></i><h3>Performance Booster for Your Existing Apps</h3></div>
+            <p class="service-desc">Your app works but it's slow. I profile, cache, optimize queries, and tune the stack so it scales.</p>
+            <ul class="service-bullets"><li><i class="hgi-stroke hgi-checkmark-circle-01" aria-hidden="true"></i>Profiling &amp; bottleneck detection (dotTrace, PerfView)</li><li><i class="hgi-stroke hgi-checkmark-circle-01" aria-hidden="true"></i>Redis caching &amp; response compression</li><li><i class="hgi-stroke hgi-checkmark-circle-01" aria-hidden="true"></i>EF Core query optimization &amp; N+1 fixes</li><li><i class="hgi-stroke hgi-checkmark-circle-01" aria-hidden="true"></i>Load testing &amp; capacity planning</li></ul>
+            <div class="service-actions">
+             <button type="button" class="btn-primary service-inquire" onclick="requestCustomService('Performance Booster for Your Existing Apps')"><span>Boost Performance</span><i class="hgi-stroke hgi-arrow-right-01" aria-hidden="true"></i></button>
+             <a href="https://wa.me/8801906750597?text=Hi%20Borhan%2C%20my%20application%20is%20slow%20and%20needs%20performance%20optimization." target="_blank" rel="noopener noreferrer" class="service-wa" title="Chat on WhatsApp" aria-label="Chat on WhatsApp about Performance Booster for Your Existing Apps"><i class="hgi-stroke hgi-whatsapp" aria-hidden="true"></i></a>
+            </div>
+           </div>
+          </article>
+          <article class="service-row">
+           <div class="service-row-num" aria-hidden="true">07</div>
+           <div class="service-row-main">
+            <div class="service-row-head"><i class="hgi-stroke hgi-cpu service-icon" aria-hidden="true"></i><h3>Background Jobs &amp; Worker Services</h3></div>
+            <p class="service-desc">Reliable async processing — queues, scheduling, retries, and long-running tasks that don't block your API.</p>
+            <ul class="service-bullets"><li><i class="hgi-stroke hgi-checkmark-circle-01" aria-hidden="true"></i>Hangfire, Quartz, MassTransit, hosted services</li><li><i class="hgi-stroke hgi-checkmark-circle-01" aria-hidden="true"></i>Job queues, retries, dead-letter handling</li><li><i class="hgi-stroke hgi-checkmark-circle-01" aria-hidden="true"></i>Scheduled/cron jobs &amp; recurring tasks</li><li><i class="hgi-stroke hgi-checkmark-circle-01" aria-hidden="true"></i>Distributed locking &amp; idempotency</li></ul>
+            <div class="service-actions">
+             <button type="button" class="btn-primary service-inquire" onclick="requestCustomService('Background Jobs &amp; Worker Services')"><span>Add Background Jobs</span><i class="hgi-stroke hgi-arrow-right-01" aria-hidden="true"></i></button>
+             <a href="https://wa.me/8801906750597?text=Hi%20Borhan%2C%20I%20need%20background%20job%20processing%20or%20worker%20services." target="_blank" rel="noopener noreferrer" class="service-wa" title="Chat on WhatsApp" aria-label="Chat on WhatsApp about Background Jobs &amp; Worker Services"><i class="hgi-stroke hgi-whatsapp" aria-hidden="true"></i></a>
+            </div>
+           </div>
+          </article>
+          <article class="service-row">
+           <div class="service-row-num" aria-hidden="true">08</div>
+           <div class="service-row-main">
+            <div class="service-row-head"><i class="hgi-stroke hgi-arrow-up-right-01 service-icon" aria-hidden="true"></i><h3>Legacy .NET Migration &amp; Modernization</h3></div>
+            <p class="service-desc">Move from .NET Framework to .NET 8/9, monolith to modular, or upgrade outdated stacks safely.</p>
+            <ul class="service-bullets"><li><i class="hgi-stroke hgi-checkmark-circle-01" aria-hidden="true"></i>.NET Framework → .NET 8/9 migration</li><li><i class="hgi-stroke hgi-checkmark-circle-01" aria-hidden="true"></i>Monolith → modular / clean architecture</li><li><i class="hgi-stroke hgi-checkmark-circle-01" aria-hidden="true"></i>EF6 → EF Core, WebForms → Razor/Pages</li><li><i class="hgi-stroke hgi-checkmark-circle-01" aria-hidden="true"></i>Zero-downtime migration strategies</li></ul>
+            <div class="service-actions">
+             <button type="button" class="btn-primary service-inquire" onclick="requestCustomService('Legacy .NET Migration &amp; Modernization')"><span>Modernize Legacy</span><i class="hgi-stroke hgi-arrow-right-01" aria-hidden="true"></i></button>
+             <a href="https://wa.me/8801906750597?text=Hi%20Borhan%2C%20I%20need%20to%20migrate%20my%20legacy%20.NET%20application." target="_blank" rel="noopener noreferrer" class="service-wa" title="Chat on WhatsApp" aria-label="Chat on WhatsApp about Legacy .NET Migration &amp; Modernization"><i class="hgi-stroke hgi-whatsapp" aria-hidden="true"></i></a>
+            </div>
+           </div>
+          </article>
+          </div>
+         </div>
+         <div id="services-integration" data-category="integration" role="tabpanel" aria-label="Integration &amp; recovery">
+          <div class="service-ledger">
+          <article class="service-row">
+           <div class="service-row-num" aria-hidden="true">09</div>
+           <div class="service-row-main">
+            <div class="service-row-head"><i class="hgi-stroke hgi-link service-icon" aria-hidden="true"></i><h3>API Integration &amp; Webhooks</h3></div>
+            <p class="service-desc">Connect your app to the services your business runs on — payments, messaging, ERPs, CRMs, and more.</p>
+            <ul class="service-bullets"><li><i class="hgi-stroke hgi-checkmark-circle-01" aria-hidden="true"></i>Stripe, PayPal, bKash, Nagad, SSLCommerz</li><li><i class="hgi-stroke hgi-checkmark-circle-01" aria-hidden="true"></i>Twilio/SMS, SendGrid/Email, push notifications</li><li><i class="hgi-stroke hgi-checkmark-circle-01" aria-hidden="true"></i>ERP, CRM, accounting &amp; shipping APIs</li><li><i class="hgi-stroke hgi-checkmark-circle-01" aria-hidden="true"></i>Webhook receivers, retries, idempotency</li></ul>
+            <div class="service-actions">
+             <button type="button" class="btn-primary service-inquire" onclick="requestCustomService('API Integration &amp; Webhooks')"><span>Integrate APIs</span><i class="hgi-stroke hgi-arrow-right-01" aria-hidden="true"></i></button>
+             <a href="https://wa.me/8801906750597?text=Hi%20Borhan%2C%20I%20need%20API%20integration%20or%20webhook%20implementation." target="_blank" rel="noopener noreferrer" class="service-wa" title="Chat on WhatsApp" aria-label="Chat on WhatsApp about API Integration &amp; Webhooks"><i class="hgi-stroke hgi-whatsapp" aria-hidden="true"></i></a>
+            </div>
+           </div>
+          </article>
+          <article class="service-row">
+           <div class="service-row-num" aria-hidden="true">10</div>
+           <div class="service-row-main">
+            <div class="service-row-head"><i class="hgi-stroke hgi-tools service-icon" aria-hidden="true"></i><h3>Bug Fixing &amp; Project Rescue</h3></div>
+            <p class="service-desc">Your developer left, the app is broken, or performance is tanking. I diagnose, stabilize, and ship fixes fast.</p>
+            <ul class="service-bullets"><li><i class="hgi-stroke hgi-checkmark-circle-01" aria-hidden="true"></i>Crash fixes, memory leaks, deadlocks</li><li><i class="hgi-stroke hgi-checkmark-circle-01" aria-hidden="true"></i>Slow query &amp; API latency optimization</li><li><i class="hgi-stroke hgi-checkmark-circle-01" aria-hidden="true"></i>Security audits &amp; vulnerability patching</li><li><i class="hgi-stroke hgi-checkmark-circle-01" aria-hidden="true"></i>Tech debt cleanup &amp; .NET upgrades</li></ul>
+            <div class="service-actions">
+             <button type="button" class="btn-primary service-inquire" onclick="requestCustomService('Bug Fixing &amp; Project Rescue')"><span>Rescue My Project</span><i class="hgi-stroke hgi-arrow-right-01" aria-hidden="true"></i></button>
+             <a href="https://wa.me/8801906750597?text=Hi%20Borhan%2C%20I%20have%20a%20broken%20project%20that%20needs%20urgent%20fixes." target="_blank" rel="noopener noreferrer" class="service-wa" title="Chat on WhatsApp" aria-label="Chat on WhatsApp about Bug Fixing &amp; Project Rescue"><i class="hgi-stroke hgi-whatsapp" aria-hidden="true"></i></a>
+            </div>
+           </div>
+          </article>
+          </div>
+         </div>
+         <div id="services-engagement" data-category="engagement" role="tabpanel" aria-label="Engagement model">
+          <div class="service-ledger">
+          <article class="service-row">
+           <div class="service-row-num" aria-hidden="true">11</div>
+           <div class="service-row-main">
+            <div class="service-row-head"><i class="hgi-stroke hgi-user-star service-icon" aria-hidden="true"></i><h3>Dedicated Developer / Contract</h3></div>
+            <p class="service-desc">Hire me as your dedicated backend engineer for ongoing sprint cycles, product features, or code audit.</p>
+            <ul class="service-bullets"><li><i class="hgi-stroke hgi-checkmark-circle-01" aria-hidden="true"></i>Hourly or monthly retainer contracts</li><li><i class="hgi-stroke hgi-checkmark-circle-01" aria-hidden="true"></i>Direct Git pull requests &amp; code reviews</li><li><i class="hgi-stroke hgi-checkmark-circle-01" aria-hidden="true"></i>Async + daily sprint alignment</li><li><i class="hgi-stroke hgi-checkmark-circle-01" aria-hidden="true"></i>100% IP ownership &amp; NDA ready</li></ul>
+            <div class="service-actions">
+             <button type="button" class="btn-primary service-inquire" onclick="requestCustomService('Dedicated Developer / Retainer Contract')"><span>Hire Dedicated</span><i class="hgi-stroke hgi-arrow-right-01" aria-hidden="true"></i></button>
+             <a href="https://wa.me/8801906750597?text=Hi%20Borhan%2C%20I%20want%20to%20hire%20you%20as%20a%20dedicated%20developer%20or%20contractor." target="_blank" rel="noopener noreferrer" class="service-wa" title="Chat on WhatsApp" aria-label="Chat on WhatsApp about Dedicated Developer / Contract"><i class="hgi-stroke hgi-whatsapp" aria-hidden="true"></i></a>
+            </div>
+           </div>
+          </article>
+          </div>
+         </div>
+      </div>
+     </div>
+    </div>
+<section class="process-section" aria-labelledby="process-title">
+     <div class="process-head">
+      <h3 id="process-title">How We Work Together (Step-by-Step)</h3>
+      <p>A transparent, reliable process from first message to deployment.</p>
+     </div>
+     <div class="process-grid">
+        <div class="process-step"><span class="process-num">01</span><h4>Discovery</h4><p>We discuss your feature requirements, user personas, timeline, and tech constraints.</p></div>
+        <div class="process-step"><span class="process-num">02</span><h4>Architecture</h4><p>I draft the database schema, API contracts, security layer, and milestone roadmap.</p></div>
+        <div class="process-step"><span class="process-num">03</span><h4>Build &amp; Test</h4><p>Clean code development with regular progress updates, testing, and continuous feedback.</p></div>
+        <div class="process-step"><span class="process-num">04</span><h4>Launch &amp; Support</h4><p>Production deployment, thorough documentation, and post-launch bug fixes &amp; support.</p></div>
+     </div>
+    </section>
+   </section>
+<!-- ============ 03 / Experience & practice ============ -->
+   <section class="tab-content chapter chapter-experience" id="tab-experience" role="region" aria-labelledby="tab-trigger-experience" data-tab-name="experience">
+    <div class="chapter-marker"><span>03</span><span>Track record</span></div>
+    <div class="chapter-intro">
+     <h2>Where I&rsquo;ve worked, and how I work.</h2>
+     <p>Backend engineering roles, formal training, the principles behind each build, and the tools I reach for.</p>
+    </div>
+<div >
+     <h3 class="ledger-label">Experience</h3>
+     <article class="ledger-row">
+      <div class="ledger-when"><span>Mar 2024 – Present</span><span class="ledger-kind">Role 01</span></div>
+      <div class="ledger-what"><h4>Junior Software Engineer</h4><p class="ledger-org">Genuine Technology &amp; Research Ltd</p>
+       <ul><li>Built and maintained backend features for enterprise SaaS workflows.</li><li>Improved API reliability, access control, and database performance.</li></ul>
+      </div>
+     </article>
+     <article class="ledger-row">
+      <div class="ledger-when"><span>Dec 2023 – Feb 2024</span><span class="ledger-kind">Role 02</span></div>
+      <div class="ledger-what"><h4>Guest Trainer - Frontend Development</h4><p class="ledger-org">A K Khan UCEP TVET Institute</p>
+       <ul><li>Trained students on frontend fundamentals and project workflow.</li><li>Guided learners through practical UI implementation exercises.</li></ul>
+      </div>
+     </article>
+<h3 class="ledger-label">Education</h3>
+     <article class="ledger-row">
+      <div class="ledger-when"><span>2026 – Present</span><span class="ledger-kind">Ongoing</span></div>
+      <div class="ledger-what"><h4>BSc in CSE</h4><p class="ledger-org">Port City International University</p></div>
+     </article>
+     <article class="ledger-row">
+      <div class="ledger-when"><span>2020 – 2024</span><span class="ledger-kind">GPA: 3.82/4.0</span></div>
+      <div class="ledger-what"><h4>Diploma in Computer Science</h4><p class="ledger-org">A K Khan UCEP Polytechnic</p></div>
+     </article>
+    </div>
+<section  aria-labelledby="principles-title">
+     <div class="principles-head">
+      <div><p class="note-eyebrow">Why clients choose me</p><h3 id="principles-title">Proven results, not promises</h3><p class="principles-sub">Six reasons teams ship with me — backed by production systems.</p></div>
+      <div class="cow-nav">
+       <button type="button" class="cow-nav-btn" data-cow-prev aria-label="Previous card"><i class="hgi-stroke hgi-arrow-up-01" aria-hidden="true"></i></button>
+       <button type="button" class="cow-nav-btn" data-cow-next aria-label="Next card"><i class="hgi-stroke hgi-arrow-down-01" aria-hidden="true"></i></button>
+      </div>
+     </div>
+     <div class="cow-sheet">
+<div class="cow-viewport" data-cow-slider role="group" aria-label="What makes me different, rotating cards" tabindex="0">
+          <article id="cow-card-1" role="tabpanel" class="cow-card is-active" data-cow-card aria-hidden="false">
            <svg class="cow-art" viewBox="0 0 200 72" aria-hidden="true">
             <g style="--d:0ms">
              <path data-draw pathLength="1" d="M30 14 H84 a5 5 0 0 1 5 5 V28 a5 5 0 0 1 -5 5 H30 a5 5 0 0 1 -5 -5 V19 a5 5 0 0 1 5 -5 Z"/>
@@ -258,20 +539,20 @@
            </svg>
            <div class="cow-card-top">
             <span class="cow-num">01</span>
-            <i class="hgi-stroke hgi-cloud cow-icon"></i>
+            <i class="hgi-stroke hgi-cloud cow-icon" aria-hidden="true"></i>
            </div>
            <h3 class="cow-title">Launch a SaaS that scales</h3>
            <p class="cow-text">Multi-tenant HRM running payroll for 1,000+ employees — tenant isolation, RBAC and billing built in, so you launch without a rewrite later.</p>
            <ul class="cow-points">
-            <li><i class="hgi-stroke hgi-tick-02"></i>Tenant isolation &amp; granular RBAC</li>
-            <li><i class="hgi-stroke hgi-tick-02"></i>Automated payroll at scale</li>
-            <li><i class="hgi-stroke hgi-tick-02"></i>Subscriptions &amp; billing flows</li>
+            <li><i class="hgi-stroke hgi-tick-02" aria-hidden="true"></i>Tenant isolation &amp; granular RBAC</li>
+            <li><i class="hgi-stroke hgi-tick-02" aria-hidden="true"></i>Automated payroll at scale</li>
+            <li><i class="hgi-stroke hgi-tick-02" aria-hidden="true"></i>Subscriptions &amp; billing flows</li>
            </ul>
-           <button type="button" class="cow-cta btn-primary !py-2 text-xs" onclick="requestCustomService('SaaS Platform Development')">
-            <span>Discuss my SaaS</span><i class="hgi-stroke hgi-arrow-right-01"></i>
+           <button type="button" class="cow-cta btn-primary" onclick="requestCustomService('SaaS Platform Development')">
+            <span>Discuss my SaaS</span><i class="hgi-stroke hgi-arrow-right-01" aria-hidden="true"></i>
            </button>
           </article>
-          <article class="cow-card" data-cow-card aria-hidden="true">
+          <article id="cow-card-2" role="tabpanel" class="cow-card" data-cow-card aria-hidden="true">
            <svg class="cow-art" viewBox="0 0 200 72" aria-hidden="true">
             <g style="--d:0ms">
              <path data-draw pathLength="1" d="M76 8 H126 a6 6 0 0 1 6 6 V58 a6 6 0 0 1 -6 6 H76 a6 6 0 0 1 -6 -6 V14 a6 6 0 0 1 6 -6 Z"/>
@@ -292,20 +573,20 @@
            </svg>
            <div class="cow-card-top">
             <span class="cow-num">02</span>
-            <i class="hgi-stroke hgi-checkmark-circle-01 cow-icon"></i>
+            <i class="hgi-stroke hgi-checkmark-circle-01 cow-icon" aria-hidden="true"></i>
            </div>
            <h3 class="cow-title">Know the price up front</h3>
            <p class="cow-text">You approve the scope, timeline and price before I write a line of code — so the budget you sign is the budget you pay.</p>
            <ul class="cow-points">
-            <li><i class="hgi-stroke hgi-tick-02"></i>Written scope before kickoff</li>
-            <li><i class="hgi-stroke hgi-tick-02"></i>Milestone-based payments</li>
-            <li><i class="hgi-stroke hgi-tick-02"></i>Fixed-price or hourly</li>
+            <li><i class="hgi-stroke hgi-tick-02" aria-hidden="true"></i>Written scope before kickoff</li>
+            <li><i class="hgi-stroke hgi-tick-02" aria-hidden="true"></i>Milestone-based payments</li>
+            <li><i class="hgi-stroke hgi-tick-02" aria-hidden="true"></i>Fixed-price or hourly</li>
            </ul>
-           <button type="button" class="cow-cta btn-primary !py-2 text-xs" onclick="requestCustomService('Custom Software Development')">
-            <span>Get a scope &amp; quote</span><i class="hgi-stroke hgi-arrow-right-01"></i>
+           <button type="button" class="cow-cta btn-primary" onclick="requestCustomService('Custom Software Development')">
+            <span>Get a scope &amp; quote</span><i class="hgi-stroke hgi-arrow-right-01" aria-hidden="true"></i>
            </button>
           </article>
-          <article class="cow-card" data-cow-card aria-hidden="true">
+          <article id="cow-card-3" role="tabpanel" class="cow-card" data-cow-card aria-hidden="true">
            <svg class="cow-art" viewBox="0 0 200 72" aria-hidden="true">
             <g style="--d:0ms">
              <path data-draw pathLength="1" d="M14 10 H64 a5 5 0 0 1 5 5 V24 a5 5 0 0 1 -5 5 H14 a5 5 0 0 1 -5 -5 V15 a5 5 0 0 1 5 -5 Z"/>
@@ -326,20 +607,21 @@
             </g>
            </svg>
            <div class="cow-card-top">
-            <i class="hgi-stroke hgi-server cow-icon"></i>
+            <span class="cow-num">03</span>
+            <i class="hgi-stroke hgi-server cow-icon" aria-hidden="true"></i>
            </div>
            <h3 class="cow-title">Hire a builder, not a tinkerer</h3>
            <p class="cow-text">3+ years shipping live ASP.NET Core and C# systems — Clean Architecture and EF Core, so your team can maintain the code after I hand it over.</p>
            <ul class="cow-points">
-            <li><i class="hgi-stroke hgi-tick-02"></i>Production, not prototypes</li>
-            <li><i class="hgi-stroke hgi-tick-02"></i>Clean Architecture &amp; SOLID</li>
-            <li><i class="hgi-stroke hgi-tick-02"></i>Docs &amp; setup handover</li>
+            <li><i class="hgi-stroke hgi-tick-02" aria-hidden="true"></i>Production, not prototypes</li>
+            <li><i class="hgi-stroke hgi-tick-02" aria-hidden="true"></i>Clean Architecture &amp; SOLID</li>
+            <li><i class="hgi-stroke hgi-tick-02" aria-hidden="true"></i>Docs &amp; setup handover</li>
            </ul>
-           <button type="button" class="cow-cta btn-primary !py-2 text-xs" onclick="requestCustomService('Dedicated Developer / Retainer Contract')">
-            <span>Hire me for a build</span><i class="hgi-stroke hgi-arrow-right-01"></i>
+           <button type="button" class="cow-cta btn-primary" onclick="requestCustomService('Dedicated Developer / Retainer Contract')">
+            <span>Hire me for a build</span><i class="hgi-stroke hgi-arrow-right-01" aria-hidden="true"></i>
            </button>
           </article>
-          <article class="cow-card" data-cow-card aria-hidden="true">
+          <article id="cow-card-4" role="tabpanel" class="cow-card" data-cow-card aria-hidden="true">
            <svg class="cow-art" viewBox="0 0 200 72" aria-hidden="true">
             <g style="--d:0ms">
              <path data-draw pathLength="1" d="M24 10 V62 H80"/>
@@ -359,20 +641,20 @@
            </svg>
            <div class="cow-card-top">
             <span class="cow-num">04</span>
-            <i class="hgi-stroke hgi-chart-line cow-icon"></i>
+            <i class="hgi-stroke hgi-chart-line cow-icon" aria-hidden="true"></i>
            </div>
            <h3 class="cow-title">Build something that performs</h3>
            <p class="cow-text">Payroll for 1,000+ employees with zero calculation lag, 40% faster approvals, and instant P&amp;L reports you can audit line by line.</p>
            <ul class="cow-points">
-            <li><i class="hgi-stroke hgi-tick-02"></i>40% faster approval workflows</li>
-            <li><i class="hgi-stroke hgi-tick-02"></i>Instant P&amp;L, 100% audit accuracy</li>
-            <li><i class="hgi-stroke hgi-tick-02"></i>Query &amp; index performance tuning</li>
+            <li><i class="hgi-stroke hgi-tick-02" aria-hidden="true"></i>40% faster approval workflows</li>
+            <li><i class="hgi-stroke hgi-tick-02" aria-hidden="true"></i>Instant P&amp;L, 100% audit accuracy</li>
+            <li><i class="hgi-stroke hgi-tick-02" aria-hidden="true"></i>Query &amp; index performance tuning</li>
            </ul>
-           <button type="button" class="cow-cta btn-primary !py-2 text-xs" onclick="requestCustomService('Database Optimization & Tuning')">
-            <span>Speed up my system</span><i class="hgi-stroke hgi-arrow-right-01"></i>
+           <button type="button" class="cow-cta btn-primary" onclick="requestCustomService('Database Optimization & Tuning')">
+            <span>Speed up my system</span><i class="hgi-stroke hgi-arrow-right-01" aria-hidden="true"></i>
            </button>
           </article>
-          <article class="cow-card" data-cow-card aria-hidden="true">
+          <article id="cow-card-5" role="tabpanel" class="cow-card" data-cow-card aria-hidden="true">
            <svg class="cow-art" viewBox="0 0 200 72" aria-hidden="true">
             <g style="--d:0ms">
              <path data-draw pathLength="1" d="M74 32 V24 a16 16 0 0 1 32 0 V32"/>
@@ -391,20 +673,20 @@
            </svg>
            <div class="cow-card-top">
             <span class="cow-num">05</span>
-            <i class="hgi-stroke hgi-lock cow-icon"></i>
+            <i class="hgi-stroke hgi-lock cow-icon" aria-hidden="true"></i>
            </div>
            <h3 class="cow-title">Ship without security debt</h3>
            <p class="cow-text">JWT authentication, role-based access and audit logging built in from the start — plus NDA-ready terms where you keep 100% of the IP.</p>
            <ul class="cow-points">
-            <li><i class="hgi-stroke hgi-tick-02"></i>JWT auth &amp; role-based access</li>
-            <li><i class="hgi-stroke hgi-tick-02"></i>NDA-ready, 100% IP ownership</li>
-            <li><i class="hgi-stroke hgi-tick-02"></i>Audit logging &amp; compliance</li>
+            <li><i class="hgi-stroke hgi-tick-02" aria-hidden="true"></i>JWT auth &amp; role-based access</li>
+            <li><i class="hgi-stroke hgi-tick-02" aria-hidden="true"></i>NDA-ready, 100% IP ownership</li>
+            <li><i class="hgi-stroke hgi-tick-02" aria-hidden="true"></i>Audit logging &amp; compliance</li>
            </ul>
-           <button type="button" class="cow-cta btn-primary !py-2 text-xs" onclick="requestCustomService('REST API & Backend Development')">
-            <span>Build a secure API</span><i class="hgi-stroke hgi-arrow-right-01"></i>
+           <button type="button" class="cow-cta btn-primary" onclick="requestCustomService('REST API & Backend Development')">
+            <span>Build a secure API</span><i class="hgi-stroke hgi-arrow-right-01" aria-hidden="true"></i>
            </button>
           </article>
-          <article class="cow-card" data-cow-card aria-hidden="true">
+          <article id="cow-card-6" role="tabpanel" class="cow-card" data-cow-card aria-hidden="true">
            <svg class="cow-art" viewBox="0 0 200 72" aria-hidden="true">
             <g style="--d:0ms">
              <path data-draw pathLength="1" d="M20 12 H96 a6 6 0 0 1 6 6 V36 a6 6 0 0 1 -6 6 H52 l-14 12 V42 H20 a6 6 0 0 1 -6 -6 V18 a6 6 0 0 1 6 -6 Z"/>
@@ -422,36 +704,35 @@
            </svg>
            <div class="cow-card-top">
             <span class="cow-num">06</span>
-            <i class="hgi-stroke hgi-user-check-01 cow-icon"></i>
+            <i class="hgi-stroke hgi-user-check-01 cow-icon" aria-hidden="true"></i>
            </div>
            <h3 class="cow-title">Talk to the developer, not a queue</h3>
            <p class="cow-text">No account managers, no hand-offs. You message me, I answer — usually within 24 hours, with work landing in your repo as pull requests.</p>
            <ul class="cow-points">
-            <li><i class="hgi-stroke hgi-tick-02"></i>Direct chat, no middlemen</li>
-            <li><i class="hgi-stroke hgi-tick-02"></i>Reply within 24 hours</li>
-            <li><i class="hgi-stroke hgi-tick-02"></i>PRs in your repo + code reviews</li>
+            <li><i class="hgi-stroke hgi-tick-02" aria-hidden="true"></i>Direct chat, no middlemen</li>
+            <li><i class="hgi-stroke hgi-tick-02" aria-hidden="true"></i>Reply within 24 hours</li>
+            <li><i class="hgi-stroke hgi-tick-02" aria-hidden="true"></i>PRs in your repo + code reviews</li>
            </ul>
-           <button type="button" class="cow-cta btn-primary !py-2 text-xs" onclick="requestCustomService('New Project Consultation')">
-            <span>Start a project</span><i class="hgi-stroke hgi-arrow-right-01"></i>
+           <button type="button" class="cow-cta btn-primary" onclick="requestCustomService('New Project Consultation')">
+            <span>Start a project</span><i class="hgi-stroke hgi-arrow-right-01" aria-hidden="true"></i>
            </button>
           </article>
          </div>
-
-         <div class="cow-dots" data-cow-dots role="tablist" aria-label="Choose a card">
-          <button type="button" class="cow-dot is-active" role="tab" aria-selected="true" aria-label="Card 1: Launch a SaaS that scales"></button>
-          <button type="button" class="cow-dot" role="tab" aria-selected="false" aria-label="Card 2: Know the price up front"></button>
-          <button type="button" class="cow-dot" role="tab" aria-selected="false" aria-label="Card 3: Hire a builder, not a tinkerer"></button>
-          <button type="button" class="cow-dot" role="tab" aria-selected="false" aria-label="Card 4: Build something that performs"></button>
-          <button type="button" class="cow-dot" role="tab" aria-selected="false" aria-label="Card 5: Ship without security debt"></button>
-          <button type="button" class="cow-dot" role="tab" aria-selected="false" aria-label="Card 6: Talk to the developer, not a queue"></button>
+<div class="cow-dots" data-cow-dots role="tablist" aria-label="Choose a card">
+          <button type="button" class="cow-dot is-active" role="tab" aria-controls="cow-card-1" aria-selected="true" aria-label="Card 1: Launch a SaaS that scales"></button>
+          <button type="button" class="cow-dot" role="tab" aria-selected="false" aria-controls="cow-card-2" aria-label="Card 2: Know the price up front"></button>
+          <button type="button" class="cow-dot" role="tab" aria-selected="false" aria-controls="cow-card-3" aria-label="Card 3: Hire a builder, not a tinkerer"></button>
+          <button type="button" class="cow-dot" role="tab" aria-selected="false" aria-controls="cow-card-4" aria-label="Card 4: Build something that performs"></button>
+          <button type="button" class="cow-dot" role="tab" aria-selected="false" aria-controls="cow-card-5" aria-label="Card 5: Ship without security debt"></button>
+          <button type="button" class="cow-dot" role="tab" aria-selected="false" aria-controls="cow-card-6" aria-label="Card 6: Talk to the developer, not a queue"></button>
          </div>
-        </div>
-       </div>
-      </div>
-
-      <!-- Tech stack -->
-      <div class="w-full" id="about-tech-stack">
-       <div class="text-10 uppercase tracking-[0.25em] text-[var(--accent)]/70 mb-3">
+     </div>
+    </section>
+<section class="toolkit-section" aria-labelledby="toolkit-title">
+     <p class="note-eyebrow">Tech stack</p>
+     <h3 id="toolkit-title" class="sr-only">Tech stack</h3>
+<div  id="about-tech-stack">
+       <div >
         Tech stack
        </div>
        <div class="stack-grid">
@@ -460,13 +741,13 @@
          <div class="stack-col-body">
           <span class="stack-item"><img class="stack-logo" src="assets/logos/csharp.svg" alt="" width="14" height="14" loading="lazy" decoding="async">C#</span>
           <span class="stack-item"><img class="stack-logo" src="assets/logos/dotnet.svg" alt="" width="14" height="14" loading="lazy" decoding="async">ASP.NET Core</span>
-          <span class="stack-item"><i class="hgi-stroke hgi-api stack-glyph" style="color:#22d3ee" aria-hidden="true"></i>Web API</span>
-          <span class="stack-item"><i class="hgi-stroke hgi-layout-01 stack-glyph" style="color:#818cf8" aria-hidden="true"></i>MVC</span>
-          <span class="stack-item"><i class="hgi-stroke hgi-share-08 stack-glyph" style="color:#f472b6" aria-hidden="true"></i>RESTful API Design</span>
-          <span class="stack-item"><i class="hgi-stroke hgi-layers-01 stack-glyph" style="color:#a78bfa" aria-hidden="true"></i>Clean Architecture</span>
-          <span class="stack-item"><i class="hgi-stroke hgi-cube stack-glyph" style="color:#fbbf24" aria-hidden="true"></i>SOLID</span>
-          <span class="stack-item"><i class="hgi-stroke hgi-folder-01 stack-glyph" style="color:#a3e635" aria-hidden="true"></i>Repository</span>
-          <span class="stack-item"><i class="hgi-stroke hgi-plug stack-glyph" style="color:#fb923c" aria-hidden="true"></i>Dependency Injection</span>
+          <span class="stack-item"><i class="hgi-stroke hgi-api stack-glyph" aria-hidden="true"></i>Web API</span>
+          <span class="stack-item"><i class="hgi-stroke hgi-layout-01 stack-glyph" aria-hidden="true"></i>MVC</span>
+          <span class="stack-item"><i class="hgi-stroke hgi-share-08 stack-glyph" aria-hidden="true"></i>RESTful API Design</span>
+          <span class="stack-item"><i class="hgi-stroke hgi-layers-01 stack-glyph" aria-hidden="true"></i>Clean Architecture</span>
+          <span class="stack-item"><i class="hgi-stroke hgi-cube stack-glyph" aria-hidden="true"></i>SOLID</span>
+          <span class="stack-item"><i class="hgi-stroke hgi-folder-01 stack-glyph" aria-hidden="true"></i>Repository</span>
+          <span class="stack-item"><i class="hgi-stroke hgi-plug stack-glyph" aria-hidden="true"></i>Dependency Injection</span>
          </div>
         </div>
         <div class="stack-col">
@@ -476,9 +757,9 @@
           <span class="stack-item"><img class="stack-logo" src="assets/logos/sqlserver.svg" alt="" width="14" height="14" loading="lazy" decoding="async">SQL Server</span>
           <span class="stack-item"><img class="stack-logo" src="assets/logos/mysql.svg" alt="" width="14" height="14" loading="lazy" decoding="async">MySQL</span>
           <span class="stack-item"><img class="stack-logo" src="assets/logos/dotnet.svg" alt="" width="14" height="14" loading="lazy" decoding="async">EF Core</span>
-          <span class="stack-item"><i class="hgi-stroke hgi-filter stack-glyph" style="color:#34d399" aria-hidden="true"></i>LINQ</span>
-          <span class="stack-item"><i class="hgi-stroke hgi-key-01 stack-glyph" style="color:#e879f9" aria-hidden="true"></i>JWT Auth</span>
-          <span class="stack-item"><i class="hgi-stroke hgi-user-shield-01 stack-glyph" style="color:#60a5fa" aria-hidden="true"></i>RBAC</span>
+          <span class="stack-item"><i class="hgi-stroke hgi-filter stack-glyph" aria-hidden="true"></i>LINQ</span>
+          <span class="stack-item"><i class="hgi-stroke hgi-key-01 stack-glyph" aria-hidden="true"></i>JWT Auth</span>
+          <span class="stack-item"><i class="hgi-stroke hgi-user-shield-01 stack-glyph" aria-hidden="true"></i>RBAC</span>
          </div>
         </div>
         <div class="stack-col">
@@ -493,762 +774,45 @@
           <span class="stack-item"><img class="stack-logo" src="assets/logos/github.svg" alt="" width="14" height="14" loading="lazy" decoding="async">GitHub</span>
           <span class="stack-item"><img class="stack-logo" src="assets/logos/docker.svg" alt="" width="14" height="14" loading="lazy" decoding="async">Docker</span>
           <span class="stack-item"><img class="stack-logo" src="assets/logos/azure.svg" alt="" width="14" height="14" loading="lazy" decoding="async">Azure</span>
-          <span class="stack-item"><i class="hgi-stroke hgi-server stack-glyph" style="color:#ef4444" aria-hidden="true"></i>IIS</span>
+          <span class="stack-item"><i class="hgi-stroke hgi-server stack-glyph" aria-hidden="true"></i>IIS</span>
           <span class="stack-item"><img class="stack-logo" src="assets/logos/swagger.svg" alt="" width="14" height="14" loading="lazy" decoding="async">Swagger</span>
           <span class="stack-item"><img class="stack-logo" src="assets/logos/postman.svg" alt="" width="14" height="14" loading="lazy" decoding="async">Postman</span>
          </div>
         </div>
        </div>
       </div>
-
-     </div>
     </section>
-
-
-
-     <!-- Projects Tab -->
-     <section class="tab-content flex min-h-full w-full flex-col" id="tab-projects" role="tabpanel" aria-labelledby="tab-trigger-projects" aria-hidden="true" data-tab-name="projects">
-     <div class="tab-panel-inner flex min-h-full w-full flex-col p-[5%] px-[8%] max-lg:px-6 max-md:px-4 gap-6">
-      
-      <!-- Section Header -->
-      <div class="section-head flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[var(--accent)]/10 pb-4">
-       <div>
-        <span class="text-10 text-dim uppercase tracking-wider">Proof of work &amp; case studies</span>
-        <h2 class="text-2xl font-semibold text-primary mt-1 max-md:text-xl">Featured Client & Enterprise Projects</h2>
-       </div>
-       <p class="text-xs text-muted max-w-[360px] max-md:text-11">
-        Production-grade systems built for stability, multi-tenant scalability, and real business performance.
-       </p>
-      </div>
-
-      <!-- Projects Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-
-       <!-- Project 1: Halda -->
-       <div class="project-card group rounded-xl p-5 border border-[var(--accent)]/10 bg-card hover:border-[var(--accent)]/30 transition-all duration-300 flex flex-col justify-between cursor-pointer" role="button" tabindex="0" aria-label="Open Halda case study" aria-haspopup="dialog" aria-controls="project-modal" onclick="openModal('halda', this)">
-        <div>
-         <div class="flex items-center justify-between gap-2">
-          <span class="text-10 text-[var(--accent)] px-2.5 py-0.5 rounded-md bg-[var(--accent)]/10 border border-[var(--accent)]/15 font-medium">Enterprise SaaS</span>
-          <span class="text-10 text-emerald-400 font-medium flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span> Production</span>
-         </div>
-         <h3 class="text-base font-semibold text-primary mt-3 group-hover:text-[var(--accent)] transition-colors">Halda - Multi-Tenant SaaS HRM</h3>
-         <p class="text-xs text-muted mt-2 leading-relaxed">Engineered complex multi-tenant architecture with tenant isolation, automated payroll calculation, granular RBAC, and attendance management.</p>
-         
-         <div class="mt-4 p-2.5 rounded-lg bg-[var(--accent)]/5 border border-[var(--accent)]/8 text-11 text-secondary">
-          <span class="text-[var(--accent)] font-medium">Key Result:</span> Automated payroll for 1,000+ employees with zero calculation lag.
-         </div>
-        </div>
-
-        <div class="mt-4 pt-3 border-t border-[var(--accent)]/8 flex items-center justify-between">
-         <div class="flex flex-wrap gap-1.5">
-          <span class="text-10 px-2 py-0.5 rounded bg-[var(--accent)]/5 border border-[var(--accent)]/8 text-[var(--accent)]/70">ASP.NET Core</span>
-          <span class="text-10 px-2 py-0.5 rounded bg-[var(--accent)]/5 border border-[var(--accent)]/8 text-[var(--accent)]/70">PostgreSQL</span>
-         </div>
-         <span class="text-xs text-[var(--accent)] flex items-center gap-1 font-medium group-hover:translate-x-0.5 transition-transform">
-          Details <i class="hgi-stroke hgi-arrow-up-right-01 text-10"></i>
-         </span>
-        </div>
-       </div>
-
-       <!-- Project 2: ERP -->
-       <div class="project-card group rounded-xl p-5 border border-[var(--accent)]/10 bg-card hover:border-[var(--accent)]/30 transition-all duration-300 flex flex-col justify-between cursor-pointer" role="button" tabindex="0" aria-label="Open ERP case study" aria-haspopup="dialog" aria-controls="project-modal" onclick="openModal('erp', this)">
-        <div>
-         <div class="flex items-center justify-between gap-2">
-          <span class="text-10 text-[var(--accent)] px-2.5 py-0.5 rounded-md bg-[var(--accent)]/10 border border-[var(--accent)]/15 font-medium">ERP Platform</span>
-          <span class="text-10 text-emerald-400 font-medium flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span> High Load</span>
-         </div>
-         <h3 class="text-base font-semibold text-primary mt-3 group-hover:text-[var(--accent)] transition-colors">Enterprise Supply & Finance ERP</h3>
-         <p class="text-xs text-muted mt-2 leading-relaxed">Integrated inventory tracking, purchase workflows, vendor lifecycle, and automated approval engines using Clean Architecture.</p>
-         
-         <div class="mt-4 p-2.5 rounded-lg bg-[var(--accent)]/5 border border-[var(--accent)]/8 text-11 text-secondary">
-          <span class="text-[var(--accent)] font-medium">Key Result:</span> Reduced multi-department approval delays by 40% with workflow automation.
-         </div>
-        </div>
-
-        <div class="mt-4 pt-3 border-t border-[var(--accent)]/8 flex items-center justify-between">
-         <div class="flex flex-wrap gap-1.5">
-          <span class="text-10 px-2 py-0.5 rounded bg-[var(--accent)]/5 border border-[var(--accent)]/8 text-[var(--accent)]/70">Clean Architecture</span>
-          <span class="text-10 px-2 py-0.5 rounded bg-[var(--accent)]/5 border border-[var(--accent)]/8 text-[var(--accent)]/70">EF Core</span>
-         </div>
-         <span class="text-xs text-[var(--accent)] flex items-center gap-1 font-medium group-hover:translate-x-0.5 transition-transform">
-          Details <i class="hgi-stroke hgi-arrow-up-right-01 text-10"></i>
-         </span>
-        </div>
-       </div>
-
-       <!-- Project 3: Atrai Accounting -->
-       <div class="project-card group rounded-xl p-5 border border-[var(--accent)]/10 bg-card hover:border-[var(--accent)]/30 transition-all duration-300 flex flex-col justify-between cursor-pointer" role="button" tabindex="0" aria-label="Open Atrai case study" aria-haspopup="dialog" aria-controls="project-modal" onclick="openModal('atrai', this)">
-        <div>
-         <div class="flex items-center justify-between gap-2">
-          <span class="text-10 text-[var(--accent)] px-2.5 py-0.5 rounded-md bg-[var(--accent)]/10 border border-[var(--accent)]/15 font-medium">FinTech & Ledger</span>
-          <span class="text-10 text-emerald-400 font-medium flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span> Secure</span>
-         </div>
-         <h3 class="text-base font-semibold text-primary mt-3 group-hover:text-[var(--accent)] transition-colors">Atrai - Accounting & Invoicing</h3>
-         <p class="text-xs text-muted mt-2 leading-relaxed">Double-entry bookkeeping engine, automated reconciliation, multi-currency invoicing, tax calculations, and real-time financial reporting.</p>
-         
-         <div class="mt-4 p-2.5 rounded-lg bg-[var(--accent)]/5 border border-[var(--accent)]/8 text-11 text-secondary">
-          <span class="text-[var(--accent)] font-medium">Key Result:</span> Instant P&L and Balance Sheet reports with 100% audit accuracy.
-         </div>
-        </div>
-
-        <div class="mt-4 pt-3 border-t border-[var(--accent)]/8 flex items-center justify-between">
-         <div class="flex flex-wrap gap-1.5">
-          <span class="text-10 px-2 py-0.5 rounded bg-[var(--accent)]/5 border border-[var(--accent)]/8 text-[var(--accent)]/70">ASP.NET Core</span>
-          <span class="text-10 px-2 py-0.5 rounded bg-[var(--accent)]/5 border border-[var(--accent)]/8 text-[var(--accent)]/70">PostgreSQL</span>
-         </div>
-         <span class="text-xs text-[var(--accent)] flex items-center gap-1 font-medium group-hover:translate-x-0.5 transition-transform">
-          Details <i class="hgi-stroke hgi-arrow-up-right-01 text-10"></i>
-         </span>
-        </div>
-       </div>
-
-       <!-- Project 4: SmartSLead CRM -->
-       <div class="project-card group rounded-xl p-5 border border-[var(--accent)]/10 bg-card hover:border-[var(--accent)]/30 transition-all duration-300 flex flex-col justify-between cursor-pointer" role="button" tabindex="0" aria-label="Open SmartSLead case study" aria-haspopup="dialog" aria-controls="project-modal" onclick="openModal('smartslead', this)">
-        <div>
-         <div class="flex items-center justify-between gap-2">
-          <span class="text-10 text-[var(--accent)] px-2.5 py-0.5 rounded-md bg-[var(--accent)]/10 border border-[var(--accent)]/15 font-medium">CRM & Sales</span>
-          <span class="text-10 text-emerald-400 font-medium flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span> Analytics</span>
-         </div>
-         <h3 class="text-base font-semibold text-primary mt-3 group-hover:text-[var(--accent)] transition-colors">SmartSLead - Sales & Lead CRM</h3>
-         <p class="text-xs text-muted mt-2 leading-relaxed">Lead pipeline visualization, deal staging, conversion funnels, follow-up notifications, and client engagement analytics.</p>
-         
-         <div class="mt-4 p-2.5 rounded-lg bg-[var(--accent)]/5 border border-[var(--accent)]/8 text-11 text-secondary">
-          <span class="text-[var(--accent)] font-medium">Key Result:</span> Accelerated sales closing cycles by providing real-time pipeline visibility.
-         </div>
-        </div>
-
-        <div class="mt-4 pt-3 border-t border-[var(--accent)]/8 flex items-center justify-between">
-         <div class="flex flex-wrap gap-1.5">
-          <span class="text-10 px-2 py-0.5 rounded bg-[var(--accent)]/5 border border-[var(--accent)]/8 text-[var(--accent)]/70">ASP.NET Core</span>
-          <span class="text-10 px-2 py-0.5 rounded bg-[var(--accent)]/5 border border-[var(--accent)]/8 text-[var(--accent)]/70">RESTful API</span>
-         </div>
-         <span class="text-xs text-[var(--accent)] flex items-center gap-1 font-medium group-hover:translate-x-0.5 transition-transform">
-          Details <i class="hgi-stroke hgi-arrow-up-right-01 text-10"></i>
-         </span>
-        </div>
-       </div>
-
-       <!-- Project 5: OKR Management -->
-       <div class="project-card group rounded-xl p-5 border border-[var(--accent)]/10 bg-card hover:border-[var(--accent)]/30 transition-all duration-300 flex flex-col justify-between cursor-pointer" role="button" tabindex="0" aria-label="Open OKR case study" aria-haspopup="dialog" aria-controls="project-modal" onclick="openModal('okr', this)">
-        <div>
-         <div class="flex items-center justify-between gap-2">
-          <span class="text-10 text-[var(--accent)] px-2.5 py-0.5 rounded-md bg-[var(--accent)]/10 border border-[var(--accent)]/15 font-medium">Productivity</span>
-          <span class="text-10 text-emerald-400 font-medium flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span> KPI Engine</span>
-         </div>
-         <h3 class="text-base font-semibold text-primary mt-3 group-hover:text-[var(--accent)] transition-colors">OKR & Goal Tracking System</h3>
-         <p class="text-xs text-muted mt-2 leading-relaxed">Company-wide objective alignment, cascading department goals, milestone tracking, and automated performance reporting.</p>
-         
-         <div class="mt-4 p-2.5 rounded-lg bg-[var(--accent)]/5 border border-[var(--accent)]/8 text-11 text-secondary">
-          <span class="text-[var(--accent)] font-medium">Key Result:</span> Clear accountability matrix connecting company OKRs to daily developer tasks.
-         </div>
-        </div>
-
-        <div class="mt-4 pt-3 border-t border-[var(--accent)]/8 flex items-center justify-between">
-         <div class="flex flex-wrap gap-1.5">
-          <span class="text-10 px-2 py-0.5 rounded bg-[var(--accent)]/5 border border-[var(--accent)]/8 text-[var(--accent)]/70">ASP.NET Core</span>
-          <span class="text-10 px-2 py-0.5 rounded bg-[var(--accent)]/5 border border-[var(--accent)]/8 text-[var(--accent)]/70">PostgreSQL</span>
-         </div>
-         <span class="text-xs text-[var(--accent)] flex items-center gap-1 font-medium group-hover:translate-x-0.5 transition-transform">
-          Details <i class="hgi-stroke hgi-arrow-up-right-01 text-10"></i>
-         </span>
-        </div>
-       </div>
-
-       <!-- Project 6: Custom Project CTA Card -->
-       <div class="rounded-xl p-5 border border-dashed border-[var(--accent)]/30 bg-[var(--accent)]/[0.02] hover:bg-[var(--accent)]/[0.05] transition-all duration-300 flex flex-col justify-between">
-        <div>
-         <span class="text-10 text-[var(--accent)] px-2.5 py-0.5 rounded-md bg-[var(--accent)]/10 border border-[var(--accent)]/20 font-medium">Have a Custom Idea?</span>
-         <h3 class="text-base font-semibold text-primary mt-3">Need a Tailored System for Your Business?</h3>
-         <p class="text-xs text-muted mt-2 leading-relaxed">From architecture design to end-to-end full-stack development, I turn complex specifications into rock-solid software.</p>
-         
-         <div class="mt-4 space-y-1.5 text-11 text-secondary">
-          <div class="flex items-center gap-2"><i class="hgi-stroke hgi-tick-02 text-[var(--accent)] text-xs"></i> <span>Fixed-price or dedicated hourly contract</span></div>
-          <div class="flex items-center gap-2"><i class="hgi-stroke hgi-tick-02 text-[var(--accent)] text-xs"></i> <span>Direct daily communication & fast delivery</span></div>
-         </div>
-        </div>
-
-        <div class="mt-5 pt-3">
-         <button onclick="requestCustomService('Custom Enterprise Solution')" class="w-full btn-primary !py-2.5 text-xs flex items-center justify-center gap-1.5">
-          <span>Start Your Project</span>
-          <i class="hgi-stroke hgi-arrow-right-01 text-xs"></i>
-         </button>
-        </div>
-       </div>
-
-      </div>
-
-     </div>
-    </section>
-
-
-
-      <!-- Services Tab -->
-      <section class="tab-content flex min-h-full w-full flex-col" id="tab-services" role="tabpanel" aria-labelledby="tab-trigger-services" aria-hidden="true" data-tab-name="services">
-      <div class="tab-panel-inner flex min-h-full w-full flex-col p-[5%] px-[8%] max-lg:px-6 max-md:px-4 gap-8">
-       
-       <!-- Section Header -->
-       <div class="section-head flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[var(--accent)]/10 pb-4">
-        <div>
-         <span class="text-10 text-dim uppercase tracking-wider">What I offer</span>
-         <h2 class="text-2xl font-semibold text-primary mt-1 max-md:text-xl">ASP.NET Core & Backend Development Services</h2>
-        </div>
-        <p class="text-xs text-muted max-w-[380px] max-md:text-11">
-         Choose a default service package or request a custom build. Click <strong>"Inquire Now"</strong> to start.
-        </p>
-       </div>
-
-        <!-- Category Filter Tabs -->
-        <div class="service-filter-list flex flex-wrap gap-2" role="tablist" aria-label="Service categories">
-         <button type="button" class="service-filter-tab btn-primary !px-3 !py-1.5 text-xs whitespace-nowrap transition-all" role="tab" aria-selected="true" data-filter="all">All Services</button>
-         <button type="button" class="service-filter-tab btn-outline !px-3 !py-1.5 text-xs whitespace-nowrap transition-all" role="tab" aria-selected="false" data-filter="product">Product Development</button>
-         <button type="button" class="service-filter-tab btn-outline !px-3 !py-1.5 text-xs whitespace-nowrap transition-all" role="tab" aria-selected="false" data-filter="platform">Platform Engineering</button>
-         <button type="button" class="service-filter-tab btn-outline !px-3 !py-1.5 text-xs whitespace-nowrap transition-all" role="tab" aria-selected="false" data-filter="integration">Integration & Recovery</button>
-         <button type="button" class="service-filter-tab btn-outline !px-3 !py-1.5 text-xs whitespace-nowrap transition-all" role="tab" aria-selected="false" data-filter="engagement">Engagement Model</button>
-        </div>
-
-        <!-- Services Grid -->
-        <div class="space-y-10" id="services-grid">
-         
-         <!-- Category 1: Product Development -->
-         <div data-category="product"><div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          
-           <!-- SaaS Platform Development -->
-           <div class="rounded-xl p-5 border border-[var(--accent)]/10 bg-card hover:border-[var(--accent)]/30 transition-all duration-300 flex flex-col justify-between">
-            <div>
-             <div class="service-card-head flex items-center gap-3 mb-3">
-              <div class="w-9 h-9 shrink-0 rounded-lg bg-[var(--accent)]/10 flex items-center justify-center text-[var(--accent)] text-base">
-               <i class="hgi-stroke hgi-cloud"></i>
-              </div>
-              <h3 class="text-base font-semibold text-primary leading-snug">SaaS Platform Development</h3>
-             </div>
-             <p class="text-xs text-muted mt-2 leading-relaxed">Turn your product idea into a secure, multi-tenant SaaS application ready for paying customers.</p>
-             
-             <ul class="mt-4 space-y-2 text-xs text-secondary">
-              <li class="flex items-center gap-2"><i class="hgi-stroke hgi-checkmark-circle-01 text-[var(--accent)] text-10"></i> Multi-tenant data architecture</li>
-              <li class="flex items-center gap-2"><i class="hgi-stroke hgi-checkmark-circle-01 text-[var(--accent)] text-10"></i> Granular RBAC & JWT Authentication</li>
-              <li class="flex items-center gap-2"><i class="hgi-stroke hgi-checkmark-circle-01 text-[var(--accent)] text-10"></i> Subscription & billing integration</li>
-              <li class="flex items-center gap-2"><i class="hgi-stroke hgi-checkmark-circle-01 text-[var(--accent)] text-10"></i> Admin control & analytics dashboards</li>
-             </ul>
-            </div>
-
-            <div class="mt-6 pt-4 border-t border-[var(--accent)]/8 flex items-center gap-2">
-             <button onclick="requestCustomService('SaaS Platform Development')" class="flex-1 btn-primary !py-2 text-xs flex items-center justify-center gap-1">
-              <span>Inquire for SaaS</span>
-              <i class="hgi-stroke hgi-arrow-right-01 text-10"></i>
-             </button>
-             <a href="https://wa.me/8801906750597?text=Hi%20Borhan%2C%20I%20want%20to%20discuss%20a%20SaaS%20Platform%20Development%20project." target="_blank" rel="noopener noreferrer" class="link !w-8 !h-8 text-xs" title="Chat on WhatsApp">
-              <i class="hgi-stroke hgi-whatsapp"></i>
-             </a>
-            </div>
-           </div>
-
-           <!-- REST API & Backend Development -->
-           <div class="rounded-xl p-5 border border-[var(--accent)]/10 bg-card hover:border-[var(--accent)]/30 transition-all duration-300 flex flex-col justify-between">
-            <div>
-             <div class="service-card-head flex items-center gap-3 mb-3">
-              <div class="w-9 h-9 shrink-0 rounded-lg bg-[var(--accent)]/10 flex items-center justify-center text-[var(--accent)] text-base">
-               <i class="hgi-stroke hgi-api"></i>
-              </div>
-              <h3 class="text-base font-semibold text-primary leading-snug">REST API & Backend Development</h3>
-             </div>
-             <p class="text-xs text-muted mt-2 leading-relaxed">High-throughput, secure backend APIs for mobile apps, web clients, and third-party integrations.</p>
-             
-             <ul class="mt-4 space-y-2 text-xs text-secondary">
-              <li class="flex items-center gap-2"><i class="hgi-stroke hgi-checkmark-circle-01 text-[var(--accent)] text-10"></i> ASP.NET Core Web API (.NET 8 / .NET 9)</li>
-              <li class="flex items-center gap-2"><i class="hgi-stroke hgi-checkmark-circle-01 text-[var(--accent)] text-10"></i> Rate limiting, caching, JWT auth & RBAC</li>
-              <li class="flex items-center gap-2"><i class="hgi-stroke hgi-checkmark-circle-01 text-[var(--accent)] text-10"></i> Swagger/OpenAPI & Postman documentation</li>
-              <li class="flex items-center gap-2"><i class="hgi-stroke hgi-checkmark-circle-01 text-[var(--accent)] text-10"></i> Stripe, bKash, 3rd-party webhook hooks</li>
-             </ul>
-            </div>
-
-            <div class="mt-6 pt-4 border-t border-[var(--accent)]/8 flex items-center gap-2">
-             <button onclick="requestCustomService('REST API & Backend Development')" class="flex-1 btn-primary !py-2 text-xs flex items-center justify-center gap-1">
-              <span>Inquire for APIs</span>
-              <i class="hgi-stroke hgi-arrow-right-01 text-10"></i>
-             </button>
-             <a href="https://wa.me/8801906750597?text=Hi%20Borhan%2C%20I%20need%20REST%20API%20and%20backend%20development%20work." target="_blank" rel="noopener noreferrer" class="link !w-8 !h-8 text-xs" title="Chat on WhatsApp">
-              <i class="hgi-stroke hgi-whatsapp"></i>
-             </a>
-            </div>
-           </div>
-
-           <!-- Full-Stack Web Development -->
-           <div class="rounded-xl p-5 border border-[var(--accent)]/10 bg-card hover:border-[var(--accent)]/30 transition-all duration-300 flex flex-col justify-between">
-            <div>
-             <div class="service-card-head flex items-center gap-3 mb-3">
-              <div class="w-9 h-9 shrink-0 rounded-lg bg-[var(--accent)]/10 flex items-center justify-center text-[var(--accent)] text-base">
-               <i class="hgi-stroke hgi-globe"></i>
-              </div>
-              <h3 class="text-base font-semibold text-primary leading-snug">Full-Stack Web Development</h3>
-             </div>
-             <p class="text-xs text-muted mt-2 leading-relaxed">End-to-end web apps with robust ASP.NET Core backend, clean APIs, and modern responsive UI.</p>
-             
-             <ul class="mt-4 space-y-2 text-xs text-secondary">
-              <li class="flex items-center gap-2"><i class="hgi-stroke hgi-checkmark-circle-01 text-[var(--accent)] text-10"></i> ASP.NET Core MVC / Razor Pages / Web API</li>
-              <li class="flex items-center gap-2"><i class="hgi-stroke hgi-checkmark-circle-01 text-[var(--accent)] text-10"></i> Responsive Tailwind CSS / Bootstrap UI</li>
-              <li class="flex items-center gap-2"><i class="hgi-stroke hgi-checkmark-circle-01 text-[var(--accent)] text-10"></i> Server-side rendering for SEO & speed</li>
-              <li class="flex items-center gap-2"><i class="hgi-stroke hgi-checkmark-circle-01 text-[var(--accent)] text-10"></i> CI/CD, Docker, Azure/AWS/Vercel deploy</li>
-             </ul>
-            </div>
-
-            <div class="mt-6 pt-4 border-t border-[var(--accent)]/8 flex items-center gap-2">
-             <button onclick="requestCustomService('Full-Stack Web Development')" class="flex-1 btn-primary !py-2 text-xs flex items-center justify-center gap-1">
-              <span>Build Full-Stack</span>
-              <i class="hgi-stroke hgi-arrow-right-01 text-10"></i>
-             </button>
-             <a href="https://wa.me/8801906750597?text=Hi%20Borhan%2C%20I%20want%20to%20build%20a%20Full-Stack%20Web%20Application." target="_blank" rel="noopener noreferrer" class="link !w-8 !h-8 text-xs" title="Chat on WhatsApp">
-              <i class="hgi-stroke hgi-whatsapp"></i>
-             </a>
-            </div>
-           </div>
-
-           <!-- Software R&D / Prototyping -->
-           <div class="rounded-xl p-5 border border-[var(--accent)]/10 bg-card hover:border-[var(--accent)]/30 transition-all duration-300 flex flex-col justify-between">
-            <div>
-             <div class="service-card-head flex items-center gap-3 mb-3">
-              <div class="w-9 h-9 shrink-0 rounded-lg bg-[var(--accent)]/10 flex items-center justify-center text-[var(--accent)] text-base">
-               <i class="hgi-stroke hgi-flask"></i>
-              </div>
-              <h3 class="text-base font-semibold text-primary leading-snug">Software R&D / Prototyping</h3>
-             </div>
-             <p class="text-xs text-muted mt-2 leading-relaxed">Explore new tech, validate ideas, or build proof-of-concepts before committing to full development.</p>
-             
-             <ul class="mt-4 space-y-2 text-xs text-secondary">
-              <li class="flex items-center gap-2"><i class="hgi-stroke hgi-checkmark-circle-01 text-[var(--accent)] text-10"></i> Technical feasibility studies & spikes</li>
-              <li class="flex items-center gap-2"><i class="hgi-stroke hgi-checkmark-circle-01 text-[var(--accent)] text-10"></i> Rapid prototypes & MVPs in weeks</li>
-              <li class="flex items-center gap-2"><i class="hgi-stroke hgi-checkmark-circle-01 text-[var(--accent)] text-10"></i> Architecture decision records (ADRs)</li>
-              <li class="flex items-center gap-2"><i class="hgi-stroke hgi-checkmark-circle-01 text-[var(--accent)] text-10"></i> New stack evaluation (e.g., .NET Aspire, Dapr)</li>
-             </ul>
-            </div>
-
-            <div class="mt-6 pt-4 border-t border-[var(--accent)]/8 flex items-center gap-2">
-             <button onclick="requestCustomService('Software R&D / Prototyping')" class="flex-1 btn-primary !py-2 text-xs flex items-center justify-center gap-1">
-              <span>Start R&D</span>
-              <i class="hgi-stroke hgi-arrow-right-01 text-10"></i>
-             </button>
-             <a href="https://wa.me/8801906750597?text=Hi%20Borhan%2C%20I%20want%20to%20do%20software%20R%26D%20or%20build%20a%20prototype." target="_blank" rel="noopener noreferrer" class="link !w-8 !h-8 text-xs" title="Chat on WhatsApp">
-              <i class="hgi-stroke hgi-whatsapp"></i>
-             </a>
-            </div>
-           </div>
-
-          </div>
-         </div>
-
-         <!-- Category 2: Platform Engineering -->
-         <div data-category="platform"><div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          
-           <!-- Database Design & Optimization -->
-           <div class="rounded-xl p-5 border border-[var(--accent)]/10 bg-card hover:border-[var(--accent)]/30 transition-all duration-300 flex flex-col justify-between">
-            <div>
-             <div class="service-card-head flex items-center gap-3 mb-3">
-              <div class="w-9 h-9 shrink-0 rounded-lg bg-[var(--accent)]/10 flex items-center justify-center text-[var(--accent)] text-base">
-               <i class="hgi-stroke hgi-database"></i>
-              </div>
-              <h3 class="text-base font-semibold text-primary leading-snug">Database Design & Optimization</h3>
-             </div>
-             <p class="text-xs text-muted mt-2 leading-relaxed">Fix slow queries, restructure schemas, and eliminate bottlenecks in PostgreSQL & SQL Server.</p>
-             
-             <ul class="mt-4 space-y-2 text-xs text-secondary">
-              <li class="flex items-center gap-2"><i class="hgi-stroke hgi-checkmark-circle-01 text-[var(--accent)] text-10"></i> Query optimization & index profiling</li>
-              <li class="flex items-center gap-2"><i class="hgi-stroke hgi-checkmark-circle-01 text-[var(--accent)] text-10"></i> EF Core LINQ performance tuning</li>
-              <li class="flex items-center gap-2"><i class="hgi-stroke hgi-checkmark-circle-01 text-[var(--accent)] text-10"></i> Complex schema modeling & migration</li>
-              <li class="flex items-center gap-2"><i class="hgi-stroke hgi-checkmark-circle-01 text-[var(--accent)] text-10"></i> Automated backup & data integrity audits</li>
-             </ul>
-            </div>
-
-            <div class="mt-6 pt-4 border-t border-[var(--accent)]/8 flex items-center gap-2">
-             <button onclick="requestCustomService('Database Design & Optimization')" class="flex-1 btn-primary !py-2 text-xs flex items-center justify-center gap-1">
-              <span>Fix My Database</span>
-              <i class="hgi-stroke hgi-arrow-right-01 text-10"></i>
-             </button>
-             <a href="https://wa.me/8801906750597?text=Hi%20Borhan%2C%20I%20have%20a%20database%20optimization%20requirement." target="_blank" rel="noopener noreferrer" class="link !w-8 !h-8 text-xs" title="Chat on WhatsApp">
-              <i class="hgi-stroke hgi-whatsapp"></i>
-             </a>
-            </div>
-           </div>
-
-           <!-- Performance Booster for Your Existing Apps -->
-           <div class="rounded-xl p-5 border border-[var(--accent)]/10 bg-card hover:border-[var(--accent)]/30 transition-all duration-300 flex flex-col justify-between">
-            <div>
-             <div class="service-card-head flex items-center gap-3 mb-3">
-              <div class="w-9 h-9 shrink-0 rounded-lg bg-[var(--accent)]/10 flex items-center justify-center text-[var(--accent)] text-base">
-               <i class="hgi-stroke hgi-rocket"></i>
-              </div>
-              <h3 class="text-base font-semibold text-primary leading-snug">Performance Booster for Your Existing Apps</h3>
-             </div>
-             <p class="text-xs text-muted mt-2 leading-relaxed">Your app works but it's slow. I profile, cache, optimize queries, and tune the stack so it scales.</p>
-             
-             <ul class="mt-4 space-y-2 text-xs text-secondary">
-              <li class="flex items-center gap-2"><i class="hgi-stroke hgi-checkmark-circle-01 text-[var(--accent)] text-10"></i> Profiling & bottleneck detection (dotTrace, PerfView)</li>
-              <li class="flex items-center gap-2"><i class="hgi-stroke hgi-checkmark-circle-01 text-[var(--accent)] text-10"></i> Redis caching & response compression</li>
-              <li class="flex items-center gap-2"><i class="hgi-stroke hgi-checkmark-circle-01 text-[var(--accent)] text-10"></i> EF Core query optimization & N+1 fixes</li>
-              <li class="flex items-center gap-2"><i class="hgi-stroke hgi-checkmark-circle-01 text-[var(--accent)] text-10"></i> Load testing & capacity planning</li>
-             </ul>
-            </div>
-
-            <div class="mt-6 pt-4 border-t border-[var(--accent)]/8 flex items-center gap-2">
-             <button onclick="requestCustomService('Performance Booster for Your Existing Apps')" class="flex-1 btn-primary !py-2 text-xs flex items-center justify-center gap-1">
-              <span>Boost Performance</span>
-              <i class="hgi-stroke hgi-arrow-right-01 text-10"></i>
-             </button>
-             <a href="https://wa.me/8801906750597?text=Hi%20Borhan%2C%20my%20application%20is%20slow%20and%20needs%20performance%20optimization." target="_blank" rel="noopener noreferrer" class="link !w-8 !h-8 text-xs" title="Chat on WhatsApp">
-              <i class="hgi-stroke hgi-whatsapp"></i>
-             </a>
-            </div>
-           </div>
-
-           <!-- Background Jobs & Worker Services -->
-           <div class="rounded-xl p-5 border border-[var(--accent)]/10 bg-card hover:border-[var(--accent)]/30 transition-all duration-300 flex flex-col justify-between">
-            <div>
-             <div class="service-card-head flex items-center gap-3 mb-3">
-              <div class="w-9 h-9 shrink-0 rounded-lg bg-[var(--accent)]/10 flex items-center justify-center text-[var(--accent)] text-base">
-               <i class="hgi-stroke hgi-cpu"></i>
-              </div>
-              <h3 class="text-base font-semibold text-primary leading-snug">Background Jobs & Worker Services</h3>
-             </div>
-             <p class="text-xs text-muted mt-2 leading-relaxed">Reliable async processing — queues, scheduling, retries, and long-running tasks that don't block your API.</p>
-             
-             <ul class="mt-4 space-y-2 text-xs text-secondary">
-              <li class="flex items-center gap-2"><i class="hgi-stroke hgi-checkmark-circle-01 text-[var(--accent)] text-10"></i> Hangfire, Quartz, MassTransit, hosted services</li>
-              <li class="flex items-center gap-2"><i class="hgi-stroke hgi-checkmark-circle-01 text-[var(--accent)] text-10"></i> Job queues, retries, dead-letter handling</li>
-              <li class="flex items-center gap-2"><i class="hgi-stroke hgi-checkmark-circle-01 text-[var(--accent)] text-10"></i> Scheduled/cron jobs & recurring tasks</li>
-              <li class="flex items-center gap-2"><i class="hgi-stroke hgi-checkmark-circle-01 text-[var(--accent)] text-10"></i> Distributed locking & idempotency</li>
-             </ul>
-            </div>
-
-            <div class="mt-6 pt-4 border-t border-[var(--accent)]/8 flex items-center gap-2">
-             <button onclick="requestCustomService('Background Jobs & Worker Services')" class="flex-1 btn-primary !py-2 text-xs flex items-center justify-center gap-1">
-              <span>Add Background Jobs</span>
-              <i class="hgi-stroke hgi-arrow-right-01 text-10"></i>
-             </button>
-             <a href="https://wa.me/8801906750597?text=Hi%20Borhan%2C%20I%20need%20background%20job%20processing%20or%20worker%20services." target="_blank" rel="noopener noreferrer" class="link !w-8 !h-8 text-xs" title="Chat on WhatsApp">
-              <i class="hgi-stroke hgi-whatsapp"></i>
-             </a>
-            </div>
-           </div>
-
-           <!-- Legacy .NET Migration & Modernization -->
-           <div class="rounded-xl p-5 border border-[var(--accent)]/10 bg-card hover:border-[var(--accent)]/30 transition-all duration-300 flex flex-col justify-between">
-            <div>
-             <div class="service-card-head flex items-center gap-3 mb-3">
-              <div class="w-9 h-9 shrink-0 rounded-lg bg-[var(--accent)]/10 flex items-center justify-center text-[var(--accent)] text-base">
-               <i class="hgi-stroke hgi-arrow-up-right-01"></i>
-              </div>
-              <h3 class="text-base font-semibold text-primary leading-snug">Legacy .NET Migration & Modernization</h3>
-             </div>
-             <p class="text-xs text-muted mt-2 leading-relaxed">Move from .NET Framework to .NET 8/9, monolith to modular, or upgrade outdated stacks safely.</p>
-             
-             <ul class="mt-4 space-y-2 text-xs text-secondary">
-              <li class="flex items-center gap-2"><i class="hgi-stroke hgi-checkmark-circle-01 text-[var(--accent)] text-10"></i> .NET Framework → .NET 8/9 migration</li>
-              <li class="flex items-center gap-2"><i class="hgi-stroke hgi-checkmark-circle-01 text-[var(--accent)] text-10"></i> Monolith → modular / clean architecture</li>
-              <li class="flex items-center gap-2"><i class="hgi-stroke hgi-checkmark-circle-01 text-[var(--accent)] text-10"></i> EF6 → EF Core, WebForms → Razor/Pages</li>
-              <li class="flex items-center gap-2"><i class="hgi-stroke hgi-checkmark-circle-01 text-[var(--accent)] text-10"></i> Zero-downtime migration strategies</li>
-             </ul>
-            </div>
-
-            <div class="mt-6 pt-4 border-t border-[var(--accent)]/8 flex items-center gap-2">
-             <button onclick="requestCustomService('Legacy .NET Migration & Modernization')" class="flex-1 btn-primary !py-2 text-xs flex items-center justify-center gap-1">
-              <span>Modernize Legacy</span>
-              <i class="hgi-stroke hgi-arrow-right-01 text-10"></i>
-             </button>
-             <a href="https://wa.me/8801906750597?text=Hi%20Borhan%2C%20I%20need%20to%20migrate%20my%20legacy%20.NET%20application." target="_blank" rel="noopener noreferrer" class="link !w-8 !h-8 text-xs" title="Chat on WhatsApp">
-              <i class="hgi-stroke hgi-whatsapp"></i>
-             </a>
-            </div>
-           </div>
-
-          </div>
-         </div>
-
-         <!-- Category 3: Integration & Recovery -->
-         <div data-category="integration"><div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          
-           <!-- API Integration & Webhooks -->
-           <div class="rounded-xl p-5 border border-[var(--accent)]/10 bg-card hover:border-[var(--accent)]/30 transition-all duration-300 flex flex-col justify-between">
-            <div>
-             <div class="service-card-head flex items-center gap-3 mb-3">
-              <div class="w-9 h-9 shrink-0 rounded-lg bg-[var(--accent)]/10 flex items-center justify-center text-[var(--accent)] text-base">
-               <i class="hgi-stroke hgi-link"></i>
-              </div>
-              <h3 class="text-base font-semibold text-primary leading-snug">API Integration & Webhooks</h3>
-             </div>
-             <p class="text-xs text-muted mt-2 leading-relaxed">Connect your app to the services your business runs on — payments, messaging, ERPs, CRMs, and more.</p>
-             
-             <ul class="mt-4 space-y-2 text-xs text-secondary">
-              <li class="flex items-center gap-2"><i class="hgi-stroke hgi-checkmark-circle-01 text-[var(--accent)] text-10"></i> Stripe, PayPal, bKash, Nagad, SSLCommerz</li>
-              <li class="flex items-center gap-2"><i class="hgi-stroke hgi-checkmark-circle-01 text-[var(--accent)] text-10"></i> Twilio/SMS, SendGrid/Email, push notifications</li>
-              <li class="flex items-center gap-2"><i class="hgi-stroke hgi-checkmark-circle-01 text-[var(--accent)] text-10"></i> ERP, CRM, accounting & shipping APIs</li>
-              <li class="flex items-center gap-2"><i class="hgi-stroke hgi-checkmark-circle-01 text-[var(--accent)] text-10"></i> Webhook receivers, retries, idempotency</li>
-             </ul>
-            </div>
-
-            <div class="mt-6 pt-4 border-t border-[var(--accent)]/8 flex items-center gap-2">
-             <button onclick="requestCustomService('API Integration & Webhooks')" class="flex-1 btn-primary !py-2 text-xs flex items-center justify-center gap-1">
-              <span>Integrate APIs</span>
-              <i class="hgi-stroke hgi-arrow-right-01 text-10"></i>
-             </button>
-             <a href="https://wa.me/8801906750597?text=Hi%20Borhan%2C%20I%20need%20API%20integration%20or%20webhook%20implementation." target="_blank" rel="noopener noreferrer" class="link !w-8 !h-8 text-xs" title="Chat on WhatsApp">
-              <i class="hgi-stroke hgi-whatsapp"></i>
-             </a>
-            </div>
-           </div>
-
-           <!-- Bug Fixing & Project Rescue -->
-           <div class="rounded-xl p-5 border border-[var(--accent)]/10 bg-card hover:border-[var(--accent)]/30 transition-all duration-300 flex flex-col justify-between">
-            <div>
-             <div class="service-card-head flex items-center gap-3 mb-3">
-              <div class="w-9 h-9 shrink-0 rounded-lg bg-[var(--accent)]/10 flex items-center justify-center text-[var(--accent)] text-base">
-               <i class="hgi-stroke hgi-tools"></i>
-              </div>
-              <h3 class="text-base font-semibold text-primary leading-snug">Bug Fixing & Project Rescue</h3>
-             </div>
-             <p class="text-xs text-muted mt-2 leading-relaxed">Your developer left, the app is broken, or performance is tanking. I diagnose, stabilize, and ship fixes fast.</p>
-             
-             <ul class="mt-4 space-y-2 text-xs text-secondary">
-              <li class="flex items-center gap-2"><i class="hgi-stroke hgi-checkmark-circle-01 text-[var(--accent)] text-10"></i> Crash fixes, memory leaks, deadlocks</li>
-              <li class="flex items-center gap-2"><i class="hgi-stroke hgi-checkmark-circle-01 text-[var(--accent)] text-10"></i> Slow query & API latency optimization</li>
-              <li class="flex items-center gap-2"><i class="hgi-stroke hgi-checkmark-circle-01 text-[var(--accent)] text-10"></i> Security audits & vulnerability patching</li>
-              <li class="flex items-center gap-2"><i class="hgi-stroke hgi-checkmark-circle-01 text-[var(--accent)] text-10"></i> Tech debt cleanup & .NET upgrades</li>
-             </ul>
-            </div>
-
-            <div class="mt-6 pt-4 border-t border-[var(--accent)]/8 flex items-center gap-2">
-             <button onclick="requestCustomService('Bug Fixing & Project Rescue')" class="flex-1 btn-primary !py-2 text-xs flex items-center justify-center gap-1">
-              <span>Rescue My Project</span>
-              <i class="hgi-stroke hgi-arrow-right-01 text-10"></i>
-             </button>
-             <a href="https://wa.me/8801906750597?text=Hi%20Borhan%2C%20I%20have%20a%20broken%20project%20that%20needs%20urgent%20fixes." target="_blank" rel="noopener noreferrer" class="link !w-8 !h-8 text-xs" title="Chat on WhatsApp">
-              <i class="hgi-stroke hgi-whatsapp"></i>
-             </a>
-            </div>
-           </div>
-
-          </div>
-         </div>
-
-         <!-- Category 4: Engagement Model -->
-         <div data-category="engagement"><div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-lg mx-auto">
-          
-           <!-- Dedicated Developer / Contract -->
-           <div class="rounded-xl p-5 border border-[var(--accent)]/10 bg-card hover:border-[var(--accent)]/30 transition-all duration-300 flex flex-col justify-between">
-            <div>
-             <div class="service-card-head flex items-center gap-3 mb-3">
-              <div class="w-9 h-9 shrink-0 rounded-lg bg-[var(--accent)]/15 flex items-center justify-center text-[var(--accent)] text-base">
-               <i class="hgi-stroke hgi-user-star"></i>
-              </div>
-              <h3 class="text-base font-semibold text-primary leading-snug">Dedicated Developer / Contract</h3>
-             </div>
-             <p class="text-xs text-muted mt-2 leading-relaxed">Hire me as your dedicated backend engineer for ongoing sprint cycles, product features, or code audit.</p>
-             
-             <ul class="mt-4 space-y-2 text-xs text-secondary">
-              <li class="flex items-center gap-2"><i class="hgi-stroke hgi-checkmark-circle-01 text-[var(--accent)] text-10"></i> Hourly or monthly retainer contracts</li>
-              <li class="flex items-center gap-2"><i class="hgi-stroke hgi-checkmark-circle-01 text-[var(--accent)] text-10"></i> Direct Git pull requests & code reviews</li>
-              <li class="flex items-center gap-2"><i class="hgi-stroke hgi-checkmark-circle-01 text-[var(--accent)] text-10"></i> Async + daily sprint alignment</li>
-              <li class="flex items-center gap-2"><i class="hgi-stroke hgi-checkmark-circle-01 text-[var(--accent)] text-10"></i> 100% IP ownership & NDA ready</li>
-             </ul>
-            </div>
-
-            <div class="mt-6 pt-4 border-t border-[var(--accent)]/15 flex items-center gap-2">
-             <button onclick="requestCustomService('Dedicated Developer / Retainer Contract')" class="flex-1 btn-primary !py-2 text-xs flex items-center justify-center gap-1">
-              <span>Hire Dedicated</span>
-              <i class="hgi-stroke hgi-arrow-right-01 text-10"></i>
-             </button>
-             <a href="https://wa.me/8801906750597?text=Hi%20Borhan%2C%20I%20want%20to%20hire%20you%20as%20a%20dedicated%20developer%20or%20contractor." target="_blank" rel="noopener noreferrer" class="link !w-8 !h-8 text-xs" title="Chat on WhatsApp">
-              <i class="hgi-stroke hgi-whatsapp"></i>
-             </a>
-            </div>
-           </div>
-
-           <!-- Empty placeholder for 2-column balance (or could add another engagement model later) -->
-           <div class="hidden md:block"></div>
-
-          </div>
-         </div>
-
-        </div><!-- Client Workflow Section: How We Work Together -->
-       <div class="mt-4 rounded-2xl p-6 bg-card border border-[var(--accent)]/15">
-        <div class="mb-4">
-         <span class="text-10 text-[var(--accent)] uppercase tracking-wider">How I work</span>
-         <h3 class="text-lg font-semibold text-primary mt-1">How We Work Together (Step-by-Step)</h3>
-         <p class="text-xs text-muted mt-1">A transparent, reliable process from first message to deployment.</p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
-         <div class="p-3.5 rounded-xl bg-[var(--accent)]/5 border border-[var(--accent)]/8">
-          <div class="text-sm font-semibold text-[var(--accent)]">01. Discovery</div>
-          <p class="text-xs text-muted mt-1.5 leading-relaxed">We discuss your feature requirements, user personas, timeline, and tech constraints.</p>
-         </div>
-         <div class="p-3.5 rounded-xl bg-[var(--accent)]/5 border border-[var(--accent)]/8">
-          <div class="text-sm font-semibold text-[var(--accent)]">02. Architecture</div>
-          <p class="text-xs text-muted mt-1.5 leading-relaxed">I draft the database schema, API contracts, security layer, and milestone roadmap.</p>
-         </div>
-         <div class="p-3.5 rounded-xl bg-[var(--accent)]/5 border border-[var(--accent)]/8">
-          <div class="text-sm font-semibold text-[var(--accent)]">03. Build & Test</div>
-          <p class="text-xs text-muted mt-1.5 leading-relaxed">Clean code development with regular progress updates, testing, and continuous feedback.</p>
-         </div>
-         <div class="p-3.5 rounded-xl bg-[var(--accent)]/5 border border-[var(--accent)]/8">
-          <div class="text-sm font-semibold text-[var(--accent)]">04. Launch & Support</div>
-          <p class="text-xs text-muted mt-1.5 leading-relaxed">Production deployment, thorough documentation, and post-launch bug fixes & support.</p>
-         </div>
-        </div>
-       </div>
-
-      </div>
-     </section>
-
-
-     <!-- Experience Tab -->
-     <section class="tab-content flex min-h-full w-full flex-col" id="tab-experience" role="tabpanel" aria-labelledby="tab-trigger-experience" aria-hidden="true" data-tab-name="experience">
-     <div class="tab-panel-inner flex min-h-full w-full p-[5%] px-[8%] max-lg:px-6 max-md:px-4">
-      <div class="timeline flex flex-col gap-5 w-full">
-       <!-- Experience Label -->
-       <div class="relative pl-8 py-2">
-        <span class="text-10 text-dim uppercase tracking-wider">Experience</span>
-       </div>
-
-       <!-- Job 1 -->
-       <div class="timeline-container relative mb-6">
-        <div class="glass glass-sheen rounded-xl p-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-         <div>
-          <h3 class="text-lg font-medium text-primary max-md:text-base">Junior Software Engineer</h3>
-          <p class="text-[var(--accent)] text-sm max-md:text-xs">Genuine Technology & Research Ltd</p>
-         </div>
-         <span class="text-10 text-dim tracking-wider whitespace-nowrap">Mar 2024 – Present</span>
-        </div>
-        <ul class="mt-3 space-y-2 pl-4 text-xs text-muted max-md:text-11">
-         <li class="flex items-start gap-2">
-          <span class="text-[var(--accent)] mt-0.5 text-10">&#9656;</span>
-          <span>Built and maintained backend features for enterprise SaaS workflows.</span>
-         </li>
-         <li class="flex items-start gap-2">
-          <span class="text-[var(--accent)] mt-0.5 text-10">&#9656;</span>
-          <span>Improved API reliability, access control, and database performance.</span>
-         </li>
-        </ul>
-        </div>
-       </div>
-
-       <!-- Job 2 -->
-       <div class="timeline-container relative mb-6">
-        <div class="glass glass-sheen rounded-xl p-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-         <div>
-          <h3 class="text-lg font-medium text-primary max-md:text-base">Guest Trainer - Frontend Development</h3>
-          <p class="text-[var(--accent)] text-sm max-md:text-xs">A K Khan UCEP TVET Institute</p>
-         </div>
-         <span class="text-10 text-dim tracking-wider whitespace-nowrap">Dec 2023 – Feb 2024</span>
-        </div>
-        <ul class="mt-3 space-y-2 pl-4 text-xs text-muted max-md:text-11">
-         <li class="flex items-start gap-2">
-          <span class="text-[var(--accent)] mt-0.5 text-10">&#9656;</span>
-          <span>Trained students on frontend fundamentals and project workflow.</span>
-         </li>
-         <li class="flex items-start gap-2">
-          <span class="text-[var(--accent)] mt-0.5 text-10">&#9656;</span>
-          <span>Guided learners through practical UI implementation exercises.</span>
-         </li>
-        </ul>
-        </div>
-       </div>
-
-       <!-- Education Label -->
-       <div class="relative pl-8 py-2">
-        <span class="text-10 text-dim uppercase tracking-wider">Education</span>
-       </div>
-
-       <!-- BSc -->
-       <div class="timeline-container relative mb-6">
-        <div class="glass glass-sheen rounded-xl p-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-         <div>
-          <h3 class="text-lg font-medium text-primary max-md:text-base">BSc in CSE</h3>
-          <p class="text-[var(--accent)] text-sm max-md:text-xs">Port City International University</p>
-         </div>
-         <div class="flex items-center gap-2">
-          <span class="text-10 text-dim tracking-wider whitespace-nowrap">2026 – Present</span>
-          <span class="text-10 px-1.5 py-0.5 rounded bg-[var(--accent)]/5 border border-[var(--accent)]/10 text-[var(--accent)]/60">Ongoing</span>
-         </div>
-        </div>
-        </div>
-       </div>
-
-       <!-- Diploma -->
-       <div class="timeline-container relative mb-6">
-        <div class="glass glass-sheen rounded-xl p-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-         <div>
-          <h3 class="text-lg font-medium text-primary max-md:text-base">Diploma in Computer Science</h3>
-          <p class="text-[var(--accent)] text-sm max-md:text-xs">A K Khan UCEP Polytechnic</p>
-         </div>
-         <div class="flex items-center gap-2">
-          <span class="text-10 text-dim tracking-wider whitespace-nowrap">2020 – 2024</span>
-          <span class="text-10 text-dim">GPA: 3.82/4.0</span>
-         </div>
-        </div>
-        </div>
+   </section>
+<!-- ============ 04 / Contact ============ -->
+   <section class="tab-content chapter chapter-contact" id="tab-contact" role="region" aria-labelledby="tab-trigger-contact" data-tab-name="contact">
+    <div class="chapter-marker"><span>04</span><span>Correspondence</span></div>
+    <div class="chapter-intro">
+     <h2>Start a Project or Hire Me</h2>
+     <p>Have a specific scope, an existing project that needs backend expertise, or want a custom quote? Fill out the project brief form or reach out directly for a rapid response.</p>
+    </div>
+<div class="contact-layout">
+     <div class="contact-direct">
+      <div class="channel-list">
+       <a href="mailto:mdborhan.dev@gmail.com" class="channel-row">
+        <span class="channel-label">email (direct)</span>
+        <span class="channel-value">mdborhan.dev@gmail.com <i class="hgi-stroke hgi-arrow-up-right-01" aria-hidden="true"></i></span>
+       </a>
+       <a href="https://wa.me/8801906750597?text=Hi%20Borhan%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="channel-row">
+        <span class="channel-label">whatsapp (instant response)</span>
+        <span class="channel-value">+880 1906 750597 <i class="hgi-stroke hgi-arrow-up-right-01" aria-hidden="true"></i></span>
+       </a>
+       <div class="channel-row channel-static">
+        <span class="channel-label">location &amp; availability</span>
+        <span class="channel-value">Chattogram, Bangladesh (Remote Worldwide)</span>
        </div>
       </div>
-     </div>
-    </section>
-
-
-
-     <!-- Contact Tab -->
-     <section class="tab-content flex min-h-full w-full flex-col" id="tab-contact" role="tabpanel" aria-labelledby="tab-trigger-contact" aria-hidden="true" data-tab-name="contact">
-     <div class="tab-panel-inner flex min-h-full w-full gap-10 p-[5%] px-[8%] max-lg:flex-col max-lg:gap-8 max-lg:px-6 max-md:px-4 max-md:gap-6">
-      <!-- Left: Contact Info -->
-      <div class="flex-1 flex flex-col justify-center">
-       <div class="text-10 uppercase tracking-widest text-[var(--accent)] mb-2">Let&rsquo;s connect</div>
-       <h2 class="text-3xl font-semibold text-primary tracking-tight mb-2 max-md:text-2xl">Start a Project or Hire Me</h2>
-       <p class="text-sm text-muted mb-6 leading-relaxed max-md:text-xs">
-        Have a specific scope, an existing project that needs backend expertise, or want a custom quote? Fill out the project brief form or reach out directly for a rapid response.
-       </p>
-
-       <div class="space-y-3.5 max-md:space-y-3">
-        <a href="mailto:mdborhan.dev@gmail.com" class="flex items-center gap-4 group p-4 rounded-xl bg-card border border-[var(--accent)]/8 hover:border-[var(--accent)]/25 transition-all duration-300 max-md:p-3 max-md:gap-3">
-         <div class="w-11 h-11 rounded-xl bg-[var(--accent)]/10 flex items-center justify-center text-[var(--accent)]/70 text-sm group-hover:scale-105 transition-transform max-md:w-9 max-md:h-9 max-md:text-xs">
-          <i class="hgi-stroke hgi-mail-01"></i>
-         </div>
-         <div>
-          <p class="text-10 text-dim uppercase tracking-wider">email (direct)</p>
-          <p class="text-sm text-primary max-md:text-xs font-medium">mdborhan.dev@gmail.com</p>
-         </div>
-        </a>
-        
-        <a href="https://wa.me/8801906750597?text=Hi%20Borhan%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 group p-4 rounded-xl bg-card border border-[var(--accent)]/8 hover:border-[var(--accent)]/25 transition-all duration-300 max-md:p-3 max-md:gap-3">
-         <div class="w-11 h-11 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-400 text-sm group-hover:scale-105 transition-transform max-md:w-9 max-md:h-9 max-md:text-xs">
-          <i class="hgi-stroke hgi-whatsapp"></i>
-         </div>
-         <div>
-          <p class="text-10 text-dim uppercase tracking-wider">whatsapp (instant response)</p>
-          <p class="text-sm text-primary max-md:text-xs font-medium">+880 1906 750597</p>
-         </div>
-        </a>
-
-        <div class="flex items-center gap-4 p-4 rounded-xl bg-card border border-[var(--accent)]/8 max-md:p-3 max-md:gap-3">
-         <div class="w-11 h-11 rounded-xl bg-[var(--accent)]/10 flex items-center justify-center text-[var(--accent)]/70 text-sm max-md:w-9 max-md:h-9 max-md:text-xs">
-          <i class="hgi-stroke hgi-location-01"></i>
-         </div>
-         <div>
-          <p class="text-10 text-dim uppercase tracking-wider">location & availability</p>
-          <p class="text-sm text-primary max-md:text-xs font-medium">Chattogram, Bangladesh (Remote Worldwide)</p>
-         </div>
-        </div>
-       </div>
-
-       <div class="mt-6 p-4 rounded-xl bg-[var(--accent)]/5 border border-[var(--accent)]/10">
-        <p class="text-11 text-secondary font-medium flex items-center gap-2">
-         <span class="availability-dot" aria-hidden="true"></span>
-         Currently accepting new client projects & contract roles
-        </p>
-        <p class="text-10 text-muted mt-1">Guaranteed reply within 24 hours with project analysis.</p>
-       </div>
-
-       <div class="contact-faq">
-        <div class="text-10 uppercase tracking-widest text-[var(--accent)] mt-6 mb-1">FAQ</div>
-        <h3 class="text-lg font-semibold text-primary mb-3 max-md:text-base">Quick answers before you write</h3>
+<div class="availability-note">
+       <p class="availability-main"><span class="availability-dot" aria-hidden="true"></span> Currently accepting new client projects &amp; contract roles</p>
+       <p>Guaranteed reply within 24 hours with project analysis.</p>
+      </div>
+<div class="contact-faq">
+        <p class="note-eyebrow">FAQ</p>
+        <h3>Quick answers before you write</h3>
         <div class="faq-list">
          <details class="faq-item">
           <summary>Are you available for new projects?</summary>
@@ -1272,33 +836,29 @@
          </details>
         </div>
        </div>
-      </div>
-
-      <!-- Right: Detailed Client Requirement Form -->
-      <div class="flex-1 flex flex-col justify-center">
-       <div class="p-6 rounded-2xl bg-card border border-[var(--accent)]/15 max-md:p-4">
-        <h2 class="text-2xl font-semibold text-primary tracking-tight mb-1 max-md:text-xl">Send Project Requirement</h2>
-        <p class="text-xs text-muted mb-5 leading-relaxed">Tell me about your project, timeline, and target budget to receive a detailed breakdown.</p>
-        
-        <form id="contact-form" class="space-y-3.5 max-md:space-y-3">
-         <div class="grid sm:grid-cols-2 gap-3.5 max-md:gap-3">
-          <div>
-           <label for="name" class="block text-10 text-dim uppercase tracking-wider mb-1">Your Name *</label>
-           <input type="text" id="name" name="name" autocomplete="name" required
-            class="form-control w-full glass-input px-3.5 py-2.5 rounded-lg text-xs text-primary focus:outline-none focus:border-[var(--accent)] transition-all">
+     </div>
+<div class="brief-sheet">
+      <h2>Send Project Requirement</h2>
+      <p class="brief-intro">Tell me about your project, timeline, and target budget to receive a detailed breakdown.</p>
+<form id="contact-form">
+         <div >
+          <div class="grid">
+         <div>
+           <label for="name" >Your Name *</label>
+           <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="form-message"
+            class="form-control">
           </div>
           <div>
-           <label for="email" class="block text-10 text-dim uppercase tracking-wider mb-1">Your Email *</label>
-           <input type="email" id="email" name="email" autocomplete="email" required
-            class="form-control w-full glass-input px-3.5 py-2.5 rounded-lg text-xs text-primary focus:outline-none focus:border-[var(--accent)] transition-all">
+           <label for="email" >Your Email *</label>
+           <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="form-message"
+            class="form-control">
           </div>
          </div>
-
-         <div class="grid sm:grid-cols-2 gap-3.5 max-md:gap-3">
+<div >
           <div>
-           <label for="service-select" class="block text-10 text-dim uppercase tracking-wider mb-1">Service Needed</label>
+           <label for="service-select" >Service Needed</label>
                        <select id="service-select" name="service"
-             class="form-control w-full glass-input px-3.5 py-2.5 rounded-lg text-xs text-primary focus:outline-none focus:border-[var(--accent)] transition-all">
+             class="form-control">
              <option value="">Select a service…</option>
              <option value="SaaS Platform Development">SaaS Platform Development</option>
              <option value="REST API & Backend Development">REST API & Backend Development</option>
@@ -1315,9 +875,9 @@
             </select>
           </div>
            <div>
-            <label for="budget-select" class="block text-10 text-dim uppercase tracking-wider mb-1">Estimated Budget (BDT)</label>
+            <label for="budget-select" >Estimated Budget (BDT)</label>
             <select id="budget-select" name="budget"
-             class="form-control w-full glass-input px-3.5 py-2.5 rounded-lg text-xs text-primary focus:outline-none focus:border-[var(--accent)] transition-all">
+             class="form-control">
              <option value="Under ৳50,000">Under ৳50,000 (Small Task / Fix)</option>
              <option value="৳50,000 - ৳1,50,000">৳50,000 - ৳1,50,000 (MVP / Module)</option>
              <option value="৳1,50,000 - ৳3,50,000">৳1,50,000 - ৳3,50,000 (Full Platform)</option>
@@ -1326,103 +886,108 @@
             </select>
            </div>
          </div>
-
-         <div>
-          <label for="subject" class="block text-10 text-dim uppercase tracking-wider mb-1">Project Title / Short Summary</label>
+<div>
+          <label for="subject" >Project Title / Short Summary</label>
           <input type="text" id="subject" name="subject"
-           class="form-control w-full glass-input px-3.5 py-2.5 rounded-lg text-xs text-primary focus:outline-none focus:border-[var(--accent)] transition-all">
+           class="form-control">
          </div>
-
-         <div>
-          <label for="message" class="block text-10 text-dim uppercase tracking-wider mb-1">Project Details & Requirements *</label>
-          <textarea id="message" name="message" rows="4" required
-           class="form-control w-full glass-input px-3.5 py-2.5 rounded-lg text-xs text-primary focus:outline-none focus:border-[var(--accent)] transition-all resize-none"></textarea>
+<div>
+          <label for="message" >Project Details & Requirements *</label>
+          <textarea id="message" name="message" rows="4" required aria-describedby="form-message"
+           class="form-control"></textarea>
          </div>
-
-         <button type="submit" id="submit-btn"
-          class="w-full btn-primary !py-3 flex items-center justify-center gap-2">
+<button type="submit" id="submit-btn"
+          class="btn-primary">
           <span>Send Message</span>
          </button>
-         
-         <div class="flex items-center justify-between text-10 text-dim pt-1">
-          <span class="flex items-center gap-1.5"><i class="hgi-stroke hgi-checkmark text-emerald-400 text-xs"></i> NDA-ready</span>
+
+         <div class="form-footnote">
+          <span><i class="hgi-stroke hgi-checkmark" aria-hidden="true"></i> NDA-ready</span>
           <span>Reply within 24 hours</span>
          </div>
-         
-         <div id="form-message" class="hidden text-xs text-center py-2.5 rounded-xl font-medium" role="status" aria-live="polite" aria-atomic="true"></div>
+
+         <div id="form-message" class="form-message" role="status" aria-live="polite" aria-atomic="true"></div>
         </form>
-       </div>
       </div>
      </div>
-     </section>
+    </section>
 
-    </div><!-- End Tab Contents Container (Scrollable) -->
-
-    <!-- Project Modals -->
-    <div id="project-modal" class="modal-overlay hidden fixed inset-0 z-[100] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc" aria-hidden="true" onclick="closeModal(event)">
-     <div class="modal-content glass-sheen border rounded-2xl w-full max-w-[500px] max-h-[80vh] overflow-y-auto p-6 max-md:p-5" onclick="event.stopPropagation()">
-      <div class="flex items-start justify-between gap-4 mb-5">
-       <div>
-        <span id="modal-tag" class="text-10 text-[var(--accent)]/60 px-2 py-0.5 rounded-md border border-[var(--accent)]/10"></span>
-        <h2 id="modal-title" class="text-xl font-semibold text-primary mt-2 max-md:text-lg"></h2>
-       </div>
-       <button type="button" id="modal-close" onclick="closeModal()" aria-label="Close project details" class="w-8 h-8 rounded-lg bg-[var(--accent)]/10 flex items-center justify-center text-muted hover:text-[var(--accent)] transition-colors text-sm shrink-0">
-        <i class="hgi-stroke hgi-remove-circle"></i>
-       </button>
-      </div>
-      <p id="modal-desc" class="text-sm text-muted leading-relaxed mb-5 max-md:text-xs"></p>
-      <div id="modal-features-section">
-       <h4 class="text-xs font-medium text-primary mb-3">Features</h4>
-       <ul id="modal-features" class="space-y-2"></ul>
-      </div>
-      <div class="mt-5">
-       <h4 class="text-xs font-medium text-primary mb-3">Tech Stack</h4>
-       <div id="modal-tech" class="flex flex-wrap gap-1.5"></div>
-      </div>
-     </div>
-    </div>
-
-    <!-- CV Preview Modal -->
-    <div id="cv-modal" class="modal-overlay hidden fixed inset-0 z-[100] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title" aria-hidden="true" onclick="closeCVPreview(event)">
-     <div class="modal-content cv-panel glass-sheen border rounded-2xl w-full flex flex-col p-4" onclick="event.stopPropagation()">
-      <div class="flex items-center justify-between gap-3 mb-3 flex-wrap">
-       <h3 id="cv-modal-title" class="text-sm font-semibold text-primary">Borhan Uddin Fahim &mdash; CV Preview</h3>
-       <div class="flex items-center gap-2">
-        <a href="assets/Mohammed_Borhan_Uddin_Fahim_CV_2026.pdf" download class="btn-outline cv-head-action">
-         <i class="hgi-stroke hgi-download-01"></i>Download
-        </a>
-        <a href="assets/Mohammed_Borhan_Uddin_Fahim_CV_2026.pdf" target="_blank" rel="noopener" class="btn-outline cv-head-action">
-         <i class="hgi-stroke hgi-arrow-up-right-01"></i>New tab
-        </a>
-        <button type="button" onclick="closeCVPreview()" aria-label="Close CV preview" class="cv-close">
-         <i class="hgi-stroke hgi-remove-circle"></i>
-        </button>
-       </div>
-      </div>
-      <div class="cv-stage flex-1 min-h-0 rounded-xl overflow-hidden border border-[var(--glass-border)] bg-black/30">
-       <iframe id="cv-frame" title="Borhan Uddin Fahim CV preview" class="block" loading="lazy"></iframe>
-      </div>
-     </div>
-    </div>
-
-   </div>
   </main>
+ </div>
 
-  <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top">
+ <footer class="site-footer">
+  <div class="footer-inner">
+   <div><span class="footer-name">Borhan Uddin Fahim</span><span class="footer-note">ASP.NET Core &amp; C# backend engineering · Chattogram, Bangladesh</span></div>
+   <div class="footer-links">
+    <a href="https://github.com/mdborhandev" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="https://linkedin.com/in/borhan-uddin-fahim" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="mailto:mdborhan.dev@gmail.com">Email</a>
+    <a href="assets/Mohammed_Borhan_Uddin_Fahim_CV_2026.pdf" download>Download CV</a>
+   </div>
+  </div>
+  <p class="footer-legal">&copy; 2026 Borhan Uddin Fahim. NDA-ready &amp; full IP ownership.</p>
+ </footer>
+
+ <!-- Project Modal -->
+ <div id="project-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc" aria-hidden="true" onclick="closeModal(event)">
+  <div class="modal-content" onclick="event.stopPropagation()">
+   <div class="modal-head">
+    <div>
+     <span id="modal-tag"></span>
+     <h2 id="modal-title"></h2>
+    </div>
+    <button type="button" id="modal-close" onclick="closeModal()" aria-label="Close project details">
+     <i class="hgi-stroke hgi-remove-circle" aria-hidden="true"></i>
+    </button>
+   </div>
+   <p id="modal-desc"></p>
+   <div id="modal-features-section">
+    <h3>Features</h3>
+    <ul id="modal-features"></ul>
+   </div>
+   <div>
+    <h3>Tech Stack</h3>
+    <div id="modal-tech"></div>
+   </div>
+  </div>
+ </div>
+
+ <!-- CV Preview Modal -->
+ <div id="cv-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title" aria-hidden="true" onclick="closeCVPreview(event)">
+  <div class="modal-content cv-panel" onclick="event.stopPropagation()">
+   <div class="cv-panel-head">
+    <h2 id="cv-modal-title">Borhan Uddin Fahim &mdash; CV Preview</h2>
+    <div class="cv-panel-actions">
+     <a href="assets/Mohammed_Borhan_Uddin_Fahim_CV_2026.pdf" download class="btn-outline cv-head-action">
+      <i class="hgi-stroke hgi-download-01" aria-hidden="true"></i>Download
+     </a>
+     <a href="assets/Mohammed_Borhan_Uddin_Fahim_CV_2026.pdf" target="_blank" rel="noopener" class="btn-outline cv-head-action">
+      <i class="hgi-stroke hgi-arrow-up-right-01" aria-hidden="true"></i>New tab
+     </a>
+     <button type="button" onclick="closeCVPreview()" aria-label="Close CV preview" class="cv-close">
+      <i class="hgi-stroke hgi-remove-circle" aria-hidden="true"></i>
+     </button>
+    </div>
+   </div>
+   <div class="cv-stage">
+    <iframe id="cv-frame" title="Borhan Uddin Fahim CV preview" loading="lazy"></iframe>
+   </div>
+  </div>
+ </div>
+
+ <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top">
    <i class="hgi-stroke hgi-arrow-up-01" aria-hidden="true"></i>
   </button>
-
- <!-- Mobile Sticky CTA -->
- <div class="mobile-quick-actions fixed bottom-0 left-0 right-0 z-[90] hidden max-lg:flex items-center gap-3 p-3 glass border-t" role="group" aria-label="Quick contact actions">
-   <button type="button" onclick="openTabByIndex(4)" class="flex-1 btn-primary !py-3 text-sm">
+<!-- Mobile Sticky CTA -->
+ <div class="mobile-quick-actions" role="group" aria-label="Quick contact actions">
+   <button type="button" onclick="openTabByIndex(4)" class="btn-primary">
    Contact
   </button>
-  <a href="https://wa.me/8801906750597?text=Hi%20Borhan%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer" class="flex-1 btn-outline !py-3 text-sm">
+  <a href="https://wa.me/8801906750597?text=Hi%20Borhan%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer" class="btn-outline">
    WhatsApp
   </a>
  </div>
-
- <!-- Optional portfolio tour guide -->
+<!-- Optional portfolio tour guide -->
  <aside id="portfolio-guide" class="portfolio-guide" aria-label="Portfolio tour guide" aria-hidden="true" data-visible="false">
   <section id="guide-popover" class="guide-popover" aria-labelledby="guide-heading" aria-live="polite" aria-hidden="true">
    <div class="guide-popover-top">
@@ -1437,16 +1002,14 @@
    </div>
    <p class="guide-speech" id="guide-speech">Hi! Ask me anything about Borhan — his skills, projects, experience, services, or how to get in touch.</p>
    <div class="guide-actions guide-qa-actions" id="guide-qa-actions">
-    <input id="guide-input" class="guide-input" type="text" placeholder="e.g. What are your skills? What projects have you built?" autocomplete="off" spellcheck="false" />
+    <input id="guide-input" aria-label="Ask a question about Borhan" class="guide-input" type="text" placeholder="e.g. What are your skills? What projects have you built?" autocomplete="off" spellcheck="false" />
     <button type="button" class="guide-primary" id="guide-ask">Ask <span aria-hidden="true">→</span></button>
    </div>
    <div class="guide-suggestions" id="guide-suggestions" role="group" aria-label="Suggested questions"></div>
-   <div class="guide-answer" id="guide-answer" hidden aria-live="polite"></div>
-   <button type="button" class="guide-suggest" id="guide-suggest" hidden style="display:none;"></button>
+   <div class="guide-answer" id="guide-answer" hidden></div>
    <button type="button" class="guide-quiet guide-clear" id="guide-clear" hidden>Clear answer</button>
   </section>
-
-  <button type="button" class="guide-character" id="guide-character" aria-label="Open Borhan’s asking guide" aria-controls="guide-popover" aria-expanded="false">
+<button type="button" class="guide-character" id="guide-character" aria-label="Open Borhan’s asking guide" aria-controls="guide-popover" aria-expanded="false">
    <span class="guide-character-shadow" aria-hidden="true"></span>
    <svg class="guide-art" viewBox="0 0 144 188" role="img" aria-labelledby="guide-art-title">
     <title id="guide-art-title">An illustrated miniature guide based on Borhan</title>
@@ -1493,13 +1056,12 @@
    <span class="guide-character-hint" aria-hidden="true">Tour</span>
   </button>
  </aside>
-
- <script defer src="script.js?v=33"></script>
+<script defer src="script.js?v=100"></script>
  <script>
   document.addEventListener('DOMContentLoaded', function () {
    var loadGuide = function () {
     var script = document.createElement('script');
-    script.src = 'guide.js?v=52';
+    script.src = 'guide.js?v=60';
     script.async = true;
     document.body.appendChild(script);
    };

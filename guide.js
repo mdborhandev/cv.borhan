@@ -15,16 +15,19 @@
   var guideAskBtn = document.getElementById('guide-ask');
   var guideAnswer = document.getElementById('guide-answer');
   var guideClearBtn = document.getElementById('guide-clear');
-  var guideSuggestBtn = document.getElementById('guide-suggest');
   var dismissButton = document.getElementById('guide-dismiss');
   var minimizeButton = document.getElementById('guide-minimize');
   var suggestionsBox = document.getElementById('guide-suggestions');
-  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var reducedMotion = motionQuery.matches;
+  motionQuery.addEventListener('change', function (e) { reducedMotion = e.matches; });
 
   var isPopoverOpen = false;
   var speechTimer = null;
   var mouthTimer = null;
   var thinkingTimer = null;
+  var answerTimer = null;
+  var waveTimer = null;
 
   var DEFAULT_GREETING = "Hi! Ask me anything about Borhan — his skills, projects, experience, services, or how to get in touch.";
   var NOT_FOUND_ANSWERS = [
@@ -224,7 +227,7 @@
   }
 
   function animateSpeech() {
-    if (!guideArt) return;
+    if (!guideArt || reducedMotion) return;
     guideArt.classList.remove('is-speaking');
     void guideArt.offsetWidth;
     guideArt.classList.add('is-speaking');
@@ -245,11 +248,12 @@
   }
 
   function wave() {
-    if (!character) return;
+    if (!character || reducedMotion) return;
+    window.clearTimeout(waveTimer);
     character.classList.remove('is-waving');
     void character.offsetWidth;
     character.classList.add('is-waving');
-    window.setTimeout(function () { if (character) character.classList.remove('is-waving'); }, 1260);
+    waveTimer = window.setTimeout(function () { if (character) character.classList.remove('is-waving'); }, 1260);
   }
 
   function glanceAt(targetRect) {
@@ -303,6 +307,7 @@
   function findAnswer(q) {
     var norm = normalize(q);
     if (!norm) return null;
+    var padded = ' ' + norm + ' ';
 
     var best = { score: 0, answer: null };
 
@@ -310,14 +315,14 @@
       var item = KB[i];
       var score = 0;
       for (var j = 0; j < item.keywords.length; j++) {
-        var kw = item.keywords[j];
-        if (!kw) continue;
-        var k = kw.toLowerCase();
+        var k = normalize(item.keywords[j]);
+        if (!k) continue;
+        var phrase = ' ' + k + ' ';
         if (norm === k) {
           score += 3;
-        } else if (k.indexOf(' ') === -1 && norm.split(' ').indexOf(k) !== -1) {
+        } else if (k.indexOf(' ') === -1 && padded.indexOf(phrase) !== -1) {
           score += 2;
-        } else if (norm.indexOf(k) !== -1) {
+        } else if (padded.indexOf(phrase) !== -1) {
           score += 1.2;
         }
       }
@@ -325,7 +330,6 @@
         best.score = score;
         best.answer = item.answer;
       }
-      if (best.score >= 3) break;
     }
 
     if (best.score >= 0.9 && best.answer) return best.answer;
@@ -334,14 +338,14 @@
 
   function suggestTab(text) {
     text = text.toLowerCase();
+    if (text.includes('project') || text.includes('case') || text.includes('built') || text.includes('hrm') || text.includes('erp') || text.includes('crm') || text.includes('okr')) {
+      return { tab: 1, label: 'See the Work section →' };
+    }
     if (text.includes('skill') || text.includes('tech') || text.includes('stack') || text.includes('tool') || text.includes('language') || text.includes('expertise') || text.includes('service') || text.includes('offer') || text.includes('pricing') || text.includes('consult') || text.includes('dedicated') || text.includes('retainer')) {
-      return { tab: 1, label: 'See the Skills & Services section →' };
+      return { tab: 2, label: 'See the Services section →' };
     }
     if (text.includes('experience') || text.includes('work') || text.includes('career') || text.includes('background') || text.includes('timeline') || text.includes('year') || text.includes('years') || text.includes('education') || text.includes('job') || text.includes('role') || text.includes('company') || text.includes('intern') || text.includes('junior')) {
       return { tab: 3, label: 'See the Experience section →' };
-    }
-    if (text.includes('project') || text.includes('case') || text.includes('built') || text.includes('hrm') || text.includes('erp') || text.includes('crm') || text.includes('okr')) {
-      return { tab: 2, label: 'See the Projects section →' };
     }
     if (text.includes('contact') || text.includes('email') || text.includes('whatsapp') || text.includes('hire') || text.includes('reach') || text.includes('get in touch') || text.includes('message')) {
       return { tab: 4, label: 'Go to Contact →' };
@@ -352,12 +356,6 @@
     return null;
   }
 
-  function tryAutoNavigate(ans, q) {
-    if (typeof window.openTabByIndex !== 'function') return;
-    var pick = suggestTab((ans + ' ' + q).toLowerCase());
-    if (pick) window.openTabByIndex(pick.tab);
-  }
-
   function getRandomFallback() {
     var idx = Math.floor(Math.random() * NOT_FOUND_ANSWERS.length);
     return NOT_FOUND_ANSWERS[idx];
@@ -366,12 +364,8 @@
   function showThinking() {
     window.clearTimeout(thinkingTimer);
     setSpeech('Hmm, let me think...');
-    animateSpeech();
     if (guideAnswer) guideAnswer.hidden = true;
     if (guideClearBtn) guideClearBtn.hidden = true;
-    if (guideSuggestBtn) guideSuggestBtn.hidden = true;
-    thinkingTimer = window.setTimeout(function () {
-    }, 250);
   }
 
   function hideThinking() {
@@ -419,15 +413,15 @@
       setSpeech('Type a question first — e.g. "What are your skills?"');
       if (guideAnswer) guideAnswer.hidden = true;
       if (guideClearBtn) guideClearBtn.hidden = true;
-      if (guideSuggestBtn) guideSuggestBtn.hidden = true;
-      wave();
+        wave();
       if (guideInput) guideInput.focus();
       return;
     }
 
     showThinking();
 
-    window.setTimeout(function () {
+    window.clearTimeout(answerTimer);
+    answerTimer = window.setTimeout(function () {
       hideThinking();
       var ans = findAnswer(q);
       if (!ans) ans = getRandomFallback();
@@ -448,17 +442,6 @@
       if (!pick) {
         if (ql.indexOf('exp') !== -1) pick = { tab: 3, label: 'See the Experience section →' };
       }
-      if (guideSuggestBtn && pick) {
-        guideSuggestBtn.textContent = pick.label;
-        guideSuggestBtn.setAttribute('data-tab', String(pick.tab));
-        guideSuggestBtn.removeAttribute('hidden');
-        guideSuggestBtn.hidden = false;
-        guideSuggestBtn.style.display = 'block';
-      } else if (guideSuggestBtn) {
-        guideSuggestBtn.setAttribute('hidden', '');
-        guideSuggestBtn.hidden = true;
-        guideSuggestBtn.style.display = 'none';
-      }
       wave();
       renderSuggestions();
       setBubblePosition();
@@ -467,12 +450,12 @@
   }
 
   function clearAnswer() {
+    window.clearTimeout(answerTimer);
     if (guideAnswer) {
       guideAnswer.hidden = true;
       guideAnswer.textContent = '';
     }
     if (guideClearBtn) guideClearBtn.hidden = true;
-    if (guideSuggestBtn) guideSuggestBtn.hidden = true;
     setSpeech(DEFAULT_GREETING);
     renderSuggestions();
     if (guideInput) {
@@ -484,6 +467,7 @@
   }
 
   function closePopover() {
+    window.clearTimeout(answerTimer);
     isPopoverOpen = false;
     setPopoverOpen(false);
     resetGaze();
@@ -526,8 +510,7 @@
       setSpeech(DEFAULT_GREETING);
       if (guideAnswer) guideAnswer.hidden = true;
       if (guideClearBtn) guideClearBtn.hidden = true;
-      if (guideSuggestBtn) guideSuggestBtn.hidden = true;
-      if (guideInput) guideInput.value = '';
+        if (guideInput) guideInput.value = '';
       setPopoverOpen(true);
       wave();
       renderSuggestions();
@@ -544,29 +527,23 @@
         e.preventDefault();
         askQuestion();
       }
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        closePopover();
-      }
     });
   }
   if (guideClearBtn) guideClearBtn.addEventListener('click', clearAnswer);
-  if (guideSuggestBtn) guideSuggestBtn.addEventListener('click', function () {
-    var tab = parseInt(guideSuggestBtn.getAttribute('data-tab'), 10);
-    if (!isNaN(tab) && typeof window.openTabByIndex === 'function') window.openTabByIndex(tab);
-    // Close guide after showing the section
-    window.setTimeout(function () { closePopover(); }, 180);
+  if (dismissButton) dismissButton.addEventListener('click', function () {
+    rememberDismissal();
+    closePopover();
   });
-  if (dismissButton) dismissButton.addEventListener('click', closePopover);
 
   document.addEventListener('keydown', function (event) {
     if (event.key !== 'Escape' || !isPopoverOpen) return;
-    var projectModal = document.getElementById('project-modal');
-    if (projectModal && !projectModal.classList.contains('hidden')) return;
+    var openModal = document.querySelector('.modal-overlay:not(.hidden)');
+    if (openModal) return;
     closePopover();
   });
 
   document.addEventListener('click', function (event) {
+    if (!(event.target instanceof Element)) return;
     if (guide.contains(event.target)) return;
     if (event.target.closest('.tab-btn')) {
       if (isPopoverOpen) {
@@ -607,7 +584,6 @@
     alreadyDismissed = true;
     try { sessionStorage.setItem('portfolioGuideDismissed', 'true'); } catch (e) {}
   }
-  if (dismissButton) dismissButton.addEventListener('click', rememberDismissal);
 
   window.addEventListener('resize', function () {
     if (isPopoverOpen) setBubblePosition();
@@ -628,5 +604,5 @@
         }
       }, 520);
     }
-  }, 1700);
+  }, reducedMotion ? 300 : 1700);
 })();

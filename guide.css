@@ -1,0 +1,380 @@
+/* ==========================================================================
+   Portfolio guide widget — companion to style.css
+   Contract with guide.js: data-visible, data-open, data-minimized,
+   .is-speaking, .is-changing, .is-waving, .guide-chip, [hidden].
+   ========================================================================== */
+
+:root {
+  --guide-fast: 180ms;
+  --guide-base: 300ms;
+  --guide-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.portfolio-guide {
+  position: fixed;
+  z-index: 86;
+  right: clamp(1rem, 2.4vw, 2.25rem);
+  bottom: 1.5rem;
+  width: min(360px, calc(100% - 2rem));
+  pointer-events: none;
+}
+.js .portfolio-guide {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 320ms var(--guide-ease), transform 420ms var(--guide-ease), visibility 0s linear 420ms;
+}
+.portfolio-guide[data-visible="true"] {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0s;
+}
+.guide-character, .guide-popover { pointer-events: auto; }
+
+/* Character */
+.guide-character {
+  position: relative;
+  display: block;
+  width: 124px;
+  height: 166px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.guide-character:focus-visible,
+.guide-dismiss:focus-visible,
+.guide-actions button:focus-visible,
+.guide-primary:focus-visible,
+.guide-quiet:focus-visible,
+.guide-chip:focus-visible,
+.guide-suggest:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.guide-character-shadow {
+  position: absolute;
+  bottom: 3px;
+  left: 22px;
+  width: 78px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(27, 26, 23, 0.14);
+  filter: blur(5px);
+}
+.guide-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-origin: 50% 100%;
+  animation: guideIdle 4.6s ease-in-out infinite;
+}
+.guide-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: guideBlink 5.4s infinite;
+}
+.guide-pupils {
+  transform: translate(var(--gaze-x, 0px), var(--gaze-y, 0px));
+  transition: transform 360ms var(--guide-ease);
+}
+.guide-mouth {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.guide-art.is-speaking .guide-mouth {
+  animation: guideSpeak 180ms ease-in-out 4 alternate;
+}
+.guide-breathe {
+  transform-box: fill-box;
+  transform-origin: center 55%;
+  animation: guideBreath 3.8s ease-in-out infinite;
+}
+.guide-leg { transform-box: fill-box; transform-origin: 50% 0; }
+.guide-wave-arm { transform-box: fill-box; transform-origin: 0% 100%; }
+.guide-character.is-waving .guide-breathe { animation: guideWave 420ms ease-in-out 3; }
+.guide-character.is-waving .guide-art { animation: guideNod 500ms ease-in-out 2; }
+.guide-character.is-waving .guide-wave-arm { animation: guideArmWave 420ms ease-in-out 3; }
+.guide-character:hover .guide-art,
+.guide-character:focus-visible .guide-art { animation-duration: 2.2s; }
+
+.guide-character-hint {
+  position: absolute;
+  right: 0;
+  bottom: 5px;
+  padding: 4px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--ink-2);
+  background: var(--surface);
+  font: 500 9px/1.2 var(--font-mono);
+  white-space: nowrap;
+}
+.js .guide-character-hint {
+  opacity: 0;
+  transform: translateY(3px);
+  transition: opacity var(--guide-fast) ease, transform var(--guide-fast) var(--guide-ease);
+}
+.guide-character:hover .guide-character-hint,
+.guide-character:focus-visible .guide-character-hint {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Popover */
+.guide-popover {
+  position: absolute;
+  right: 72px;
+  bottom: 112px;
+  width: min(320px, calc(100% - 4rem));
+  padding: 1rem 1rem 0.9rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius) var(--radius) 2px var(--radius);
+  background: var(--surface);
+  transform: translateY(8px) scale(0.985);
+  transform-origin: 100% 100%;
+}
+.js .guide-popover {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--guide-base) ease, transform 320ms var(--guide-ease), visibility 0s linear 260ms;
+}
+.guide-popover::after {
+  content: '';
+  position: absolute;
+  right: 17px;
+  bottom: -7px;
+  width: 12px;
+  height: 12px;
+  background: var(--surface);
+  border-right: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+  transform: rotate(45deg);
+}
+.portfolio-guide[data-open="true"] .guide-popover {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+  transition-delay: 0s;
+}
+
+.guide-popover-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.guide-kicker {
+  margin: 0;
+  color: var(--accent);
+  font: 500 10px/1.3 var(--font-mono);
+}
+.guide-step {
+  margin: 0.25rem 0 0;
+  color: var(--dim);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.guide-popover-tools { display: flex; align-items: flex-start; gap: 0.15rem; }
+.guide-dismiss {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -0.6rem -0.6rem 0 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: 400 21px/1 var(--font-body);
+  cursor: pointer;
+  transition: color var(--guide-fast) ease, background-color var(--guide-fast) ease;
+}
+.guide-dismiss:hover {
+  color: var(--accent);
+  background: var(--accent-tint);
+}
+.guide-minimize { font-size: 22px; padding-bottom: 4px; }
+
+.guide-speech {
+  margin: 0.5rem 0 0.7rem;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.guide-speech.is-changing { animation: guideSpeechIn 260ms ease both; }
+
+.guide-actions { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+.guide-actions[hidden],
+.guide-suggestions[hidden],
+.guide-answer[hidden],
+.guide-clear[hidden],
+.guide-suggest[hidden] { display: none; }
+.guide-actions button { font-family: var(--font-body); cursor: pointer; }
+.guide-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 12px;
+  font-weight: 500;
+  transition: background-color var(--guide-fast) ease, border-color var(--guide-fast) ease;
+}
+.guide-primary:hover { background: var(--accent); border-color: var(--accent); }
+.guide-quiet, .guide-end {
+  min-height: 44px;
+  padding: 0 0.4rem;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+  cursor: pointer;
+  transition: color var(--guide-fast) ease;
+}
+.guide-quiet:hover, .guide-end:hover { color: var(--accent); }
+.guide-end { margin-left: auto; }
+
+/* Q&A */
+.guide-qa-actions { display: flex; align-items: center; gap: 0.5rem; width: 100%; }
+.guide-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 1.5;
+  transition: border-color var(--guide-fast) ease;
+}
+.guide-input::placeholder { color: var(--dim); opacity: 1; }
+.guide-input:focus { outline: 2px solid var(--accent-tint); border-color: var(--accent); }
+.guide-suggestions { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.65rem; }
+.guide-chip {
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink-2);
+  font: 500 11px/1.3 var(--font-body);
+  cursor: pointer;
+  transition: color var(--guide-fast) ease, border-color var(--guide-fast) ease, background-color var(--guide-fast) ease;
+}
+.guide-chip:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-tint);
+}
+.guide-answer {
+  margin-top: 0.6rem;
+  padding: 0.65rem 0.75rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--accent);
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  max-height: min(190px, 40vh);
+  overflow: auto;
+  animation: guideSpeechIn 220ms ease both;
+}
+.guide-suggest {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 0.45rem;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+  color: var(--accent);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.guide-suggest:hover { background: var(--accent-tint); border-color: var(--accent); }
+
+/* Minimized chip */
+.portfolio-guide[data-minimized="true"] .guide-popover {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(8px) scale(0.985);
+  transition: opacity var(--guide-fast) ease, transform var(--guide-fast) ease, visibility 0s linear 220ms;
+}
+.portfolio-guide[data-minimized="true"] .guide-character {
+  width: 56px;
+  height: 56px;
+  margin-right: 0.35rem;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  overflow: hidden;
+  transition: transform var(--guide-base) var(--guide-ease), border-color var(--guide-fast) ease;
+}
+.portfolio-guide[data-minimized="true"] .guide-character:hover,
+.portfolio-guide[data-minimized="true"] .guide-character:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+.portfolio-guide[data-minimized="true"] .guide-art {
+  animation: none;
+  transform: translateY(8.5%) scale(1.8);
+  transform-origin: 50% 29%;
+}
+.portfolio-guide[data-minimized="true"] .guide-character-shadow,
+.portfolio-guide[data-minimized="true"] .guide-character-hint { display: none; }
+.portfolio-guide[data-minimized="true"]::after {
+  content: 'Ask';
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  padding: 2px 6px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--accent);
+  font: 500 8px/1.4 var(--font-mono);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+@keyframes guideIdle { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-3px) rotate(0.35deg); } }
+@keyframes guideBlink { 0%, 2%, 4%, 49%, 51%, 100% { transform: scaleY(1); } 3%, 50% { transform: scaleY(0.08); } }
+@keyframes guideSpeak { from { transform: scaleY(0.8); } to { transform: scaleY(1.65); } }
+@keyframes guideBreath { 0%, 100% { transform: translateY(0) scaleY(1); } 50% { transform: translateY(1px) scaleY(1.012); } }
+@keyframes guideWave { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-1deg) translateY(-1px); } }
+@keyframes guideArmWave { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(8deg); } }
+@keyframes guideNod { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(2px) rotate(-1deg); } }
+@keyframes guideSpeechIn { from { opacity: 0.25; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 960px) {
+  .portfolio-guide { right: 0.65rem; bottom: 5.6rem; width: min(340px, calc(100% - 1.3rem)); }
+  .guide-character { width: 106px; height: 143px; }
+  .guide-popover { right: 58px; bottom: 99px; width: min(300px, calc(100% - 4rem)); }
+}
+@media (max-width: 380px) {
+  .portfolio-guide { right: 0.45rem; width: calc(100% - 0.9rem); }
+  .guide-popover { right: 0; width: calc(100% - 1.2rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guide-art, .guide-eyes, .guide-breathe { animation: none; }
+}
