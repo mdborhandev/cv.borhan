@@ -62,7 +62,7 @@
     heroHeading.classList.add('hero-reveal');
   }
 
-  // ===== "Why work with me" auto-rotating vertical slider =====
+  // ===== "Why work with me" visitor-controlled slider =====
   (function () {
     var viewport = document.querySelector('[data-cow-slider]');
     if (!viewport) return;
@@ -71,10 +71,7 @@
     var dots = Array.prototype.slice.call(document.querySelectorAll('[data-cow-dots] .cow-dot'));
     if (cards.length < 2) return;
 
-    var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var index = 0;
-    var timer = null;
-    var ROTATE_MS = 4800;
 
     function show(next, direction) {
       var count = cards.length;
@@ -104,37 +101,21 @@
       });
     }
 
-    function stop() {
-      if (timer) { clearInterval(timer); timer = null; }
-    }
-
-    function start() {
-      stop();
-      if (prefersReduced) return;
-      timer = setInterval(function () { show(index + 1, 1); }, ROTATE_MS);
-    }
-
     var prevBtn = document.querySelector('[data-cow-prev]');
     var nextBtn = document.querySelector('[data-cow-next]');
-    if (prevBtn) prevBtn.addEventListener('click', function () { show(index - 1, -1); start(); });
-    if (nextBtn) nextBtn.addEventListener('click', function () { show(index + 1, 1); start(); });
+    if (prevBtn) prevBtn.addEventListener('click', function () { show(index - 1, -1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { show(index + 1, 1); });
 
     dots.forEach(function (dot, i) {
-      dot.addEventListener('click', function () { show(i, i > index ? 1 : -1); start(); });
+      dot.addEventListener('click', function () { show(i, i > index ? 1 : -1); });
     });
-
-    // Pause while the visitor is reading, and respect reduced-motion.
-    viewport.addEventListener('pointerenter', stop);
-    viewport.addEventListener('pointerleave', start);
-    viewport.addEventListener('focusin', stop);
-    viewport.addEventListener('focusout', start);
 
     // Keyboard: up/down or left/right moves through the cards.
     viewport.addEventListener('keydown', function (event) {
       if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
-        show(index + 1, 1); start(); event.preventDefault();
+        show(index + 1, 1); event.preventDefault();
       } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
-        show(index - 1, -1); start(); event.preventDefault();
+        show(index - 1, -1); event.preventDefault();
       }
     });
 
@@ -149,20 +130,8 @@
       startY = null;
       if (Math.abs(delta) < 24) return;
       show(index + (delta < 0 ? 1 : -1), delta < 0 ? 1 : -1);
-      start();
     });
     viewport.addEventListener('pointercancel', function () { startY = null; });
-
-    // Only rotate while the card is actually on screen.
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) start(); else stop();
-        });
-      }, { threshold: 0.35 }).observe(viewport);
-    } else {
-      start();
-    }
 
     show(0);
   })();
