@@ -186,6 +186,15 @@
     document.querySelectorAll('[data-rail]').forEach(function (rail) {
       rail.classList.toggle('is-current', rail.getAttribute('data-rail') === tabName);
     });
+    var mobileNav = document.querySelector('.chapter-nav-mobile');
+    var mobileTab = mobileNav && mobileNav.querySelector('.tab-btn[data-tab-target="' + tabName + '"]');
+    if (mobileNav && mobileTab) {
+      var mobileNavRect = mobileNav.getBoundingClientRect();
+      var mobileTabRect = mobileTab.getBoundingClientRect();
+      var mobileTarget = mobileNav.scrollLeft + mobileTabRect.left - mobileNavRect.left - (mobileNav.clientWidth - mobileTabRect.width) / 2;
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      mobileNav.scrollTo({ left: Math.max(0, mobileTarget), behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
     document.querySelectorAll('.tab-content[data-tab-name]').forEach(function (section) {
       var active = section.getAttribute('data-tab-name') === tabName;
       section.toggleAttribute('data-tab-active', active);
