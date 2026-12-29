@@ -5,58 +5,6 @@
   // The design system is light-only; tokens live on :root in style.css.
   document.documentElement.setAttribute('data-theme', 'light');
 
-  // ===== Scroll-led reveal system (editorial layout) =====
-  var revealObserver = null;
-  var revealSelector = [
-    '.chapter-intro > *',
-    '.hero-copy > *',
-    '.hero-portrait',
-    '.facts-band .fact',
-    '.work-row',
-    '.work-preview',
-    '.work-custom-note > *',
-    '.services-aside',
-    '.service-row',
-    '.process-head > *',
-    '.process-step',
-    '.ledger-row',
-    '.principles-head > *',
-    '.cow-sheet',
-    '.stack-col',
-    '.contact-direct > *',
-    '.brief-sheet'
-  ].join(', ');
-
-  function setupRevealMotion(scope) {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    if (!('IntersectionObserver' in window)) {
-      (scope || document).querySelectorAll(revealSelector).forEach(function (item) {
-        item.classList.add('is-revealed');
-      });
-      return;
-    }
-
-    if (!revealObserver) {
-      revealObserver = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add('is-revealed');
-          revealObserver.unobserve(entry.target);
-        });
-      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-    }
-
-    (scope || document).querySelectorAll(revealSelector).forEach(function (item, index) {
-      if (item.classList.contains('is-revealed')) return;
-      item.classList.add('motion-reveal');
-      item.style.setProperty('--reveal-delay', Math.min(index % 4, 3) * 65 + 'ms');
-      revealObserver.observe(item);
-    });
-  }
-
-  setupRevealMotion(document);
-
   var heroHeading = document.querySelector('.hero-title');
   if (heroHeading && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     heroHeading.classList.add('hero-reveal');
@@ -148,9 +96,8 @@
     document.querySelectorAll('.tab-btn[data-tab-target]').forEach(function (btn) {
       var selected = btn.getAttribute('data-tab-target') === tabName;
       btn.classList.toggle('tab-active', selected);
-      btn.setAttribute('aria-selected', selected ? 'true' : 'false');
-      btn.setAttribute('aria-current', selected ? 'location' : 'false');
-      btn.tabIndex = selected ? 0 : -1;
+      if (selected) btn.setAttribute('aria-current', 'location');
+      else btn.removeAttribute('aria-current');
     });
     document.querySelectorAll('[data-rail]').forEach(function (rail) {
       rail.classList.toggle('is-current', rail.getAttribute('data-rail') === tabName);
@@ -207,9 +154,8 @@
   // Make openTab globally available
   window.openTab = openTab;
 
-  // Bind chapter tablists (desktop + mobile). Service filter tablist is handled separately.
-  document.querySelectorAll('[role="tablist"]').forEach(function (tabList) {
-    if (tabList.classList.contains('service-filter-list') || tabList.hasAttribute('data-cow-dots')) return;
+  // Chapter controls scroll through the single-page portfolio.
+  document.querySelectorAll('.chapter-nav, .chapter-nav-mobile').forEach(function (tabList) {
     tabList.addEventListener('click', function (event) {
       var button = event.target.closest('.tab-btn[data-tab-target]');
       if (!button) return;
@@ -424,7 +370,7 @@
 
       filterTabs.forEach(function (t) {
         var selected = t === tab;
-        t.setAttribute('aria-selected', selected ? 'true' : 'false');
+        t.setAttribute('aria-pressed', selected ? 'true' : 'false');
         t.classList.toggle('btn-primary', selected);
         t.classList.toggle('btn-outline', !selected);
       });
@@ -443,20 +389,6 @@
     filterList.addEventListener('click', function (event) {
       var tab = event.target.closest('.service-filter-tab');
       if (tab) selectFilter(tab);
-    });
-
-    filterList.addEventListener('keydown', function (event) {
-      var currentIndex = filterTabs.indexOf(event.target);
-      if (currentIndex < 0) return;
-      var nextIndex = currentIndex;
-      if (event.key === 'ArrowRight') nextIndex = (currentIndex + 1) % filterTabs.length;
-      else if (event.key === 'ArrowLeft') nextIndex = (currentIndex - 1 + filterTabs.length) % filterTabs.length;
-      else if (event.key === 'Home') nextIndex = 0;
-      else if (event.key === 'End') nextIndex = filterTabs.length - 1;
-      else return;
-      event.preventDefault();
-      filterTabs[nextIndex].focus();
-      selectFilter(filterTabs[nextIndex]);
     });
   })();
 
@@ -719,14 +651,6 @@
       window.closeModal(event);
     });
   }
-
-  document.querySelectorAll('.project-card[role="button"]').forEach(function (card) {
-    card.addEventListener('keydown', function (event) {
-      if (event.key !== 'Enter' && event.key !== ' ') return;
-      event.preventDefault();
-      card.click();
-    });
-  });
 
   window.openModal = function (projectKey, trigger) {
     var p = projects[projectKey];

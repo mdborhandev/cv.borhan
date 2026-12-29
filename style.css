@@ -1,36 +1,36 @@
-/* ==========================================================================
-   Borhan Uddin Fahim — editorial portfolio
-   A printed monograph: bone paper, oxblood ink, serif headlines, ruled ledgers.
-   One token set, one type scale, one restrained motion grammar.
-   ========================================================================== */
+/* =====================================================================
+   Borhan Uddin Fahim — engineering portfolio
+   Chalk, graphite, and teal frame the work as a clear build record.
+   ===================================================================== */
 
 /* ---------- Tokens ---------- */
 :root {
-  --paper: #f4f1e8;
-  --paper-2: #ebe6da;
-  --surface: #fbf9f3;
-  --accent-tint: #f2e4de;
+  --paper: #f2f3ee;
+  --paper-2: #dce7e5;
+  --surface: #fbfcf9;
+  --accent-tint: #f1e8c8;
 
-  --ink: #1b1a17;
-  --ink-2: #37342e;
-  --muted: #57534a;
-  --dim: #6d685d;
+  --ink: #202625;
+  --ink-2: #36413e;
+  --muted: #4d5a56;
+  --dim: #606d68;
 
-  --accent: #a62d20;
-  --accent-deep: #832116;
+  --accent: #176b67;
+  --accent-deep: #11514e;
+  --signal: #dbb849;
   --success: #276749;
   --success-bg: #e4f1e8;
-  --ink-shadow: rgba(27, 26, 23, 0.14);
-  --accent-hover-wash: rgba(166, 45, 32, 0.035);
-  --overlay-scrim: rgba(20, 18, 15, 0.68);
+  --ink-shadow: rgba(32, 38, 37, 0.14);
+  --accent-hover-wash: rgba(23, 107, 103, 0.055);
+  --overlay-scrim: rgba(20, 27, 26, 0.72);
 
-  --line: #d6d0c2;
-  --line-strong: #b8b0a0;
-  --radius: 2px;
+  --line: #cbd4d0;
+  --line-strong: #aab8b2;
+  --radius: 3px;
 
-  --font-body: 'Plus Jakarta Sans', 'Open Sans', system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-body);
-  --font-mono: var(--font-body);
+  --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-wipe: cubic-bezier(0.65, 0, 0.35, 1);
@@ -634,8 +634,6 @@ textarea.form-control { min-height: 120px; resize: vertical; }
 .mobile-quick-actions .btn-primary, .mobile-quick-actions .btn-outline { flex: 1; min-height: 48px; }
 
 /* ---------- Scroll-led reveal (progressive enhancement) ---------- */
-.js .motion-reveal { opacity: 1; transform: none; transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out); transition-delay: var(--reveal-delay, 0ms); }
-.js .motion-reveal.is-revealed { opacity: 1; transform: none; }
 .js .hero-reveal { animation: hero-in 0.7s var(--ease-out) both; }
 @keyframes hero-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
@@ -728,6 +726,54 @@ textarea.form-control { min-height: 120px; resize: vertical; }
     animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .js .motion-reveal, .js .hero-reveal, .js .back-to-top { opacity: 1; transform: none; }
+  .js .hero-reveal, .js .back-to-top { opacity: 1; transform: none; }
   .js .cow-card.is-active [data-draw] { stroke-dashoffset: 0; }
+}
+
+/* ---------- Engineering build sheet identity ---------- */
+.hero-title {
+  font-size: clamp(3.55rem, 7.2vw, 7rem);
+  line-height: 0.88;
+  letter-spacing: -0.035em;
+  max-width: 11ch;
+  text-decoration: underline;
+  text-decoration-color: var(--signal);
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.11em;
+}
+.hero-spread { align-items: center; }
+.portrait-frame { padding: 8px; background: var(--ink); border-color: var(--ink); }
+.portrait-stamp { border-color: var(--ink); color: var(--ink); }
+.chapter-marker span:first-child { color: var(--ink); }
+.chapter-marker::after { background: var(--line-strong); }
+.chapter-intro h2, .work-row h3, .service-row h3, .ledger-what h4,
+.process-head h3, .principles-head h3, .custom-note-lead h3,
+.portrait-name, .fact strong, .modal-content h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.chapter-intro h2 { font-size: clamp(2.5rem, 4vw, 4rem); line-height: 0.96; }
+.hero-deck { color: var(--ink-2); font-weight: 600; }
+.availability-line, .chapter-marker, .work-badge, .work-status,
+.work-result span, .work-tag, .frame-num, .fact span, .portrait-role,
+.portrait-stamp, .note-eyebrow, .aside-caption, .service-row-num,
+.ledger-when, .stack-col-head, .channel-label, .form-footnote,
+#modal-tag, #modal-tech span { font-family: var(--font-mono); }
+.btn-primary, .masthead-contact, .portrait-contact-btn { background: var(--ink); border-color: var(--ink); }
+.btn-primary:hover, .masthead-contact:hover, .portrait-contact-btn:hover {
+  background: var(--accent); border-color: var(--accent);
+}
+.work-row {
+  width: 100%; display: grid; text-align: left; color: inherit;
+  font-family: var(--font-body); background: transparent; border-bottom: 1px solid var(--line);
+  text-decoration: none;
+}
+.work-row:focus-visible { outline-offset: 5px; }
+
+@media (max-width: 680px) {
+  .hero-title { font-size: clamp(3.5rem, 16vw, 5.2rem); max-width: 10ch; }
+  .hero-spread { gap: 30px; }
+  .chapter-intro h2 { font-size: clamp(2.3rem, 10vw, 3.2rem); }
+  .chapter-nav-mobile .tab-btn { min-height: 48px; }
 }
