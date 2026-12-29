@@ -537,6 +537,7 @@
   var projects = {
     halda: {
       tag: 'Enterprise SaaS HRM',
+      img: 'assets/project-halda.svg',
       title: 'Halda - Multi-Tenant Enterprise HRM',
       desc: 'Architected and built a multi-tenant Human Resource Management SaaS platform for enterprise-scale organizations. Solved data isolation and automated complex salary formulas across multiple shifts.',
       features: [
@@ -552,6 +553,7 @@
     },
     erp: {
       tag: 'ERP Platform',
+      img: 'assets/project-erp.svg',
       title: 'Enterprise ERP & Supply Chain System',
       desc: 'Engineered an end-to-end ERP platform unifying procurement, multi-warehouse inventory management, vendor lifecycle, and financial general ledgers into automated approval workflows.',
       features: [
@@ -567,6 +569,7 @@
     },
     atrai: {
       tag: 'FinTech & Accounting',
+      img: 'assets/project-atrai.svg',
       title: 'Atrai - Automated Accounting System',
       desc: 'Designed a reliable financial management system for SMEs and enterprises providing real-time ledger generation, automated bank reconciliation, and multi-currency billing.',
       features: [
@@ -582,6 +585,7 @@
     },
     okr: {
       tag: 'Productivity & Goal Alignment',
+      img: 'assets/project-okr.svg',
       title: 'Enterprise OKR & KPI Tracking Platform',
       desc: 'Built an objectives and key results tracking application connecting executive goals with team sprints, progress velocity, and measurable KPI benchmarks.',
       features: [
@@ -596,6 +600,7 @@
     },
     smartslead: {
       tag: 'CRM & Pipeline Automation',
+      img: 'assets/project-smartslead.svg',
       title: 'SmartSLead - Sales & Pipeline CRM',
       desc: 'A sales execution CRM focusing on lead ingestion, drag-and-drop pipeline stages, deal velocity analytics, and automated sales rep task assignment.',
       features: [
@@ -616,6 +621,7 @@
   var modalDesc = document.getElementById('modal-desc');
   var modalFeatures = document.getElementById('modal-features');
   var modalTech = document.getElementById('modal-tech');
+  var modalVisual = document.getElementById('modal-visual');
   var modalTrigger = null;
   var modalCloseTimer = null;
 
@@ -638,6 +644,10 @@
     modalTag.textContent = p.tag;
     modalTitle.textContent = p.title;
     modalDesc.textContent = p.desc;
+    if (modalVisual) {
+      if (p.img) { modalVisual.src = p.img; modalVisual.alt = p.title + ' — interface preview'; }
+      else { modalVisual.removeAttribute('src'); modalVisual.alt = ''; }
+    }
 
     modalFeatures.innerHTML = '';
     p.features.forEach(function (f) {
@@ -829,6 +839,66 @@
       var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
     });
+  })();
+
+  // ===== Interactive work preview (mockup follows the hovered row) =====
+  (function () {
+    var panel = document.querySelector('.work-preview');
+    if (!panel) return;
+    var imgs = Array.prototype.slice.call(panel.querySelectorAll('.work-preview-img'));
+    var caption = panel.querySelector('.work-preview-caption');
+    var rows = Array.prototype.slice.call(document.querySelectorAll('.work-row[data-preview]'));
+    var current = null;
+
+    function setPreview(key) {
+      if (!key || key === current) return;
+      current = key;
+      imgs.forEach(function (img) {
+        var active = img.getAttribute('data-preview') === key;
+        img.classList.toggle('is-active', active);
+        if (active && caption) caption.textContent = img.getAttribute('data-caption') || '';
+      });
+    }
+
+    rows.forEach(function (row) {
+      var key = row.getAttribute('data-preview');
+      row.addEventListener('mouseenter', function () { row.classList.add('is-previewed'); setPreview(key); });
+      row.addEventListener('mouseleave', function () { row.classList.remove('is-previewed'); });
+      row.addEventListener('focus', function () { row.classList.add('is-previewed'); setPreview(key); });
+      row.addEventListener('blur', function () { row.classList.remove('is-previewed'); });
+    });
+
+    setPreview(rows.length ? rows[0].getAttribute('data-preview') : null);
+  })();
+
+  // ===== Reveal on scroll (progressive enhancement) =====
+  (function () {
+    var els = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+    if (!els.length) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+      els.forEach(function (el) { el.classList.add('is-revealed'); });
+      return;
+    }
+    var groups = {};
+    els.forEach(function (el) {
+      var parent = el.parentElement;
+      var key = parent ? (parent.getAttribute('class') || 'group') : 'group';
+      (groups[key] = groups[key] || []).push(el);
+    });
+    Object.keys(groups).forEach(function (key) {
+      groups[key].forEach(function (el, i) {
+        el.style.setProperty('--reveal-delay', Math.min(i * 70, 420) + 'ms');
+      });
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function (el) { io.observe(el); });
   })();
 
 })();

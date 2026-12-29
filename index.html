@@ -185,22 +185,28 @@
      </aside>
     </div>
 <div class="facts-band" role="group" aria-label="Quick stats">
-     <div class="fact"><strong data-target="3" data-suffix="+">3+</strong><span>Years</span></div>
-     <div class="fact"><strong data-target="20" data-suffix="+">20+</strong><span>Projects</span></div>
-     <div class="fact"><strong data-target="15" data-suffix="+">15+</strong><span>Clients</span></div>
+     <div class="fact" data-reveal><strong data-target="3" data-suffix="+">3+</strong><span>Years</span></div>
+     <div class="fact" data-reveal><strong data-target="20" data-suffix="+">20+</strong><span>Projects</span></div>
+     <div class="fact" data-reveal><strong data-target="15" data-suffix="+">15+</strong><span>Clients</span></div>
+    </div>
+    <div class="chapter-next">
+     <span class="chapter-next-label">Next · Selected work</span>
+     <button type="button" class="chapter-next-link" onclick="openTabByIndex(1)">
+      <span>Explore selected work</span><i class="hgi-stroke hgi-arrow-down-01" aria-hidden="true"></i>
+     </button>
     </div>
    </section>
 <!-- ============ 01 / Selected work ============ -->
    <section class="tab-content chapter chapter-work" id="tab-projects" role="region" aria-labelledby="tab-trigger-projects" data-tab-name="projects">
     <div class="chapter-marker"><span>01</span><span>Selected work</span></div>
-    <div class="chapter-intro">
+    <div class="chapter-intro" data-reveal>
      <h2>Production systems, from ledger to launch.</h2>
      <p>Production-grade systems built for stability, multi-tenant scalability, and real business performance.</p>
     </div>
 <div class="work-layout">
      <div class="work-list">
        <a href="#tab-projects" class="project-card work-row"         aria-label="Open Halda case study" aria-haspopup="dialog" aria-controls="project-modal"
-        onclick="event.preventDefault(); openModal('halda', this)">
+        onclick="event.preventDefault(); openModal('halda', this)" data-preview="halda" data-reveal>
         <div class="work-row-index" aria-hidden="true">01</div>
         <div class="work-row-body">
          <div class="work-row-eyebrow"><span class="work-badge">Enterprise SaaS</span><span class="work-status">Production</span></div>
@@ -211,7 +217,7 @@
         </div>
        </a>
        <a href="#tab-projects" class="project-card work-row"         aria-label="Open Erp case study" aria-haspopup="dialog" aria-controls="project-modal"
-        onclick="event.preventDefault(); openModal('erp', this)">
+        onclick="event.preventDefault(); openModal('erp', this)" data-preview="erp" data-reveal>
         <div class="work-row-index" aria-hidden="true">02</div>
         <div class="work-row-body">
          <div class="work-row-eyebrow"><span class="work-badge">ERP Platform</span><span class="work-status">High Load</span></div>
@@ -222,7 +228,7 @@
         </div>
        </a>
        <a href="#tab-projects" class="project-card work-row"         aria-label="Open Atrai case study" aria-haspopup="dialog" aria-controls="project-modal"
-        onclick="event.preventDefault(); openModal('atrai', this)">
+        onclick="event.preventDefault(); openModal('atrai', this)" data-preview="atrai" data-reveal>
         <div class="work-row-index" aria-hidden="true">03</div>
         <div class="work-row-body">
          <div class="work-row-eyebrow"><span class="work-badge">FinTech &amp; Ledger</span><span class="work-status">Secure</span></div>
@@ -233,7 +239,7 @@
         </div>
        </a>
        <a href="#tab-projects" class="project-card work-row"         aria-label="Open SmartSLead case study" aria-haspopup="dialog" aria-controls="project-modal"
-        onclick="event.preventDefault(); openModal('smartslead', this)">
+        onclick="event.preventDefault(); openModal('smartslead', this)" data-preview="smartslead" data-reveal>
         <div class="work-row-index" aria-hidden="true">04</div>
         <div class="work-row-body">
          <div class="work-row-eyebrow"><span class="work-badge">CRM &amp; Sales</span><span class="work-status">Analytics</span></div>
@@ -244,7 +250,7 @@
         </div>
        </a>
        <a href="#tab-projects" class="project-card work-row"         aria-label="Open Okr case study" aria-haspopup="dialog" aria-controls="project-modal"
-        onclick="event.preventDefault(); openModal('okr', this)">
+        onclick="event.preventDefault(); openModal('okr', this)" data-preview="okr" data-reveal>
         <div class="work-row-index" aria-hidden="true">05</div>
         <div class="work-row-body">
          <div class="work-row-eyebrow"><span class="work-badge">Productivity</span><span class="work-status">KPI Engine</span></div>
@@ -255,6 +261,16 @@
         </div>
        </a>
      </div>
+     <aside class="work-preview" aria-hidden="true">
+      <div class="work-preview-frame">
+       <img class="work-preview-img is-active" data-preview="halda" data-caption="Multi-tenant HRM dashboard with tenant isolation" src="assets/project-halda.svg" alt="" loading="lazy" decoding="async">
+       <img class="work-preview-img" data-preview="erp" data-caption="ERP overview with KPI cards and approval workflows" src="assets/project-erp.svg" alt="" loading="lazy" decoding="async">
+       <img class="work-preview-img" data-preview="atrai" data-caption="Accounting overview with live financial reporting" src="assets/project-atrai.svg" alt="" loading="lazy" decoding="async">
+       <img class="work-preview-img" data-preview="okr" data-caption="Goal progress and quarterly OKR tracking" src="assets/project-okr.svg" alt="" loading="lazy" decoding="async">
+       <img class="work-preview-img" data-preview="smartslead" data-caption="Sales pipeline stages and lead conversion" src="assets/project-smartslead.svg" alt="" loading="lazy" decoding="async">
+      </div>
+      <p class="work-preview-caption">Multi-tenant HRM dashboard with tenant isolation</p>
+     </aside>
     </div>
 <aside class="work-custom-note">
      <div class="custom-note-lead">
@@ -269,11 +285,17 @@
       <button type="button" onclick="requestCustomService('Custom Enterprise Solution')" class="btn-primary">Start Your Project <i class="hgi-stroke hgi-arrow-right-01" aria-hidden="true"></i></button>
      </div>
     </aside>
+    <div class="chapter-next">
+     <span class="chapter-next-label">Next · Capabilities</span>
+     <button type="button" class="chapter-next-link" onclick="openTabByIndex(2)">
+      <span>See services &amp; capabilities</span><i class="hgi-stroke hgi-arrow-down-01" aria-hidden="true"></i>
+     </button>
+    </div>
    </section>
 <!-- ============ 02 / Services ============ -->
    <section class="tab-content chapter chapter-services" id="tab-services" role="region" aria-labelledby="tab-trigger-services" data-tab-name="services">
     <div class="chapter-marker"><span>02</span><span>Capabilities</span></div>
-    <div class="chapter-intro">
+    <div class="chapter-intro" data-reveal>
      <h2>ASP.NET Core &amp; Backend Development Services</h2>
      <p>Choose a default service package or request a custom build. Use the inquiry button on any service to start.</p>
     </div>
@@ -447,43 +469,69 @@
       <p>A transparent, reliable process from first message to deployment.</p>
      </div>
      <div class="process-grid">
-        <div class="process-step"><span class="process-num">01</span><h4>Discovery</h4><p>We discuss your feature requirements, user personas, timeline, and tech constraints.</p></div>
-        <div class="process-step"><span class="process-num">02</span><h4>Architecture</h4><p>I draft the database schema, API contracts, security layer, and milestone roadmap.</p></div>
-        <div class="process-step"><span class="process-num">03</span><h4>Build &amp; Test</h4><p>Clean code development with regular progress updates, testing, and continuous feedback.</p></div>
-        <div class="process-step"><span class="process-num">04</span><h4>Launch &amp; Support</h4><p>Production deployment, thorough documentation, and post-launch bug fixes &amp; support.</p></div>
+        <div class="process-step" data-reveal><span class="process-num">01</span><h4>Discovery</h4><p>We discuss your feature requirements, user personas, timeline, and tech constraints.</p></div>
+        <div class="process-step" data-reveal><span class="process-num">02</span><h4>Architecture</h4><p>I draft the database schema, API contracts, security layer, and milestone roadmap.</p></div>
+        <div class="process-step" data-reveal><span class="process-num">03</span><h4>Build &amp; Test</h4><p>Clean code development with regular progress updates, testing, and continuous feedback.</p></div>
+        <div class="process-step" data-reveal><span class="process-num">04</span><h4>Launch &amp; Support</h4><p>Production deployment, thorough documentation, and post-launch bug fixes &amp; support.</p></div>
      </div>
     </section>
+    <div class="chapter-next">
+     <span class="chapter-next-label">Next · Track record</span>
+     <button type="button" class="chapter-next-link" onclick="openTabByIndex(3)">
+      <span>View experience &amp; education</span><i class="hgi-stroke hgi-arrow-down-01" aria-hidden="true"></i>
+     </button>
+    </div>
    </section>
 <!-- ============ 03 / Experience & practice ============ -->
    <section class="tab-content chapter chapter-experience" id="tab-experience" role="region" aria-labelledby="tab-trigger-experience" data-tab-name="experience">
     <div class="chapter-marker"><span>03</span><span>Track record</span></div>
-    <div class="chapter-intro">
+    <div class="chapter-intro" data-reveal>
      <h2>Where I&rsquo;ve worked, and how I work.</h2>
      <p>Backend engineering roles, formal training, the principles behind each build, and the tools I reach for.</p>
     </div>
-<div >
+<div class="timeline">
      <h3 class="ledger-label">Experience</h3>
-     <article class="ledger-row">
-      <div class="ledger-when"><span>Mar 2024 – Present</span><span class="ledger-kind">Role 01</span></div>
-      <div class="ledger-what"><h4>Junior Software Engineer</h4><p class="ledger-org">Genuine Technology &amp; Research Ltd</p>
-       <ul><li>Built and maintained backend features for enterprise SaaS workflows.</li><li>Improved API reliability, access control, and database performance.</li></ul>
-      </div>
-     </article>
-     <article class="ledger-row">
-      <div class="ledger-when"><span>Dec 2023 – Feb 2024</span><span class="ledger-kind">Role 02</span></div>
-      <div class="ledger-what"><h4>Guest Trainer - Frontend Development</h4><p class="ledger-org">A K Khan UCEP TVET Institute</p>
-       <ul><li>Trained students on frontend fundamentals and project workflow.</li><li>Guided learners through practical UI implementation exercises.</li></ul>
-      </div>
-     </article>
+     <ol class="timeline-list">
+      <li class="timeline-item" data-reveal>
+       <div class="timeline-meta"><span class="timeline-when">Mar 2024 – Present</span><span class="timeline-kind">Current role</span></div>
+       <div class="timeline-body">
+        <h4>Junior Software Engineer</h4>
+        <p class="ledger-org">Genuine Technology &amp; Research Ltd</p>
+        <ul>
+         <li>Built and maintained backend features for enterprise SaaS workflows.</li>
+         <li>Improved API reliability, access control, and database performance.</li>
+        </ul>
+       </div>
+      </li>
+      <li class="timeline-item" data-reveal>
+       <div class="timeline-meta"><span class="timeline-when">Dec 2023 – Feb 2024</span><span class="timeline-kind">Contract</span></div>
+       <div class="timeline-body">
+        <h4>Guest Trainer - Frontend Development</h4>
+        <p class="ledger-org">A K Khan UCEP TVET Institute</p>
+        <ul>
+         <li>Trained students on frontend fundamentals and project workflow.</li>
+         <li>Guided learners through practical UI implementation exercises.</li>
+        </ul>
+       </div>
+      </li>
+     </ol>
 <h3 class="ledger-label">Education</h3>
-     <article class="ledger-row">
-      <div class="ledger-when"><span>2026 – Present</span><span class="ledger-kind">Ongoing</span></div>
-      <div class="ledger-what"><h4>BSc in CSE</h4><p class="ledger-org">Port City International University</p></div>
-     </article>
-     <article class="ledger-row">
-      <div class="ledger-when"><span>2020 – 2024</span><span class="ledger-kind">GPA: 3.82/4.0</span></div>
-      <div class="ledger-what"><h4>Diploma in Computer Science</h4><p class="ledger-org">A K Khan UCEP Polytechnic</p></div>
-     </article>
+     <ol class="timeline-list">
+      <li class="timeline-item" data-reveal>
+       <div class="timeline-meta"><span class="timeline-when">2026 – Present</span><span class="timeline-kind">Ongoing</span></div>
+       <div class="timeline-body">
+        <h4>BSc in CSE</h4>
+        <p class="ledger-org">Port City International University</p>
+       </div>
+      </li>
+      <li class="timeline-item" data-reveal>
+       <div class="timeline-meta"><span class="timeline-when">2020 – 2024</span><span class="timeline-kind">GPA: 3.82/4.0</span></div>
+       <div class="timeline-body">
+        <h4>Diploma in Computer Science</h4>
+        <p class="ledger-org">A K Khan UCEP Polytechnic</p>
+       </div>
+      </li>
+     </ol>
     </div>
 <section  aria-labelledby="principles-title">
      <div class="principles-head">
@@ -707,8 +755,21 @@
      <p class="note-eyebrow">Tech stack</p>
      <h3 id="toolkit-title" class="sr-only">Tech stack</h3>
 <div  id="about-tech-stack">
-       <div >
-        Tech stack
+       <div class="core-stack">
+        <div class="core-stack-head">
+         <span class="note-eyebrow">Core stack</span>
+         <p class="core-stack-note">The tools I reach for every day to ship production backends.</p>
+        </div>
+        <ul class="core-stack-list">
+         <li class="core-item"><img src="assets/logos/csharp.svg" alt="" width="18" height="18" loading="lazy" decoding="async"><span>C#</span></li>
+         <li class="core-item"><img src="assets/logos/dotnet.svg" alt="" width="18" height="18" loading="lazy" decoding="async"><span>ASP.NET Core</span></li>
+         <li class="core-item"><img src="assets/logos/dotnet.svg" alt="" width="18" height="18" loading="lazy" decoding="async"><span>EF Core</span></li>
+         <li class="core-item"><img src="assets/logos/postgresql.svg" alt="" width="18" height="18" loading="lazy" decoding="async"><span>PostgreSQL</span></li>
+         <li class="core-item"><img src="assets/logos/sqlserver.svg" alt="" width="18" height="18" loading="lazy" decoding="async"><span>SQL Server</span></li>
+         <li class="core-item"><img src="assets/logos/docker.svg" alt="" width="18" height="18" loading="lazy" decoding="async"><span>Docker</span></li>
+         <li class="core-item"><img src="assets/logos/git.svg" alt="" width="18" height="18" loading="lazy" decoding="async"><span>Git</span></li>
+         <li class="core-item"><i class="hgi-stroke hgi-api core-glyph" aria-hidden="true"></i><span>REST API</span></li>
+        </ul>
        </div>
        <div class="stack-grid">
         <div class="stack-col">
@@ -757,11 +818,17 @@
        </div>
       </div>
     </section>
+    <div class="chapter-next">
+     <span class="chapter-next-label">Next · Correspondence</span>
+     <button type="button" class="chapter-next-link" onclick="openTabByIndex(4)">
+      <span>Get in touch</span><i class="hgi-stroke hgi-arrow-down-01" aria-hidden="true"></i>
+     </button>
+    </div>
    </section>
 <!-- ============ 04 / Contact ============ -->
    <section class="tab-content chapter chapter-contact" id="tab-contact" role="region" aria-labelledby="tab-trigger-contact" data-tab-name="contact">
     <div class="chapter-marker"><span>04</span><span>Correspondence</span></div>
-    <div class="chapter-intro">
+    <div class="chapter-intro" data-reveal>
      <h2>Start a Project or Hire Me</h2>
      <p>Have a specific scope, an existing project that needs backend expertise, or want a custom quote? Fill out the project brief form or reach out directly for a rapid response.</p>
     </div>
@@ -913,6 +980,9 @@
     <button type="button" id="modal-close" onclick="closeModal()" aria-label="Close project details">
      <i class="hgi-stroke hgi-remove-circle" aria-hidden="true"></i>
     </button>
+   </div>
+   <div class="modal-visual-wrap">
+    <img id="modal-visual" src="" alt="" loading="lazy" decoding="async">
    </div>
    <p id="modal-desc"></p>
    <div id="modal-features-section">
