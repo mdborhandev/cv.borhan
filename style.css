@@ -178,6 +178,7 @@ ul { margin: 0; padding: 0; }
 
 /* ---------- Shared chapter furniture ---------- */
 .chapter { padding: 76px 0 104px; border-bottom: 1px solid var(--line); scroll-margin-top: calc(var(--masthead-h) + 20px); }
+.chapter-about { padding-top: 36px; }
 .js .chapter { scroll-margin-top: calc(var(--masthead-h) + 20px); }
 .chapter:last-child { border-bottom: 0; }
 .chapter-marker {
@@ -227,7 +228,7 @@ ul { margin: 0; padding: 0; }
   gap: clamp(28px, 4vw, 60px); align-items: start; margin-top: 44px;
 }
 .backend-flow {
-  align-self: center; padding: clamp(20px, 2.8vw, 32px);
+  align-self: start; padding: clamp(20px, 2.8vw, 32px);
   background: var(--paper-2); border-left: 2px solid var(--accent);
 }
 .backend-flow-kicker { color: var(--accent); font-size: 0.82rem; font-weight: 600; }
@@ -660,6 +661,7 @@ textarea.form-control { min-height: 120px; resize: vertical; }
   .chapter-nav-mobile { display: flex; }
   .chapter-nav-mobile .tab-btn { flex: 1 0 auto; justify-content: center; }
   .chapter { padding: 52px 0 72px; scroll-margin-top: 112px; }
+  .chapter-about { padding-top: 32px; }
   .hero-spread { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .hero-title { max-width: 18ch; }
   .chapter-intro { grid-template-columns: minmax(0, 1fr); gap: 14px; margin-bottom: 36px; }
