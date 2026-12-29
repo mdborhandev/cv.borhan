@@ -331,33 +331,6 @@
   window.addEventListener('resize', updateScrollProgress);
   requestAnimationFrame(updateScrollProgress);
 
-  // ===== Interactive project preview (editorial work index) =====
-  (function () {
-    var rows = Array.prototype.slice.call(document.querySelectorAll('.work-row[data-preview]'));
-    var frames = Array.prototype.slice.call(document.querySelectorAll('[data-preview-frame]'));
-    if (!rows.length || !frames.length) return;
-
-    function showPreview(key) {
-      rows.forEach(function (row) {
-        row.classList.toggle('is-previewed', row.getAttribute('data-preview') === key);
-      });
-      frames.forEach(function (frame) {
-        var match = frame.getAttribute('data-preview-frame') === key;
-        frame.classList.toggle('is-active', match);
-        frame.hidden = !match;
-      });
-    }
-
-    rows.forEach(function (row) {
-      var key = row.getAttribute('data-preview');
-      row.addEventListener('mouseenter', function () { showPreview(key); });
-      row.addEventListener('focusin', function () { showPreview(key); });
-    });
-
-    // Default to first project.
-    showPreview(rows[0].getAttribute('data-preview'));
-  })();
-
   // ===== Service Category Filter Tabs =====
   (function () {
     var filterList = document.querySelector('.service-filter-list');
