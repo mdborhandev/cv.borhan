@@ -969,3 +969,26 @@ textarea.form-control { min-height: 120px; resize: vertical; }
 .btn-primary i, .btn-outline i, .text-action i { transition: transform 0.25s var(--ease-out); }
 .btn-primary:hover .hgi-arrow-right-01,
 .btn-outline:hover .hgi-arrow-right-01 { transform: translateX(3px); }
+
+/* ---------- Footer social links ---------- */
+.footer-links { gap: 12px; }
+.footer-links .footer-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-2);
+  text-decoration: none;
+  transition: border-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+}
+.footer-links .footer-icon:hover { border-color: var(--accent); color: var(--accent); }
+.footer-links .footer-cv {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 8px;
+  border-bottom: 1px solid var(--accent);
+}
+.footer-links .footer-cv:hover { color: var(--accent); }
