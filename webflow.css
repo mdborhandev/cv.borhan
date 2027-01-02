@@ -473,6 +473,13 @@ body {
               border-color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
 }
 .service-filter-list .service-filter-tab:hover { transform: translateX(3px); color: var(--accent) !important; }
+.service-filter-list .service-filter-tab.is-inview {
+  background: var(--accent-tint) !important;
+  border-color: rgba(13, 107, 100, 0.5) !important;
+  color: var(--accent-deep) !important;
+  box-shadow: 0 8px 18px -12px rgba(13, 107, 100, 0.45);
+}
+.service-filter-list .service-filter-tab.is-inview .filter-num { color: var(--accent); font-weight: 700; }
 .service-filter-list .service-filter-tab.btn-primary {
   background: var(--ink) !important;
   border-color: var(--ink) !important;

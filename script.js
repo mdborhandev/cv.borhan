@@ -337,9 +337,48 @@
     if (!filterList) return;
     var filterTabs = Array.prototype.slice.call(filterList.querySelectorAll('.service-filter-tab'));
     var serviceCategories = Array.prototype.slice.call(document.querySelectorAll('#services-grid > [data-category]'));
+    var disciplineTabs = filterTabs.filter(function (t) { return t.getAttribute('data-filter') !== 'all'; });
+    var activeFilter = 'all';
+
+    // Highlight the discipline currently in view without hiding other categories.
+    function setActiveDiscipline(filter, markLocation) {
+      disciplineTabs.forEach(function (t) {
+        var active = t.getAttribute('data-filter') === filter;
+        t.classList.toggle('is-inview', active);
+        if (active && markLocation) t.setAttribute('aria-current', 'location');
+        else t.removeAttribute('aria-current');
+      });
+    }
+
+    function updateDisciplineOnScroll() {
+      if (activeFilter !== 'all') return;
+      var anchor = window.innerHeight * 0.28;
+      var current = null;
+      serviceCategories.forEach(function (cat) {
+        if (cat.hidden) return;
+        if (cat.getBoundingClientRect().top <= anchor) {
+          current = cat.getAttribute('data-category');
+        }
+      });
+      if (!current && serviceCategories.length) {
+        current = serviceCategories[0].getAttribute('data-category');
+      }
+      setActiveDiscipline(current, true);
+    }
+
+    var spyQueued = false;
+    function queueDisciplineSpy() {
+      if (spyQueued) return;
+      spyQueued = true;
+      requestAnimationFrame(function () {
+        spyQueued = false;
+        updateDisciplineOnScroll();
+      });
+    }
 
     function selectFilter(tab) {
       var filter = tab.getAttribute('data-filter');
+      activeFilter = filter;
 
       filterTabs.forEach(function (t) {
         var selected = t === tab;
@@ -357,12 +396,22 @@
           cat.classList.add('filter-enter');
         }
       });
+
+      if (filter === 'all') {
+        updateDisciplineOnScroll();
+      } else {
+        setActiveDiscipline(filter, false);
+      }
     }
 
     filterList.addEventListener('click', function (event) {
       var tab = event.target.closest('.service-filter-tab');
       if (tab) selectFilter(tab);
     });
+
+    window.addEventListener('scroll', queueDisciplineSpy, { passive: true });
+    window.addEventListener('resize', queueDisciplineSpy);
+    queueDisciplineSpy();
   })();
 
   // ===== Direct Service Request & Cross-linking =====
