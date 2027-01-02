@@ -602,7 +602,7 @@
     },
     erp: {
       tag: 'ERP Platform',
-      img: 'assets/project-erp.svg',
+      img: 'assets/project-erp.png',
       title: 'Enterprise ERP & Supply Chain System',
       desc: 'Engineered an end-to-end ERP platform unifying procurement, multi-warehouse inventory management, vendor lifecycle, and financial general ledgers into automated approval workflows.',
       features: [
