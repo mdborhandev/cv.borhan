@@ -186,6 +186,7 @@ body {
   gap: clamp(28px, 4vw, 56px);
   margin-top: 36px;
 }
+.hero-topbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .availability-line {
   display: inline-flex;
   align-items: center;
@@ -223,15 +224,17 @@ body {
 .hero-deck { font-size: 1.12rem; font-weight: 600; color: var(--ink-2); }
 .hero-body { color: var(--muted); max-width: 50ch; }
 .hero-ctas { gap: 14px; margin-top: 30px; }
-.trust-strip { gap: 8px; margin-top: 24px; }
+.trust-strip { gap: 8px; margin-top: 0; }
 .trust-strip li {
-  padding: 7px 13px;
+  gap: 6px;
+  padding: 6px 12px;
   background: #ffffff;
   border: 1px solid var(--line);
   border-radius: 999px;
-  font-size: 0.76rem;
+  font-size: 0.72rem;
   color: var(--muted);
 }
+.trust-strip i { font-size: 0.82rem; }
 .hero-profile { margin-top: 28px; padding-top: 18px; }
 .portrait-role { font-weight: 700; }
 .cv-actions {

@@ -173,7 +173,7 @@
     },
     {
       keywords: ['cv', 'resume', 'resume pdf', 'cv download'],
-      answer: "You can download his CV from the profile section on this portfolio (Download CV button)."
+      answer: "You can download his CV from the CV button in the top navigation or the footer."
     },
     {
       keywords: ['timeline', 'years', 'experience years', 'how many years'],
