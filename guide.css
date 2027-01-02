@@ -382,3 +382,88 @@
 @media (prefers-reduced-motion: reduce) {
   .guide-art, .guide-eyes, .guide-breathe { animation: none; }
 }
+
+/* ---------- Talkable voice controls (mic input + spoken answers) ---------- */
+.guide-mic {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--accent-tint);
+  color: var(--accent);
+  cursor: pointer;
+  transition: background-color var(--guide-fast) ease, border-color var(--guide-fast) ease,
+              color var(--guide-fast) ease, transform var(--guide-fast) var(--guide-ease);
+}
+.guide-mic svg {
+  width: 18px; height: 18px;
+  fill: none; stroke: currentColor;
+  stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;
+}
+.guide-mic svg rect { fill: currentColor; stroke: none; }
+.guide-mic:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+.guide-popover[data-listening="true"] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(13, 107, 100, 0.14), var(--wf-shadow, var(--guide-shadow));
+}
+.guide-popover[data-listening="true"] .guide-mic {
+  background: #e0453c;
+  border-color: #e0453c;
+  color: #ffffff;
+  animation: guideMicPulse 1.3s ease-out infinite;
+}
+.guide-popover[data-speaking="true"] .guide-art .guide-mouth {
+  animation: guideSpeak 180ms ease-in-out infinite alternate;
+}
+.guide-voice-toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--accent);
+  cursor: pointer;
+  transition: background-color var(--guide-fast) ease, border-color var(--guide-fast) ease, color var(--guide-fast) ease;
+}
+.guide-voice-toggle:hover { background: var(--accent-tint); border-color: var(--accent); }
+.guide-voice-toggle svg {
+  width: 17px; height: 17px;
+  fill: none; stroke: currentColor;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.guide-voice-toggle svg path:first-child { fill: currentColor; stroke: none; }
+.guide-voice-toggle[aria-pressed="false"] { color: var(--dim); background: transparent; }
+.guide-voice-toggle[aria-pressed="false"] .guide-voice-waves { display: none; }
+.guide-mic:focus-visible, .guide-voice-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+@keyframes guideMicPulse {
+  0% { box-shadow: 0 0 0 0 rgba(224, 69, 60, 0.45); }
+  70% { box-shadow: 0 0 0 10px rgba(224, 69, 60, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(224, 69, 60, 0); }
+}
+/* Keep the popover clear of the sticky masthead when a long answer is open. */
+.guide-popover {
+  max-height: calc(100dvh - 220px);
+  overflow-y: auto;
+}
+.guide-answer { max-height: min(150px, 22vh); }
+
+@media (prefers-reduced-motion: reduce) {
+  .guide-popover[data-listening="true"] .guide-mic,
+  .guide-popover[data-speaking="true"] .guide-art .guide-mouth { animation: none; }
+}

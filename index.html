@@ -30,7 +30,7 @@
  <link rel="preload" href="https://use.hugeicons.com/font/icons.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
  <noscript><link rel="stylesheet" href="https://use.hugeicons.com/font/icons.css"></noscript>
  <link rel="stylesheet" href="style.css?v=intro-side-align">
- <link rel="stylesheet" href="guide.css?v=portfolio-refresh">
+ <link rel="stylesheet" href="guide.css?v=voice2">
  <link rel="stylesheet" href="webflow.css?v=5">
  <title>Hire Borhan Uddin Fahim | .NET Software Engineer</title>
 <!-- Schema.org Structured Data -->
@@ -1049,14 +1049,20 @@
      <p class="guide-step" id="guide-step" hidden></p>
     </div>
     <div class="guide-popover-tools">
+     <button type="button" class="guide-voice-toggle" id="guide-voice" aria-label="Mute spoken answers" aria-pressed="true" title="Mute spoken answers" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="guide-voice-waves" d="M17 8a5 5 0 010 8M19.5 5.5a8.5 8.5 0 010 13"/></svg>
+     </button>
      <button type="button" class="guide-dismiss guide-minimize" id="guide-minimize" aria-label="Minimize the guide to a small icon">–</button>
      <button type="button" class="guide-dismiss" id="guide-dismiss" aria-label="Dismiss the guide">×</button>
     </div>
    </div>
-   <p class="guide-speech" id="guide-speech">Hi! Ask me anything about Borhan — his skills, projects, experience, services, or how to get in touch.</p>
+   <p class="guide-speech" id="guide-speech">Hi! How can I help you? Ask me about Borhan's skills, projects, experience, services, or how to get in touch.</p>
    <div class="guide-actions guide-qa-actions" id="guide-qa-actions">
-    <input id="guide-input" aria-label="Ask a question about Borhan" class="guide-input" type="text" placeholder="Ask about skills, work or pricing" autocomplete="off" spellcheck="false" />
+    <input id="guide-input" aria-label="Ask a question about Borhan" class="guide-input" type="text" placeholder="Type or tap the mic to speak" autocomplete="off" spellcheck="false" />
     <button type="button" class="guide-primary" id="guide-ask">Ask</button>
+    <button type="button" class="guide-mic" id="guide-mic" aria-label="Speak your question" aria-pressed="false" title="Speak your question">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21M8.5 21h7"/></svg>
+    </button>
    </div>
    <div class="guide-suggestions" id="guide-suggestions" role="group" aria-label="Suggested questions"></div>
    <div class="guide-answer" id="guide-answer" hidden></div>
@@ -1115,7 +1121,7 @@
   document.addEventListener('DOMContentLoaded', function () {
    var loadGuide = function () {
     var script = document.createElement('script');
-    script.src = 'guide.js?v=portfolio-refresh';
+    script.src = 'guide.js?v=voice3';
     script.async = true;
     document.body.appendChild(script);
    };

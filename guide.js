@@ -19,6 +19,14 @@
   var dismissButton = document.getElementById('guide-dismiss');
   var minimizeButton = document.getElementById('guide-minimize');
   var suggestionsBox = document.getElementById('guide-suggestions');
+  var micButton = document.getElementById('guide-mic');
+  var voiceToggle = document.getElementById('guide-voice');
+  var SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var canSpeak = 'speechSynthesis' in window && typeof window.SpeechSynthesisUtterance === 'function';
+  var canListen = !!SpeechRecognition;
+  var voiceRepliesOn = canSpeak;
+  var recognition = null;
+  var isListening = false;
   var motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   var reducedMotion = motionQuery.matches;
   motionQuery.addEventListener('change', function (e) { reducedMotion = e.matches; });
@@ -30,7 +38,7 @@
   var answerTimer = null;
   var waveTimer = null;
 
-  var DEFAULT_GREETING = "Hi! Ask me anything about Borhan — his skills, projects, experience, services, or how to get in touch.";
+  var DEFAULT_GREETING = "Hi! How can I help you? Ask me about Borhan's skills, projects, experience, services, or how to get in touch.";
   var NOT_FOUND_ANSWERS = [
     "I'm not sure about that one. Try asking about his skills, projects, experience, services, or contact details.",
     "Could you rephrase that? I can answer about skills, projects, experience, services, or how to reach Borhan.",
@@ -362,6 +370,123 @@
     return NOT_FOUND_ANSWERS[idx];
   }
 
+  /* ---------- Talkable guide: microphone input + spoken answers ---------- */
+  function stopSpeaking() {
+    window.clearTimeout(mouthTimer);
+    if (guideArt) guideArt.classList.remove('is-speaking');
+    popover.removeAttribute('data-speaking');
+    if (canSpeak) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+  }
+
+  function speakAnswer(text) {
+    if (!canSpeak || !voiceRepliesOn || !text) return;
+    stopSpeaking();
+    var plain = text
+      .replace(/https?:\/\/\S+/g, '')
+      .replace(/[•·]/g, ', ')
+      .replace(/\s*\n+\s*/g, '. ')
+      .replace(/\s{2,}/g, ' ')
+      .replace(/\.{2,}/g, '.')
+      .trim();
+    if (plain.length > 420) {
+      plain = plain.slice(0, 420).replace(/\.\s*[^.]*$/, '') + '.';
+    }
+    if (!plain) return;
+    try {
+      var utterance = new window.SpeechSynthesisUtterance(plain);
+      utterance.lang = (navigator.language || 'en-US').toLowerCase().indexOf('en') === 0 ? navigator.language : 'en-US';
+      utterance.rate = 1.03;
+      utterance.pitch = 1.02;
+      utterance.onstart = function () {
+        popover.setAttribute('data-speaking', 'true');
+        animateSpeech();
+      };
+      utterance.onend = stopSpeaking;
+      utterance.onerror = stopSpeaking;
+      window.speechSynthesis.speak(utterance);
+    } catch (e) {
+      stopSpeaking();
+    }
+  }
+
+  function setListening(on) {
+    isListening = on;
+    popover.setAttribute('data-listening', on ? 'true' : 'false');
+    if (micButton) {
+      micButton.setAttribute('aria-pressed', on ? 'true' : 'false');
+      micButton.setAttribute('aria-label', on ? 'Stop listening' : 'Speak your question');
+      micButton.setAttribute('title', on ? 'Stop listening' : 'Speak your question');
+    }
+    if (on) {
+      stopSpeaking();
+      setSpeech('Listening… say your question now.');
+      if (guideAnswer) guideAnswer.hidden = true;
+      if (guideSuggest) guideSuggest.hidden = true;
+      if (guideClearBtn) guideClearBtn.hidden = true;
+      wave();
+    }
+  }
+
+  function stopListening() {
+    if (recognition) {
+      try { recognition.stop(); } catch (e) {}
+    }
+    setListening(false);
+  }
+
+  function startListening() {
+    if (isListening) {
+      stopListening();
+      return;
+    }
+    if (!canListen) {
+      setSpeech("Voice input isn't supported in this browser. Try Chrome or Edge, or type your question here.");
+      return;
+    }
+    if (!recognition) {
+      recognition = new SpeechRecognition();
+      recognition.lang = (navigator.language || 'en-US').toLowerCase().indexOf('en') === 0 ? navigator.language : 'en-US';
+      recognition.interimResults = true;
+      recognition.continuous = false;
+      recognition.maxAlternatives = 1;
+      recognition.onstart = function () { setListening(true); };
+      recognition.onresult = function (event) {
+        var transcript = '';
+        for (var i = 0; i < event.results.length; i++) {
+          transcript += event.results[i][0].transcript;
+        }
+        transcript = transcript.trim();
+        if (guideInput) guideInput.value = transcript;
+        var last = event.results[event.results.length - 1];
+        if (last && last.isFinal && transcript) {
+          setListening(false);
+          askQuestion();
+        } else if (transcript) {
+          setSpeech('Heard: "' + transcript + '"…');
+        }
+      };
+      recognition.onerror = function (event) {
+        setListening(false);
+        var messages = {
+          'not-allowed': 'Microphone access was blocked. Allow the mic in your browser, or type your question.',
+          'no-speech': "I didn't catch that. Tap the mic and try again, or type your question.",
+          'audio-capture': 'No microphone found. You can type your question instead.',
+          'network': 'Voice recognition needs a connection right now. You can type your question instead.'
+        };
+        setSpeech(messages[event.error] || 'Voice input had a hiccup. Try again or type your question.');
+      };
+      recognition.onend = function () { setListening(false); };
+    }
+    try {
+      recognition.start();
+    } catch (e) {
+      setListening(false);
+      setSpeech('Could not start voice input. You can type your question instead.');
+    }
+  }
+
   function showThinking() {
     window.clearTimeout(thinkingTimer);
     setSpeech('Hmm, let me think...');
@@ -434,11 +559,12 @@
 
       // Don't repeat answer in speech bubble; show only full answer below input
       setSpeech('');
+      var cleanAns = ans.replace(/^\s*\n+/, '').replace(/\n\s*\n\s*\n+/g, '\n\n').trim();
       if (guideAnswer) {
-        var cleanAns = ans.replace(/^\s*\n+/, '').replace(/\n\s*\n\s*\n+/g, '\n\n').trim();
         guideAnswer.textContent = cleanAns;
         guideAnswer.hidden = false;
       }
+      speakAnswer(cleanAns);
       if (guideClearBtn) guideClearBtn.hidden = false;
       // Suggestion button based on the topic
       var ql = q.toLowerCase();
@@ -464,6 +590,8 @@
 
   function clearAnswer() {
     window.clearTimeout(answerTimer);
+    stopListening();
+    stopSpeaking();
     if (guideAnswer) {
       guideAnswer.hidden = true;
       guideAnswer.textContent = '';
@@ -471,6 +599,7 @@
     if (guideSuggest) guideSuggest.hidden = true;
     if (guideClearBtn) guideClearBtn.hidden = true;
     setSpeech(DEFAULT_GREETING);
+    speakAnswer(DEFAULT_GREETING);
     renderSuggestions();
     if (guideInput) {
       guideInput.value = '';
@@ -482,6 +611,8 @@
 
   function closePopover() {
     window.clearTimeout(answerTimer);
+    stopListening();
+    stopSpeaking();
     isPopoverOpen = false;
     setPopoverOpen(false);
     if (window.matchMedia('(max-width: 960px)').matches && guide.getAttribute('data-minimized') === 'false') {
@@ -534,6 +665,7 @@
     }
     if (!isPopoverOpen) {
       setSpeech(DEFAULT_GREETING);
+      speakAnswer(DEFAULT_GREETING);
       if (guideAnswer) guideAnswer.hidden = true;
       if (guideSuggest) guideSuggest.hidden = true;
       if (guideClearBtn) guideClearBtn.hidden = true;
@@ -548,6 +680,23 @@
   });
 
   if (guideAskBtn) guideAskBtn.addEventListener('click', askQuestion);
+  if (micButton) micButton.addEventListener('click', startListening);
+  if (voiceToggle) {
+    if (canSpeak) {
+      voiceToggle.hidden = false;
+      voiceToggle.setAttribute('aria-pressed', voiceRepliesOn ? 'true' : 'false');
+      voiceToggle.setAttribute('aria-label', voiceRepliesOn ? 'Mute spoken answers' : 'Read answers aloud');
+      voiceToggle.setAttribute('title', voiceRepliesOn ? 'Mute spoken answers' : 'Read answers aloud');
+      voiceToggle.addEventListener('click', function () {
+        voiceRepliesOn = !voiceRepliesOn;
+        voiceToggle.setAttribute('aria-pressed', voiceRepliesOn ? 'true' : 'false');
+        voiceToggle.setAttribute('aria-label', voiceRepliesOn ? 'Mute spoken answers' : 'Read answers aloud');
+        voiceToggle.setAttribute('title', voiceRepliesOn ? 'Mute spoken answers' : 'Read answers aloud');
+        if (!voiceRepliesOn) stopSpeaking();
+        setSpeech(voiceRepliesOn ? 'Voice replies are on — tap the mic and talk to me.' : 'Voice replies muted. You can still ask by typing.');
+      });
+    }
+  }
   if (guideInput) {
     guideInput.addEventListener('keydown', function (e) {
       if (e.key === 'Enter') {
