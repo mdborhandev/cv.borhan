@@ -586,7 +586,7 @@
   var projects = {
     halda: {
       tag: 'Enterprise SaaS HRM',
-      img: 'assets/project-halda.svg',
+      img: 'assets/project-halda.png',
       title: 'Halda - Multi-Tenant Enterprise HRM',
       desc: 'Architected and built a multi-tenant Human Resource Management SaaS platform for enterprise-scale organizations. Solved data isolation and automated complex salary formulas across multiple shifts.',
       features: [
@@ -634,7 +634,7 @@
     },
     okr: {
       tag: 'Productivity & Goal Alignment',
-      img: 'assets/project-okr.svg',
+      img: 'assets/project-okr.png',
       title: 'Enterprise OKR & KPI Tracking Platform',
       desc: 'Built an objectives and key results tracking application connecting executive goals with team sprints, progress velocity, and measurable KPI benchmarks.',
       features: [
